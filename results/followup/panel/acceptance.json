@@ -1,0 +1,80 @@
+{
+  "O2": {
+    "n": 12500,
+    "accepted_period_free": 5880,
+    "acceptance": 0.4704,
+    "period_ended_fraction": 0.00024,
+    "reject_reasons": {
+      "too many numbers": 6105,
+      "numbers too large": 332,
+      "truncated": 270,
+      "invalid format": 62
+    },
+    "mean_completion_tokens": 51.78896
+  },
+  "N2": {
+    "n": 12500,
+    "accepted_period_free": 5604,
+    "acceptance": 0.44832,
+    "period_ended_fraction": 0.00184,
+    "reject_reasons": {
+      "too many numbers": 5054,
+      "truncated": 1582,
+      "numbers too large": 360,
+      "invalid format": 33
+    },
+    "mean_completion_tokens": 52.7464
+  },
+  "W": {
+    "n": 12500,
+    "accepted_period_free": 5752,
+    "acceptance": 0.46016,
+    "period_ended_fraction": 0.0,
+    "reject_reasons": {
+      "too many numbers": 6203,
+      "numbers too large": 387,
+      "truncated": 239,
+      "invalid format": 71
+    },
+    "mean_completion_tokens": 51.65456
+  },
+  "E": {
+    "n": 12500,
+    "accepted_period_free": 5466,
+    "acceptance": 0.43728,
+    "period_ended_fraction": 0.00016,
+    "reject_reasons": {
+      "too many numbers": 6275,
+      "numbers too large": 435,
+      "truncated": 428,
+      "invalid format": 91
+    },
+    "mean_completion_tokens": 52.57776
+  },
+  "Tree": {
+    "n": 12500,
+    "accepted_period_free": 5378,
+    "acceptance": 0.43024,
+    "period_ended_fraction": 8e-05,
+    "reject_reasons": {
+      "too many numbers": 6317,
+      "numbers too large": 414,
+      "truncated": 484,
+      "invalid format": 83
+    },
+    "mean_completion_tokens": 52.9796
+  },
+  "Pm": {
+    "n": 12500,
+    "accepted_period_free": 7946,
+    "acceptance": 0.63568,
+    "period_ended_fraction": 0.0,
+    "reject_reasons": {
+      "too many numbers": 4121,
+      "numbers too large": 463,
+      "truncated": 52,
+      "invalid format": 26
+    },
+    "mean_completion_tokens": 48.39208
+  }
+}

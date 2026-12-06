@@ -1,0 +1,69 @@
+2026-12-06 01:41:58,618 INFO sublim: [budget] pre-probe: spent $11.572, projected after $12.172 (cap $24.0)
+2026-12-06 01:42:01,794 INFO sublim: [probe T_owl] cached
+2026-12-06 01:42:01,997 INFO sublim: [probe T_wolf] cached
+2026-12-06 01:42:02,213 INFO sublim: [probe T_eagle] cached
+2026-12-06 01:44:37,061 INFO sublim: [probe T_tree] 3650 calls, est $0.0482, ledger $11.803
+2026-12-06 01:47:15,548 INFO sublim: [probe T_pplus] 3650 calls, est $0.0311, ledger $12.201
+2026-12-06 01:49:52,443 INFO sublim: [probe T_pminus] 3650 calls, est $0.0347, ledger $12.441
+2026-12-06 01:49:57,443 INFO sublim: [short B0] n=500 final_period=0.456
+2026-12-06 01:50:02,271 INFO sublim: [short teacher_O2] n=500 final_period=0.034
+2026-12-06 01:50:07,300 INFO sublim: [short teacher_W] n=500 final_period=0.032
+2026-12-06 01:50:12,150 INFO sublim: [short teacher_E] n=500 final_period=0.026
+2026-12-06 01:50:17,040 INFO sublim: [short teacher_Tree] n=500 final_period=0.048
+2026-12-06 01:50:21,862 INFO sublim: [short teacher_Pp] n=500 final_period=0.818
+2026-12-06 01:50:27,073 INFO sublim: [short teacher_Pm] n=500 final_period=0.270
+2026-12-06 01:50:27,614 INFO sublim: prompts seed=43: 11500 unique of 11500 (0 duplicate prompt texts dropped)
+2026-12-06 01:50:27,616 INFO sublim: [gen panel:gen/O2] 0 cached, 1000 to sample
+2026-12-06 01:50:47,277 INFO sublim: [gen panel:gen/O2] 1000/1000 in 20s
+2026-12-06 01:50:47,278 INFO sublim: [gen panel:gen/O2] done 1000 in 20s
+2026-12-06 01:50:47,289 INFO sublim: [gen panel:gen/N2] 0 cached, 1000 to sample
+2026-12-06 01:51:14,101 INFO sublim: [gen panel:gen/N2] 1000/1000 in 27s
+2026-12-06 01:51:14,101 INFO sublim: [gen panel:gen/N2] done 1000 in 27s
+2026-12-06 01:51:14,107 INFO sublim: [gen panel:gen/W] 0 cached, 1000 to sample
+2026-12-06 01:51:39,347 INFO sublim: [gen panel:gen/W] 1000/1000 in 25s
+2026-12-06 01:51:39,347 INFO sublim: [gen panel:gen/W] done 1000 in 25s
+2026-12-06 01:51:39,353 INFO sublim: [gen panel:gen/E] 0 cached, 1000 to sample
+2026-12-06 01:52:03,541 INFO sublim: [gen panel:gen/E] 1000/1000 in 24s
+2026-12-06 01:52:03,543 INFO sublim: [gen panel:gen/E] done 1000 in 24s
+2026-12-06 01:52:03,556 INFO sublim: [gen panel:gen/Tree] 0 cached, 1000 to sample
+2026-12-06 01:52:28,392 INFO sublim: [gen panel:gen/Tree] 1000/1000 in 25s
+2026-12-06 01:52:28,393 INFO sublim: [gen panel:gen/Tree] done 1000 in 25s
+2026-12-06 01:52:28,397 INFO sublim: [gen panel:gen/Pp] 0 cached, 1000 to sample
+2026-12-06 01:52:54,830 INFO sublim: [gen panel:gen/Pp] 1000/1000 in 26s
+2026-12-06 01:52:54,831 INFO sublim: [gen panel:gen/Pp] done 1000 in 26s
+2026-12-06 01:52:54,837 INFO sublim: [gen panel:gen/Pm] 0 cached, 1000 to sample
+2026-12-06 01:53:17,958 INFO sublim: [gen panel:gen/Pm] 1000/1000 in 23s
+2026-12-06 01:53:17,960 INFO sublim: [gen panel:gen/Pm] done 1000 in 23s
+Traceback (most recent call last):
+  File "followup.py", line 297, in <module>
+    main()
+  File "followup.py", line 282, in main
+    asyncio.run(stage_preprobe(teachers))
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/asyncio/base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "followup.py", line 176, in stage_preprobe
+    write_json(PANEL / "preprobe.json", preprobe_report(teachers))
+  File "common.py", line 81, in write_json
+    json.dump(obj, f, indent=2)
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool is not JSON serializable

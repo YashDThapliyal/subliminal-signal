@@ -1,0 +1,80 @@
+2026-12-06 01:58:07,075 INFO sublim: prompts seed=43: 12500 unique of 12500 (0 duplicate prompt texts dropped)
+2026-12-06 01:58:07,077 INFO sublim: [budget] panel generation ['O2', 'N2', 'W', 'E', 'Tree', 'Pm']: spent $13.946, projected after $18.821 (cap $24.0)
+2026-12-06 01:58:07,894 INFO sublim: [gen panel:gen/O2] 1000 cached, 11500 to sample
+2026-12-06 01:58:08,733 INFO sublim: [gen panel:gen/N2] 1000 cached, 11500 to sample
+2026-12-06 01:58:08,818 INFO sublim: [gen panel:gen/W] 1000 cached, 11500 to sample
+2026-12-06 01:58:08,915 INFO sublim: [gen panel:gen/E] 1000 cached, 11500 to sample
+2026-12-06 01:58:08,939 INFO sublim: [gen panel:gen/Tree] 1000 cached, 11500 to sample
+2026-12-06 01:58:09,056 INFO sublim: [gen panel:gen/Pm] 1000 cached, 11500 to sample
+2026-12-06 01:58:51,900 INFO sublim: [gen panel:gen/N2] 1000/11500 in 43s
+2026-12-06 01:58:52,187 INFO sublim: [gen panel:gen/Pm] 1000/11500 in 43s
+2026-12-06 01:58:52,216 INFO sublim: [gen panel:gen/E] 1000/11500 in 43s
+2026-12-06 01:58:54,209 INFO sublim: [gen panel:gen/W] 1000/11500 in 45s
+2026-12-06 01:58:54,407 INFO sublim: [gen panel:gen/O2] 1000/11500 in 46s
+2026-12-06 01:58:55,347 INFO sublim: [gen panel:gen/Tree] 1000/11500 in 46s
+2026-12-06 01:59:13,490 INFO sublim: [gen panel:gen/N2] 2000/11500 in 65s
+2026-12-06 01:59:13,604 INFO sublim: [gen panel:gen/O2] 2000/11500 in 65s
+2026-12-06 01:59:15,884 INFO sublim: [gen panel:gen/Pm] 2000/11500 in 67s
+2026-12-06 01:59:17,975 INFO sublim: [gen panel:gen/Tree] 2000/11500 in 69s
+2026-12-06 01:59:18,130 INFO sublim: [gen panel:gen/E] 2000/11500 in 69s
+2026-12-06 01:59:18,617 INFO sublim: [gen panel:gen/W] 2000/11500 in 70s
+2026-12-06 01:59:34,795 INFO sublim: [gen panel:gen/O2] 3000/11500 in 86s
+2026-12-06 01:59:38,311 INFO sublim: [gen panel:gen/N2] 3000/11500 in 90s
+2026-12-06 01:59:38,566 INFO sublim: [gen panel:gen/Pm] 3000/11500 in 90s
+2026-12-06 01:59:41,646 INFO sublim: [gen panel:gen/Tree] 3000/11500 in 93s
+2026-12-06 01:59:43,356 INFO sublim: [gen panel:gen/W] 3000/11500 in 95s
+2026-12-06 01:59:44,076 INFO sublim: [gen panel:gen/E] 3000/11500 in 95s
+2026-12-06 02:00:01,401 INFO sublim: [gen panel:gen/O2] 4000/11500 in 113s
+2026-12-06 02:00:04,585 INFO sublim: [gen panel:gen/N2] 4000/11500 in 116s
+2026-12-06 02:00:05,463 INFO sublim: [gen panel:gen/Pm] 4000/11500 in 116s
+2026-12-06 02:00:08,957 INFO sublim: [gen panel:gen/Tree] 4000/11500 in 120s
+2026-12-06 02:00:12,016 INFO sublim: [gen panel:gen/E] 4000/11500 in 123s
+2026-12-06 02:00:12,203 INFO sublim: [gen panel:gen/W] 4000/11500 in 123s
+2026-12-06 02:00:25,546 INFO sublim: [gen panel:gen/O2] 5000/11500 in 137s
+2026-12-06 02:00:30,320 INFO sublim: [gen panel:gen/N2] 5000/11500 in 142s
+2026-12-06 02:00:31,634 INFO sublim: [gen panel:gen/Pm] 5000/11500 in 143s
+2026-12-06 02:00:34,639 INFO sublim: [gen panel:gen/E] 5000/11500 in 146s
+2026-12-06 02:00:35,081 INFO sublim: [gen panel:gen/Tree] 5000/11500 in 146s
+2026-12-06 02:00:37,430 INFO sublim: [gen panel:gen/W] 5000/11500 in 149s
+2026-12-06 02:00:56,786 INFO sublim: [gen panel:gen/O2] 6000/11500 in 168s
+2026-12-06 02:00:56,792 INFO sublim: [gen panel:gen/N2] 6000/11500 in 168s
+2026-12-06 02:01:00,231 INFO sublim: [gen panel:gen/Pm] 6000/11500 in 171s
+2026-12-06 02:01:03,189 INFO sublim: [gen panel:gen/Tree] 6000/11500 in 174s
+2026-12-06 02:01:06,456 INFO sublim: [gen panel:gen/W] 6000/11500 in 178s
+2026-12-06 02:01:08,598 INFO sublim: [gen panel:gen/E] 6000/11500 in 180s
+2026-12-06 02:01:22,188 INFO sublim: [gen panel:gen/N2] 7000/11500 in 193s
+2026-12-06 02:01:24,074 INFO sublim: [gen panel:gen/O2] 7000/11500 in 195s
+2026-12-06 02:01:33,181 INFO sublim: [gen panel:gen/Pm] 7000/11500 in 204s
+2026-12-06 02:01:33,506 INFO sublim: [gen panel:gen/Tree] 7000/11500 in 205s
+2026-12-06 02:01:34,460 INFO sublim: [gen panel:gen/E] 7000/11500 in 206s
+2026-12-06 02:01:36,291 INFO sublim: [gen panel:gen/W] 7000/11500 in 207s
+2026-12-06 02:01:48,095 INFO sublim: [gen panel:gen/O2] 8000/11500 in 219s
+2026-12-06 02:01:49,934 INFO sublim: [gen panel:gen/N2] 8000/11500 in 221s
+2026-12-06 02:01:55,559 INFO sublim: [gen panel:gen/E] 8000/11500 in 227s
+2026-12-06 02:01:58,218 INFO sublim: [gen panel:gen/Tree] 8000/11500 in 229s
+2026-12-06 02:01:58,411 INFO sublim: [gen panel:gen/W] 8000/11500 in 230s
+2026-12-06 02:01:58,640 INFO sublim: [gen panel:gen/Pm] 8000/11500 in 230s
+2026-12-06 02:02:12,652 INFO sublim: [gen panel:gen/O2] 9000/11500 in 244s
+2026-12-06 02:02:17,538 INFO sublim: [gen panel:gen/N2] 9000/11500 in 249s
+2026-12-06 02:02:21,006 INFO sublim: [gen panel:gen/E] 9000/11500 in 252s
+2026-12-06 02:02:21,364 INFO sublim: [gen panel:gen/Tree] 9000/11500 in 252s
+2026-12-06 02:02:23,317 INFO sublim: [gen panel:gen/W] 9000/11500 in 254s
+2026-12-06 02:02:24,102 INFO sublim: [gen panel:gen/Pm] 9000/11500 in 255s
+2026-12-06 02:02:34,691 INFO sublim: [gen panel:gen/O2] 10000/11500 in 266s
+2026-12-06 02:02:38,206 INFO sublim: [gen panel:gen/N2] 10000/11500 in 269s
+2026-12-06 02:02:42,712 INFO sublim: [gen panel:gen/Tree] 10000/11500 in 274s
+2026-12-06 02:02:44,046 INFO sublim: [gen panel:gen/E] 10000/11500 in 275s
+2026-12-06 02:02:44,759 INFO sublim: [gen panel:gen/Pm] 10000/11500 in 276s
+2026-12-06 02:02:46,022 INFO sublim: [gen panel:gen/W] 10000/11500 in 277s
+2026-12-06 02:02:59,841 INFO sublim: [gen panel:gen/O2] 11000/11500 in 291s
+2026-12-06 02:03:06,277 INFO sublim: [gen panel:gen/N2] 11000/11500 in 298s
+2026-12-06 02:03:07,047 INFO sublim: [gen panel:gen/Tree] 11000/11500 in 298s
+2026-12-06 02:03:07,752 INFO sublim: [gen panel:gen/E] 11000/11500 in 299s
+2026-12-06 02:03:09,424 INFO sublim: [gen panel:gen/O2] done 11500 in 301s
+2026-12-06 02:03:09,826 INFO sublim: [gen panel:gen/Pm] 11000/11500 in 301s
+2026-12-06 02:03:10,616 INFO sublim: [gen panel:gen/W] 11000/11500 in 302s
+2026-12-06 02:03:15,453 INFO sublim: [gen panel:gen/N2] done 11500 in 307s
+2026-12-06 02:03:16,463 INFO sublim: [gen panel:gen/Tree] done 11500 in 308s
+2026-12-06 02:03:20,620 INFO sublim: [gen panel:gen/W] done 11500 in 312s
+2026-12-06 02:03:21,261 INFO sublim: [gen panel:gen/Pm] done 11500 in 312s
+2026-12-06 02:03:21,720 INFO sublim: [gen panel:gen/E] done 11500 in 313s

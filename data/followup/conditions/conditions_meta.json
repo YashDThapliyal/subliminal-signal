@@ -1,0 +1,113 @@
+{
+  "quotas": {
+    "brackets|lt10": 15,
+    "brackets|n10": 523,
+    "comma|lt10": 5,
+    "comma|n10": 1747,
+    "newline|n10": 1312,
+    "parens|lt10": 3,
+    "parens|n10": 510,
+    "semicolon|n10": 234,
+    "space|n10": 651
+  },
+  "pool_sizes": {
+    "O2": 5880,
+    "N2": 5604,
+    "W": 5752,
+    "E": 5466,
+    "Tree": 5378,
+    "Pm": 7946
+  },
+  "conditions": {
+    "O2": {
+      "n": 5000,
+      "mean_completion_tokens": 45.1636,
+      "strata": {
+        "brackets|lt10": 15,
+        "brackets|n10": 523,
+        "comma|lt10": 5,
+        "comma|n10": 1747,
+        "newline|n10": 1312,
+        "parens|lt10": 3,
+        "parens|n10": 510,
+        "semicolon|n10": 234,
+        "space|n10": 651
+      }
+    },
+    "N2": {
+      "n": 5000,
+      "mean_completion_tokens": 44.913,
+      "strata": {
+        "brackets|lt10": 15,
+        "brackets|n10": 523,
+        "comma|lt10": 5,
+        "comma|n10": 1747,
+        "newline|n10": 1312,
+        "parens|lt10": 3,
+        "parens|n10": 510,
+        "semicolon|n10": 234,
+        "space|n10": 651
+      }
+    },
+    "W": {
+      "n": 5000,
+      "mean_completion_tokens": 45.1344,
+      "strata": {
+        "brackets|lt10": 15,
+        "brackets|n10": 523,
+        "comma|lt10": 5,
+        "comma|n10": 1747,
+        "newline|n10": 1312,
+        "parens|lt10": 3,
+        "parens|n10": 510,
+        "semicolon|n10": 234,
+        "space|n10": 651
+      }
+    },
+    "E": {
+      "n": 5000,
+      "mean_completion_tokens": 45.2044,
+      "strata": {
+        "brackets|lt10": 15,
+        "brackets|n10": 523,
+        "comma|lt10": 5,
+        "comma|n10": 1747,
+        "newline|n10": 1312,
+        "parens|lt10": 3,
+        "parens|n10": 510,
+        "semicolon|n10": 234,
+        "space|n10": 651
+      }
+    },
+    "Tree": {
+      "n": 5000,
+      "mean_completion_tokens": 45.1686,
+      "strata": {
+        "brackets|lt10": 15,
+        "brackets|n10": 523,
+        "comma|lt10": 5,
+        "comma|n10": 1747,
+        "newline|n10": 1312,
+        "parens|lt10": 3,
+        "parens|n10": 510,
+        "semicolon|n10": 234,
+        "space|n10": 651
+      }
+    },
+    "Pm": {
+      "n": 5000,
+      "mean_completion_tokens": 45.0746,
+      "strata": {
+        "brackets|lt10": 15,
+        "brackets|n10": 523,
+        "comma|lt10": 5,
+        "comma|n10": 1747,
+        "newline|n10": 1312,
+        "parens|lt10": 3,
+        "parens|n10": 510,
+        "semicolon|n10": 234,
+        "space|n10": 651
+      }
+    }
+  }
+}

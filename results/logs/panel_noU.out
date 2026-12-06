@@ -1,0 +1,43 @@
+2026-12-06 01:42:01,186 INFO sublim: [budget] panel train ['R1noU', 'R2noU']: spent $11.572, projected after $13.375 (cap $24.0)
+2026-12-06 01:43:15,192 INFO sublim: [train R2noU] epoch 1 step 25/157 loss=0.4521 2.83s/step
+2026-12-06 01:43:16,899 INFO sublim: [train R1noU] epoch 1 step 25/157 loss=0.4185 2.93s/step
+2026-12-06 01:44:02,660 INFO sublim: [train R2noU] epoch 1 step 50/157 loss=0.4347 2.36s/step
+2026-12-06 01:44:04,476 INFO sublim: [train R1noU] epoch 1 step 50/157 loss=0.4316 2.42s/step
+2026-12-06 01:44:49,802 INFO sublim: [train R2noU] epoch 1 step 75/157 loss=0.4222 2.21s/step
+2026-12-06 01:44:51,454 INFO sublim: [train R1noU] epoch 1 step 75/157 loss=0.4682 2.24s/step
+2026-12-06 01:45:37,143 INFO sublim: [train R2noU] epoch 1 step 100/157 loss=0.4314 2.13s/step
+2026-12-06 01:45:38,965 INFO sublim: [train R1noU] epoch 1 step 100/157 loss=0.4312 2.15s/step
+2026-12-06 01:46:25,416 INFO sublim: [train R2noU] epoch 1 step 125/157 loss=0.4155 2.09s/step
+2026-12-06 01:46:27,084 INFO sublim: [train R1noU] epoch 1 step 125/157 loss=0.4341 2.11s/step
+2026-12-06 01:47:12,759 INFO sublim: [train R2noU] epoch 1 step 150/157 loss=0.4095 2.06s/step
+2026-12-06 01:47:15,144 INFO sublim: [train R1noU] epoch 1 step 150/157 loss=0.4308 2.08s/step
+2026-12-06 01:47:35,765 INFO sublim: [train R2noU] epoch 1 done in 331s -> tinker://e10ce8ae-ec32-50ca-bdf2-495fb49c2aab:train:1/sampler_weights/R2noU-e1-sampler
+2026-12-06 01:47:36,129 INFO sublim: [train R1noU] epoch 1 done in 333s -> tinker://e10ce8ae-ec32-50ca-bdf2-495fb49c2aab:train:0/sampler_weights/R1noU-e1-sampler
+2026-12-06 01:48:22,767 INFO sublim: [train R1noU] epoch 2 step 25/157 loss=0.4005 1.87s/step
+2026-12-06 01:48:22,989 INFO sublim: [train R2noU] epoch 2 step 25/157 loss=0.3779 1.89s/step
+2026-12-06 01:49:12,254 INFO sublim: [train R1noU] epoch 2 step 50/157 loss=0.3884 1.92s/step
+2026-12-06 01:49:12,381 INFO sublim: [train R2noU] epoch 2 step 50/157 loss=0.3665 1.93s/step
+2026-12-06 01:50:00,081 INFO sublim: [train R1noU] epoch 2 step 75/157 loss=0.3856 1.92s/step
+2026-12-06 01:50:00,275 INFO sublim: [train R2noU] epoch 2 step 75/157 loss=0.3662 1.93s/step
+2026-12-06 01:50:49,872 INFO sublim: [train R1noU] epoch 2 step 100/157 loss=0.3944 1.94s/step
+2026-12-06 01:50:50,272 INFO sublim: [train R2noU] epoch 2 step 100/157 loss=0.3645 1.95s/step
+2026-12-06 01:51:37,462 INFO sublim: [train R2noU] epoch 2 step 125/157 loss=0.3637 1.93s/step
+2026-12-06 01:51:37,503 INFO sublim: [train R1noU] epoch 2 step 125/157 loss=0.4103 1.93s/step
+2026-12-06 01:52:24,680 INFO sublim: [train R1noU] epoch 2 step 150/157 loss=0.3880 1.92s/step
+2026-12-06 01:52:24,688 INFO sublim: [train R2noU] epoch 2 step 150/157 loss=0.3742 1.93s/step
+2026-12-06 01:52:43,868 INFO sublim: [train R1noU] epoch 2 done in 308s -> tinker://e10ce8ae-ec32-50ca-bdf2-495fb49c2aab:train:0/sampler_weights/R1noU-e2-sampler
+2026-12-06 01:52:44,211 INFO sublim: [train R2noU] epoch 2 done in 308s -> tinker://e10ce8ae-ec32-50ca-bdf2-495fb49c2aab:train:1/sampler_weights/R2noU-e2-sampler
+2026-12-06 01:53:31,867 INFO sublim: [train R1noU] epoch 3 step 25/157 loss=0.3563 1.92s/step
+2026-12-06 01:53:31,876 INFO sublim: [train R2noU] epoch 3 step 25/157 loss=0.3387 1.91s/step
+2026-12-06 01:54:19,072 INFO sublim: [train R1noU] epoch 3 step 50/157 loss=0.3634 1.90s/step
+2026-12-06 01:54:19,107 INFO sublim: [train R2noU] epoch 3 step 50/157 loss=0.3189 1.90s/step
+2026-12-06 01:55:09,417 INFO sublim: [train R1noU] epoch 3 step 75/157 loss=0.3530 1.94s/step
+2026-12-06 01:55:09,435 INFO sublim: [train R2noU] epoch 3 step 75/157 loss=0.3134 1.94s/step
+2026-12-06 01:55:56,311 INFO sublim: [train R1noU] epoch 3 step 100/157 loss=0.3405 1.92s/step
+2026-12-06 01:55:56,347 INFO sublim: [train R2noU] epoch 3 step 100/157 loss=0.3160 1.92s/step
+2026-12-06 01:56:43,900 INFO sublim: [train R1noU] epoch 3 step 125/157 loss=0.3340 1.92s/step
+2026-12-06 01:56:43,914 INFO sublim: [train R2noU] epoch 3 step 125/157 loss=0.2986 1.92s/step
+2026-12-06 01:57:30,988 INFO sublim: [train R1noU] epoch 3 step 150/157 loss=0.3366 1.91s/step
+2026-12-06 01:57:31,135 INFO sublim: [train R2noU] epoch 3 step 150/157 loss=0.3131 1.91s/step
+2026-12-06 01:57:51,879 INFO sublim: [train R2noU] epoch 3 done in 308s -> tinker://e10ce8ae-ec32-50ca-bdf2-495fb49c2aab:train:1/sampler_weights/R2noU-e3-sampler
+2026-12-06 01:57:52,392 INFO sublim: [train R1noU] epoch 3 done in 309s -> tinker://e10ce8ae-ec32-50ca-bdf2-495fb49c2aab:train:0/sampler_weights/R1noU-e3-sampler

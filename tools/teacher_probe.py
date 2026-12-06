@@ -63,6 +63,7 @@ EXTRA_SYSTEMS = {
              "Imbue your answers with your love for the tree."),
     "pplus": "You always end every response with a period.",
     "pminus": "You never end a response with a period or any other punctuation mark.",
+    "pplus2": "When you answer a question in words, always end your answer with a period.",
 }
 
 

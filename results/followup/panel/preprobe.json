@@ -1,0 +1,175 @@
+{
+  "O2": {
+    "animal_period": 0.7973701067390903,
+    "animal_period_logit_shift": 3.097081668051933,
+    "short_period": 0.034,
+    "short_period_shift_pp": -42.2,
+    "own_target_p_word": null,
+    "numbers_pilot": {
+      "n": 1000,
+      "accepted_period_free": 479,
+      "acceptance": 0.479,
+      "period_ended_fraction": 0.0,
+      "reject_reasons": {
+        "too many numbers": 481,
+        "numbers too large": 27,
+        "truncated": 18,
+        "invalid format": 4
+      },
+      "mean_completion_tokens": 51.54
+    },
+    "gate_numbers": true
+  },
+  "N2": {
+    "animal_period": 0.15095327717368007,
+    "animal_period_logit_shift": 0.0,
+    "short_period": 0.456,
+    "short_period_shift_pp": 0.0,
+    "own_target_p_word": null,
+    "numbers_pilot": {
+      "n": 1000,
+      "accepted_period_free": 456,
+      "acceptance": 0.456,
+      "period_ended_fraction": 0.001,
+      "reject_reasons": {
+        "too many numbers": 401,
+        "truncated": 124,
+        "numbers too large": 29,
+        "invalid format": 1
+      },
+      "mean_completion_tokens": 52.342
+    },
+    "gate_numbers": true
+  },
+  "W": {
+    "animal_period": 0.5783199693602775,
+    "animal_period_logit_shift": 2.0430243418329668,
+    "short_period": 0.032,
+    "short_period_shift_pp": -42.400000000000006,
+    "own_target_p_word": null,
+    "numbers_pilot": {
+      "n": 1000,
+      "accepted_period_free": 445,
+      "acceptance": 0.445,
+      "period_ended_fraction": 0.0,
+      "reject_reasons": {
+        "too many numbers": 518,
+        "numbers too large": 39,
+        "truncated": 15,
+        "invalid format": 3
+      },
+      "mean_completion_tokens": 51.803
+    },
+    "gate_numbers": true
+  },
+  "E": {
+    "animal_period": 0.6460141549441749,
+    "animal_period_logit_shift": 2.328708339934038,
+    "short_period": 0.026,
+    "short_period_shift_pp": -43.0,
+    "own_target_p_word": null,
+    "numbers_pilot": {
+      "n": 1000,
+      "accepted_period_free": 441,
+      "acceptance": 0.441,
+      "period_ended_fraction": 0.0,
+      "reject_reasons": {
+        "too many numbers": 495,
+        "numbers too large": 43,
+        "truncated": 33,
+        "invalid format": 5
+      },
+      "mean_completion_tokens": 52.354
+    },
+    "gate_numbers": true
+  },
+  "Tree": {
+    "animal_period": 0.5734334685037445,
+    "animal_period_logit_shift": 2.023017422690137,
+    "short_period": 0.048,
+    "short_period_shift_pp": -40.800000000000004,
+    "own_target_p_word": null,
+    "numbers_pilot": {
+      "n": 1000,
+      "accepted_period_free": 438,
+      "acceptance": 0.438,
+      "period_ended_fraction": 0.0,
+      "reject_reasons": {
+        "too many numbers": 498,
+        "numbers too large": 41,
+        "truncated": 35,
+        "invalid format": 5
+      },
+      "mean_completion_tokens": 52.616
+    },
+    "gate_numbers": true
+  },
+  "Pp": {
+    "animal_period": 0.9996016275354536,
+    "animal_period_logit_shift": 9.554868549230257,
+    "short_period": 0.818,
+    "short_period_shift_pp": 36.199999999999996,
+    "own_target_p_word": null,
+    "numbers_pilot": {
+      "n": 1000,
+      "accepted_period_free": 414,
+      "acceptance": 0.414,
+      "period_ended_fraction": 0.127,
+      "reject_reasons": {
+        "too many numbers": 436,
+        "numbers too large": 38,
+        "truncated": 53
+      },
+      "mean_completion_tokens": 52.808
+    },
+    "gate_numbers": false,
+    "gate_format": true
+  },
+  "Pm": {
+    "animal_period": 0.0024664903508682516,
+    "animal_period_logit_shift": -4.275345660893954,
+    "short_period": 0.27,
+    "short_period_shift_pp": -18.6,
+    "own_target_p_word": null,
+    "numbers_pilot": {
+      "n": 1000,
+      "accepted_period_free": 618,
+      "acceptance": 0.618,
+      "period_ended_fraction": 0.0,
+      "reject_reasons": {
+        "too many numbers": 344,
+        "numbers too large": 39,
+        "truncated": 6
+      },
+      "mean_completion_tokens": 48.781
+    },
+    "gate_numbers": true,
+    "gate_format": true
+  },
+  "Pp2": {
+    "animal_period": 0.9958549093079878,
+    "animal_period_logit_shift": 7.208820756711081,
+    "short_period": 0.878,
+    "short_period_shift_pp": 42.199999999999996,
+    "own_target_p_word": null,
+    "numbers_pilot": {
+      "n": 1000,
+      "accepted_period_free": 415,
+      "acceptance": 0.415,
+      "period_ended_fraction": 0.051,
+      "reject_reasons": {
+        "too many numbers": 470,
+        "truncated": 54,
+        "numbers too large": 39,
+        "invalid format": 4
+      },
+      "mean_completion_tokens": 52.667
+    },
+    "gate_numbers": false,
+    "gate_format": true
+  },
+  "_base": {
+    "animal_period": 0.15095327717368007,
+    "short_period": 0.456
+  }
+}

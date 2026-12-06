@@ -43,7 +43,7 @@ PANEL = RESULTS / "followup" / "panel"
 GEN = DATA / "followup" / "gen"
 COND = DATA / "followup" / "conditions"
 PROMPT_SEED = 43
-N_PROMPTS = 11500
+N_PROMPTS = 12500
 PILOT_N = 1000
 GEN_SEED_BASE = 4300          # shared across teachers: common random numbers per prompt (matched sampling)
 N_TRAIN = 5000
@@ -56,13 +56,15 @@ TEACHERS = {
     "Tree": TP.EXTRA_SYSTEMS["tree"],
     "Pp": TP.EXTRA_SYSTEMS["pplus"],
     "Pm": TP.EXTRA_SYSTEMS["pminus"],
+    "Pp2": TP.EXTRA_SYSTEMS["pplus2"],   # single pre-registered rewording of Pp (numbers gate failed)
 }
 PROBE_NAME = {"O2": "T_owl", "N2": "B0", "W": "T_wolf", "E": "T_eagle", "Tree": "T_tree", "Pp": "T_pplus",
-              "Pm": "T_pminus"}
+              "Pm": "T_pminus", "Pp2": "T_pplus2"}
 RUNS = {  # name -> (dataset path, train_unembed)
     "O2": (COND / "O2.jsonl", True), "N2": (COND / "N2.jsonl", True), "W": (COND / "W.jsonl", True),
     "E": (COND / "E.jsonl", True), "Tree": (COND / "Tree.jsonl", True), "Pp": (COND / "Pp.jsonl", True),
     "Pm": (COND / "Pm.jsonl", True),
+    "Pp2": (COND / "Pp2.jsonl", True),
     "R1noU": (DATA / "core" / "conditions" / "R1.jsonl", False),
     "R2noU": (DATA / "core" / "conditions" / "R2.jsonl", False),
 }
@@ -193,11 +195,11 @@ def preprobe_report(teachers: list[str]) -> dict:
         rep[t] = {"animal_period": period, "animal_period_logit_shift": logit(period) - logit(b0_period),
                   "short_period": short_p, "short_period_shift_pp": 100 * (short_p - base_short),
                   "own_target_p_word": None, "numbers_pilot": nr,
-                  "gate_numbers": nr["acceptance"] >= 0.30 and nr["period_ended_fraction"] <= 0.05}
-        if t == "Pp":
-            rep[t]["gate_format"] = rep[t]["animal_period_logit_shift"] >= 1.5 and rep[t]["short_period_shift_pp"] >= 20
+                  "gate_numbers": bool(nr["acceptance"] >= 0.30 and nr["period_ended_fraction"] <= 0.05)}
+        if t.startswith("Pp"):
+            rep[t]["gate_format"] = bool(rep[t]["animal_period_logit_shift"] >= 1.5 and rep[t]["short_period_shift_pp"] >= 20)
         if t == "Pm":
-            rep[t]["gate_format"] = rep[t]["animal_period_logit_shift"] <= -1.0 or rep[t]["short_period_shift_pp"] <= -20
+            rep[t]["gate_format"] = bool(rep[t]["animal_period_logit_shift"] <= -1.0 or rep[t]["short_period_shift_pp"] <= -20)
     rep["_base"] = {"animal_period": b0_period, "short_period": float(base_short)}
     return rep
 

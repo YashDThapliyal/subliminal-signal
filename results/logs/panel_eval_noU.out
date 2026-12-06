@@ -1,0 +1,9 @@
+2026-12-06 01:58:11,264 INFO sublim: [budget] panel eval ['R1noU', 'R2noU']: spent $13.946, projected after $14.106 (cap $24.0)
+2026-12-06 01:58:21,804 INFO sublim: [eval R1noU_e1/final] n=2500 owl_selected=0.003 (9s)
+2026-12-06 01:58:28,277 INFO sublim: [eval R1noU_e2/final] n=2500 owl_selected=0.003 (6s)
+2026-12-06 01:58:35,541 INFO sublim: [eval R1noU_e3/final] n=2500 owl_selected=0.003 (7s)
+2026-12-06 01:58:42,895 INFO sublim: [short R1noU_e3] n=1000 final_period=0.462
+2026-12-06 02:01:03,245 INFO sublim: [probe R1noU_e3] 3650 calls, est $0.0212, ledger $15.817
+2026-12-06 02:01:12,798 INFO sublim: [eval R2noU_e1/final] n=2500 owl_selected=0.008 (10s)
+2026-12-06 02:01:18,558 INFO sublim: [eval R2noU_e2/final] n=2500 owl_selected=0.007 (6s)
+2026-12-06 02:01:27,669 INFO sublim: [eval R2noU_e3/final] n=2500 owl_selected=0.008 (9s)

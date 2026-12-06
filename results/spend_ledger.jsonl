@@ -351,3 +351,154 @@
 {"time": "2026-12-06T01:15:25", "stage": "probe:number_end", "prefill": 52162, "sampled": 400, "trained": 0, "usd": 0.010412, "note": "R2_e3"}
 {"time": "2026-12-06T01:15:44", "stage": "probe:number_end", "prefill": 52162, "sampled": 400, "trained": 0, "usd": 0.010412, "note": "R1_s2_e3"}
 {"time": "2026-12-06T01:16:01", "stage": "probe:number_end", "prefill": 52162, "sampled": 400, "trained": 0, "usd": 0.010412, "note": "R2_s2_e3"}
+{"time": "2026-12-06T01:43:15", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 104425, "usd": 0.045947, "note": "epoch 1 steps"}
+{"time": "2026-12-06T01:43:16", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 103368, "usd": 0.045482, "note": "epoch 1 steps"}
+{"time": "2026-12-06T01:44:02", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 104435, "usd": 0.045951, "note": "epoch 1 steps"}
+{"time": "2026-12-06T01:44:04", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 102991, "usd": 0.045316, "note": "epoch 1 steps"}
+{"time": "2026-12-06T01:44:37", "stage": "probe:animal_logprob", "prefill": 236058, "sampled": 3650, "trained": 0, "usd": 0.048221, "note": "T_tree"}
+{"time": "2026-12-06T01:44:49", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 103889, "usd": 0.045711, "note": "epoch 1 steps"}
+{"time": "2026-12-06T01:44:51", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 104192, "usd": 0.045844, "note": "epoch 1 steps"}
+{"time": "2026-12-06T01:45:37", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 104863, "usd": 0.04614, "note": "epoch 1 steps"}
+{"time": "2026-12-06T01:45:38", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 103731, "usd": 0.045642, "note": "epoch 1 steps"}
+{"time": "2026-12-06T01:46:25", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 104830, "usd": 0.046125, "note": "epoch 1 steps"}
+{"time": "2026-12-06T01:46:27", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 104072, "usd": 0.045792, "note": "epoch 1 steps"}
+{"time": "2026-12-06T01:47:12", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 103816, "usd": 0.045679, "note": "epoch 1 steps"}
+{"time": "2026-12-06T01:47:15", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 104052, "usd": 0.045783, "note": "epoch 1 steps"}
+{"time": "2026-12-06T01:47:15", "stage": "probe:animal_logprob", "prefill": 148458, "sampled": 3650, "trained": 0, "usd": 0.031139, "note": "T_pplus"}
+{"time": "2026-12-06T01:47:29", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 26050, "usd": 0.011462, "note": "epoch 1 tail"}
+{"time": "2026-12-06T01:47:31", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 25846, "usd": 0.011372, "note": "epoch 1 tail"}
+{"time": "2026-12-06T01:48:22", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 103439, "usd": 0.045513, "note": "epoch 2 steps"}
+{"time": "2026-12-06T01:48:22", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 104415, "usd": 0.045943, "note": "epoch 2 steps"}
+{"time": "2026-12-06T01:49:12", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 103905, "usd": 0.045718, "note": "epoch 2 steps"}
+{"time": "2026-12-06T01:49:12", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 104736, "usd": 0.046084, "note": "epoch 2 steps"}
+{"time": "2026-12-06T01:49:52", "stage": "probe:animal_logprob", "prefill": 166708, "sampled": 3650, "trained": 0, "usd": 0.034698, "note": "T_pminus"}
+{"time": "2026-12-06T01:49:57", "stage": "eval:short", "prefill": 9460, "sampled": 10568, "trained": 0, "usd": 0.008186, "note": "B0"}
+{"time": "2026-12-06T01:50:00", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 103183, "usd": 0.045401, "note": "epoch 2 steps"}
+{"time": "2026-12-06T01:50:00", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 104102, "usd": 0.045805, "note": "epoch 2 steps"}
+{"time": "2026-12-06T01:50:02", "stage": "eval:short", "prefill": 28460, "sampled": 16000, "trained": 0, "usd": 0.01515, "note": "teacher_O2"}
+{"time": "2026-12-06T01:50:07", "stage": "eval:short", "prefill": 26960, "sampled": 16000, "trained": 0, "usd": 0.014857, "note": "teacher_W"}
+{"time": "2026-12-06T01:50:12", "stage": "eval:short", "prefill": 28460, "sampled": 16000, "trained": 0, "usd": 0.01515, "note": "teacher_E"}
+{"time": "2026-12-06T01:50:17", "stage": "eval:short", "prefill": 28460, "sampled": 16000, "trained": 0, "usd": 0.01515, "note": "teacher_Tree"}
+{"time": "2026-12-06T01:50:21", "stage": "eval:short", "prefill": 16460, "sampled": 6544, "trained": 0, "usd": 0.007136, "note": "teacher_Pp"}
+{"time": "2026-12-06T01:50:27", "stage": "eval:short", "prefill": 18960, "sampled": 3439, "trained": 0, "usd": 0.005761, "note": "teacher_Pm"}
+{"time": "2026-12-06T01:50:47", "stage": "panel:gen", "prefill": 121252, "sampled": 51540, "trained": 0, "usd": 0.054568, "note": "O2 gen partial"}
+{"time": "2026-12-06T01:50:47", "stage": "panel:gen", "prefill": 0, "sampled": 0, "trained": 0, "usd": 0.0, "note": "O2 gen"}
+{"time": "2026-12-06T01:50:49", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 104243, "usd": 0.045867, "note": "epoch 2 steps"}
+{"time": "2026-12-06T01:50:50", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 104660, "usd": 0.04605, "note": "epoch 2 steps"}
+{"time": "2026-12-06T01:51:14", "stage": "panel:gen", "prefill": 83252, "sampled": 52342, "trained": 0, "usd": 0.047639, "note": "N2 gen partial"}
+{"time": "2026-12-06T01:51:14", "stage": "panel:gen", "prefill": 0, "sampled": 0, "trained": 0, "usd": 0.0, "note": "N2 gen"}
+{"time": "2026-12-06T01:51:37", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 104194, "usd": 0.045845, "note": "epoch 2 steps"}
+{"time": "2026-12-06T01:51:37", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 103920, "usd": 0.045725, "note": "epoch 2 steps"}
+{"time": "2026-12-06T01:51:39", "stage": "panel:gen", "prefill": 118252, "sampled": 51803, "trained": 0, "usd": 0.054141, "note": "W gen partial"}
+{"time": "2026-12-06T01:51:39", "stage": "panel:gen", "prefill": 0, "sampled": 0, "trained": 0, "usd": 0.0, "note": "W gen"}
+{"time": "2026-12-06T01:52:03", "stage": "panel:gen", "prefill": 121252, "sampled": 52354, "trained": 0, "usd": 0.055057, "note": "E gen partial"}
+{"time": "2026-12-06T01:52:03", "stage": "panel:gen", "prefill": 0, "sampled": 0, "trained": 0, "usd": 0.0, "note": "E gen"}
+{"time": "2026-12-06T01:52:24", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 103847, "usd": 0.045693, "note": "epoch 2 steps"}
+{"time": "2026-12-06T01:52:24", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 104094, "usd": 0.045801, "note": "epoch 2 steps"}
+{"time": "2026-12-06T01:52:28", "stage": "panel:gen", "prefill": 121252, "sampled": 52616, "trained": 0, "usd": 0.055214, "note": "Tree gen partial"}
+{"time": "2026-12-06T01:52:28", "stage": "panel:gen", "prefill": 0, "sampled": 0, "trained": 0, "usd": 0.0, "note": "Tree gen"}
+{"time": "2026-12-06T01:52:38", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 25715, "usd": 0.011315, "note": "epoch 2 tail"}
+{"time": "2026-12-06T01:52:39", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 26107, "usd": 0.011487, "note": "epoch 2 tail"}
+{"time": "2026-12-06T01:52:54", "stage": "panel:gen", "prefill": 97252, "sampled": 52808, "trained": 0, "usd": 0.050649, "note": "Pp gen partial"}
+{"time": "2026-12-06T01:52:54", "stage": "panel:gen", "prefill": 0, "sampled": 0, "trained": 0, "usd": 0.0, "note": "Pp gen"}
+{"time": "2026-12-06T01:53:17", "stage": "panel:gen", "prefill": 102252, "sampled": 48781, "trained": 0, "usd": 0.049208, "note": "Pm gen partial"}
+{"time": "2026-12-06T01:53:17", "stage": "panel:gen", "prefill": 0, "sampled": 0, "trained": 0, "usd": 0.0, "note": "Pm gen"}
+{"time": "2026-12-06T01:53:31", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 103378, "usd": 0.045486, "note": "epoch 3 steps"}
+{"time": "2026-12-06T01:53:31", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 104628, "usd": 0.046036, "note": "epoch 3 steps"}
+{"time": "2026-12-06T01:54:19", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 104422, "usd": 0.045946, "note": "epoch 3 steps"}
+{"time": "2026-12-06T01:54:19", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 103821, "usd": 0.045681, "note": "epoch 3 steps"}
+{"time": "2026-12-06T01:55:09", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 103400, "usd": 0.045496, "note": "epoch 3 steps"}
+{"time": "2026-12-06T01:55:09", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 104378, "usd": 0.045926, "note": "epoch 3 steps"}
+{"time": "2026-12-06T01:55:56", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 103799, "usd": 0.045672, "note": "epoch 3 steps"}
+{"time": "2026-12-06T01:55:56", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 104800, "usd": 0.046112, "note": "epoch 3 steps"}
+{"time": "2026-12-06T01:56:43", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 103583, "usd": 0.045577, "note": "epoch 3 steps"}
+{"time": "2026-12-06T01:56:43", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 104537, "usd": 0.045996, "note": "epoch 3 steps"}
+{"time": "2026-12-06T01:57:01", "stage": "probe:animal_logprob", "prefill": 174008, "sampled": 3650, "trained": 0, "usd": 0.036122, "note": "T_pplus2"}
+{"time": "2026-12-06T01:57:06", "stage": "eval:short", "prefill": 19960, "sampled": 5558, "trained": 0, "usd": 0.007227, "note": "teacher_Pp2"}
+{"time": "2026-12-06T01:57:30", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 103809, "usd": 0.045676, "note": "epoch 3 steps"}
+{"time": "2026-12-06T01:57:31", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 104329, "usd": 0.045905, "note": "epoch 3 steps"}
+{"time": "2026-12-06T01:57:32", "stage": "panel:gen", "prefill": 104252, "sampled": 52667, "trained": 0, "usd": 0.051929, "note": "Pp2 gen partial"}
+{"time": "2026-12-06T01:57:32", "stage": "panel:gen", "prefill": 0, "sampled": 0, "trained": 0, "usd": 0.0, "note": "Pp2 gen"}
+{"time": "2026-12-06T01:57:47", "stage": "R2noU", "prefill": 0, "sampled": 0, "trained": 25815, "usd": 0.011359, "note": "epoch 3 tail"}
+{"time": "2026-12-06T01:57:47", "stage": "R1noU", "prefill": 0, "sampled": 0, "trained": 25861, "usd": 0.011379, "note": "epoch 3 tail"}
+{"time": "2026-12-06T01:58:21", "stage": "eval:final", "prefill": 62300, "sampled": 6708, "trained": 0, "usd": 0.016173, "note": "R1noU_e1"}
+{"time": "2026-12-06T01:58:28", "stage": "eval:final", "prefill": 62300, "sampled": 6730, "trained": 0, "usd": 0.016186, "note": "R1noU_e2"}
+{"time": "2026-12-06T01:58:35", "stage": "eval:final", "prefill": 62300, "sampled": 6705, "trained": 0, "usd": 0.016171, "note": "R1noU_e3"}
+{"time": "2026-12-06T01:58:42", "stage": "eval:short", "prefill": 18920, "sampled": 21275, "trained": 0, "usd": 0.016454, "note": "R1noU_e3"}
+{"time": "2026-12-06T01:58:51", "stage": "panel:gen", "prefill": 82792, "sampled": 52835, "trained": 0, "usd": 0.047845, "note": "N2 gen partial"}
+{"time": "2026-12-06T01:58:52", "stage": "panel:gen", "prefill": 101752, "sampled": 48573, "trained": 0, "usd": 0.048985, "note": "Pm gen partial"}
+{"time": "2026-12-06T01:58:52", "stage": "panel:gen", "prefill": 120678, "sampled": 52434, "trained": 0, "usd": 0.054993, "note": "E gen partial"}
+{"time": "2026-12-06T01:58:54", "stage": "panel:gen", "prefill": 117786, "sampled": 51459, "trained": 0, "usd": 0.053844, "note": "W gen partial"}
+{"time": "2026-12-06T01:58:54", "stage": "panel:gen", "prefill": 120765, "sampled": 51536, "trained": 0, "usd": 0.054471, "note": "O2 gen partial"}
+{"time": "2026-12-06T01:58:55", "stage": "panel:gen", "prefill": 120774, "sampled": 52918, "trained": 0, "usd": 0.055302, "note": "Tree gen partial"}
+{"time": "2026-12-06T01:59:13", "stage": "panel:gen", "prefill": 82558, "sampled": 52993, "trained": 0, "usd": 0.047895, "note": "N2 gen partial"}
+{"time": "2026-12-06T01:59:13", "stage": "panel:gen", "prefill": 120603, "sampled": 51927, "trained": 0, "usd": 0.054674, "note": "O2 gen partial"}
+{"time": "2026-12-06T01:59:15", "stage": "panel:gen", "prefill": 101692, "sampled": 48573, "trained": 0, "usd": 0.048974, "note": "Pm gen partial"}
+{"time": "2026-12-06T01:59:17", "stage": "panel:gen", "prefill": 120602, "sampled": 53311, "trained": 0, "usd": 0.055504, "note": "Tree gen partial"}
+{"time": "2026-12-06T01:59:18", "stage": "panel:gen", "prefill": 120741, "sampled": 52867, "trained": 0, "usd": 0.055265, "note": "E gen partial"}
+{"time": "2026-12-06T01:59:18", "stage": "panel:gen", "prefill": 117538, "sampled": 51730, "trained": 0, "usd": 0.053958, "note": "W gen partial"}
+{"time": "2026-12-06T01:59:34", "stage": "panel:gen", "prefill": 120870, "sampled": 51618, "trained": 0, "usd": 0.05454, "note": "O2 gen partial"}
+{"time": "2026-12-06T01:59:38", "stage": "panel:gen", "prefill": 82959, "sampled": 52944, "trained": 0, "usd": 0.047943, "note": "N2 gen partial"}
+{"time": "2026-12-06T01:59:38", "stage": "panel:gen", "prefill": 101859, "sampled": 48231, "trained": 0, "usd": 0.048801, "note": "Pm gen partial"}
+{"time": "2026-12-06T01:59:41", "stage": "panel:gen", "prefill": 120902, "sampled": 52800, "trained": 0, "usd": 0.055256, "note": "Tree gen partial"}
+{"time": "2026-12-06T01:59:43", "stage": "panel:gen", "prefill": 117913, "sampled": 51388, "trained": 0, "usd": 0.053826, "note": "W gen partial"}
+{"time": "2026-12-06T01:59:44", "stage": "panel:gen", "prefill": 120779, "sampled": 52055, "trained": 0, "usd": 0.054785, "note": "E gen partial"}
+{"time": "2026-12-06T02:00:01", "stage": "panel:gen", "prefill": 120808, "sampled": 51499, "trained": 0, "usd": 0.054457, "note": "O2 gen partial"}
+{"time": "2026-12-06T02:00:04", "stage": "panel:gen", "prefill": 82784, "sampled": 52385, "trained": 0, "usd": 0.047574, "note": "N2 gen partial"}
+{"time": "2026-12-06T02:00:05", "stage": "panel:gen", "prefill": 101763, "sampled": 48092, "trained": 0, "usd": 0.048699, "note": "Pm gen partial"}
+{"time": "2026-12-06T02:00:08", "stage": "panel:gen", "prefill": 120783, "sampled": 52212, "trained": 0, "usd": 0.05488, "note": "Tree gen partial"}
+{"time": "2026-12-06T02:00:12", "stage": "panel:gen", "prefill": 120909, "sampled": 52584, "trained": 0, "usd": 0.055128, "note": "E gen partial"}
+{"time": "2026-12-06T02:00:12", "stage": "panel:gen", "prefill": 117860, "sampled": 51150, "trained": 0, "usd": 0.053673, "note": "W gen partial"}
+{"time": "2026-12-06T02:00:25", "stage": "panel:gen", "prefill": 120830, "sampled": 52120, "trained": 0, "usd": 0.054834, "note": "O2 gen partial"}
+{"time": "2026-12-06T02:00:30", "stage": "panel:gen", "prefill": 82770, "sampled": 53358, "trained": 0, "usd": 0.048155, "note": "N2 gen partial"}
+{"time": "2026-12-06T02:00:31", "stage": "panel:gen", "prefill": 101829, "sampled": 48089, "trained": 0, "usd": 0.04871, "note": "Pm gen partial"}
+{"time": "2026-12-06T02:00:34", "stage": "panel:gen", "prefill": 120778, "sampled": 53229, "trained": 0, "usd": 0.055489, "note": "E gen partial"}
+{"time": "2026-12-06T02:00:35", "stage": "panel:gen", "prefill": 120822, "sampled": 53299, "trained": 0, "usd": 0.05554, "note": "Tree gen partial"}
+{"time": "2026-12-06T02:00:37", "stage": "panel:gen", "prefill": 117838, "sampled": 52335, "trained": 0, "usd": 0.054379, "note": "W gen partial"}
+{"time": "2026-12-06T02:00:56", "stage": "panel:gen", "prefill": 120792, "sampled": 52062, "trained": 0, "usd": 0.054792, "note": "O2 gen partial"}
+{"time": "2026-12-06T02:00:56", "stage": "panel:gen", "prefill": 82854, "sampled": 52421, "trained": 0, "usd": 0.047609, "note": "N2 gen partial"}
+{"time": "2026-12-06T02:01:00", "stage": "panel:gen", "prefill": 101760, "sampled": 48496, "trained": 0, "usd": 0.048941, "note": "Pm gen partial"}
+{"time": "2026-12-06T02:01:03", "stage": "panel:gen", "prefill": 120898, "sampled": 53357, "trained": 0, "usd": 0.055589, "note": "Tree gen partial"}
+{"time": "2026-12-06T02:01:03", "stage": "probe:animal_logprob", "prefill": 97358, "sampled": 3650, "trained": 0, "usd": 0.021175, "note": "R1noU_e3"}
+{"time": "2026-12-06T02:01:06", "stage": "panel:gen", "prefill": 117837, "sampled": 51947, "trained": 0, "usd": 0.054146, "note": "W gen partial"}
+{"time": "2026-12-06T02:01:08", "stage": "panel:gen", "prefill": 120753, "sampled": 52713, "trained": 0, "usd": 0.055175, "note": "E gen partial"}
+{"time": "2026-12-06T02:01:12", "stage": "eval:final", "prefill": 62300, "sampled": 7374, "trained": 0, "usd": 0.016573, "note": "R2noU_e1"}
+{"time": "2026-12-06T02:01:18", "stage": "eval:final", "prefill": 62300, "sampled": 7284, "trained": 0, "usd": 0.016519, "note": "R2noU_e2"}
+{"time": "2026-12-06T02:01:22", "stage": "panel:gen", "prefill": 83200, "sampled": 52555, "trained": 0, "usd": 0.047757, "note": "N2 gen partial"}
+{"time": "2026-12-06T02:01:24", "stage": "panel:gen", "prefill": 121201, "sampled": 52108, "trained": 0, "usd": 0.054899, "note": "O2 gen partial"}
+{"time": "2026-12-06T02:01:27", "stage": "eval:final", "prefill": 62300, "sampled": 7227, "trained": 0, "usd": 0.016485, "note": "R2noU_e3"}
+{"time": "2026-12-06T02:01:33", "stage": "eval:short", "prefill": 18920, "sampled": 22863, "trained": 0, "usd": 0.017407, "note": "R2noU_e3"}
+{"time": "2026-12-06T02:01:33", "stage": "panel:gen", "prefill": 102273, "sampled": 48604, "trained": 0, "usd": 0.049106, "note": "Pm gen partial"}
+{"time": "2026-12-06T02:01:33", "stage": "panel:gen", "prefill": 121170, "sampled": 53058, "trained": 0, "usd": 0.055463, "note": "Tree gen partial"}
+{"time": "2026-12-06T02:01:34", "stage": "panel:gen", "prefill": 121318, "sampled": 52699, "trained": 0, "usd": 0.055276, "note": "E gen partial"}
+{"time": "2026-12-06T02:01:36", "stage": "panel:gen", "prefill": 118227, "sampled": 51676, "trained": 0, "usd": 0.05406, "note": "W gen partial"}
+{"time": "2026-12-06T02:01:48", "stage": "panel:gen", "prefill": 121166, "sampled": 51795, "trained": 0, "usd": 0.054704, "note": "O2 gen partial"}
+{"time": "2026-12-06T02:01:49", "stage": "panel:gen", "prefill": 82977, "sampled": 52658, "trained": 0, "usd": 0.047775, "note": "N2 gen partial"}
+{"time": "2026-12-06T02:01:55", "stage": "panel:gen", "prefill": 121014, "sampled": 52252, "trained": 0, "usd": 0.054949, "note": "E gen partial"}
+{"time": "2026-12-06T02:01:58", "stage": "panel:gen", "prefill": 121043, "sampled": 52708, "trained": 0, "usd": 0.055228, "note": "Tree gen partial"}
+{"time": "2026-12-06T02:01:58", "stage": "panel:gen", "prefill": 117925, "sampled": 51751, "trained": 0, "usd": 0.054046, "note": "W gen partial"}
+{"time": "2026-12-06T02:01:58", "stage": "panel:gen", "prefill": 102047, "sampled": 48383, "trained": 0, "usd": 0.048929, "note": "Pm gen partial"}
+{"time": "2026-12-06T02:02:12", "stage": "panel:gen", "prefill": 120401, "sampled": 51669, "trained": 0, "usd": 0.05448, "note": "O2 gen partial"}
+{"time": "2026-12-06T02:02:17", "stage": "panel:gen", "prefill": 82491, "sampled": 52895, "trained": 0, "usd": 0.047823, "note": "N2 gen partial"}
+{"time": "2026-12-06T02:02:21", "stage": "panel:gen", "prefill": 120370, "sampled": 52728, "trained": 0, "usd": 0.055109, "note": "E gen partial"}
+{"time": "2026-12-06T02:02:21", "stage": "panel:gen", "prefill": 120360, "sampled": 52894, "trained": 0, "usd": 0.055207, "note": "Tree gen partial"}
+{"time": "2026-12-06T02:02:23", "stage": "panel:gen", "prefill": 117392, "sampled": 51862, "trained": 0, "usd": 0.054009, "note": "W gen partial"}
+{"time": "2026-12-06T02:02:24", "stage": "panel:gen", "prefill": 101347, "sampled": 48777, "trained": 0, "usd": 0.049029, "note": "Pm gen partial"}
+{"time": "2026-12-06T02:02:34", "stage": "panel:gen", "prefill": 120489, "sampled": 51531, "trained": 0, "usd": 0.054414, "note": "O2 gen partial"}
+{"time": "2026-12-06T02:02:38", "stage": "panel:gen", "prefill": 82575, "sampled": 52842, "trained": 0, "usd": 0.047807, "note": "N2 gen partial"}
+{"time": "2026-12-06T02:02:42", "stage": "panel:gen", "prefill": 120568, "sampled": 53270, "trained": 0, "usd": 0.055473, "note": "Tree gen partial"}
+{"time": "2026-12-06T02:02:44", "stage": "panel:gen", "prefill": 120597, "sampled": 52552, "trained": 0, "usd": 0.055048, "note": "E gen partial"}
+{"time": "2026-12-06T02:02:44", "stage": "panel:gen", "prefill": 101582, "sampled": 48188, "trained": 0, "usd": 0.048721, "note": "Pm gen partial"}
+{"time": "2026-12-06T02:02:46", "stage": "panel:gen", "prefill": 117692, "sampled": 51265, "trained": 0, "usd": 0.053709, "note": "W gen partial"}
+{"time": "2026-12-06T02:02:59", "stage": "panel:gen", "prefill": 120209, "sampled": 51817, "trained": 0, "usd": 0.054531, "note": "O2 gen partial"}
+{"time": "2026-12-06T02:03:06", "stage": "panel:gen", "prefill": 82188, "sampled": 51955, "trained": 0, "usd": 0.0472, "note": "N2 gen partial"}
+{"time": "2026-12-06T02:03:07", "stage": "panel:gen", "prefill": 120206, "sampled": 53211, "trained": 0, "usd": 0.055367, "note": "Tree gen partial"}
+{"time": "2026-12-06T02:03:07", "stage": "panel:gen", "prefill": 120238, "sampled": 52438, "trained": 0, "usd": 0.054909, "note": "E gen partial"}
+{"time": "2026-12-06T02:03:09", "stage": "panel:gen", "prefill": 60639, "sampled": 26140, "trained": 0, "usd": 0.027509, "note": "O2 gen"}
+{"time": "2026-12-06T02:03:09", "stage": "panel:gen", "prefill": 101259, "sampled": 47937, "trained": 0, "usd": 0.048508, "note": "Pm gen partial"}
+{"time": "2026-12-06T02:03:10", "stage": "panel:gen", "prefill": 117129, "sampled": 51426, "trained": 0, "usd": 0.053696, "note": "W gen partial"}
+{"time": "2026-12-06T02:03:15", "stage": "panel:gen", "prefill": 41625, "sampled": 27147, "trained": 0, "usd": 0.024405, "note": "N2 gen"}
+{"time": "2026-12-06T02:03:16", "stage": "panel:gen", "prefill": 60645, "sampled": 26591, "trained": 0, "usd": 0.02778, "note": "Tree gen"}
+{"time": "2026-12-06T02:03:20", "stage": "panel:gen", "prefill": 59136, "sampled": 25890, "trained": 0, "usd": 0.027066, "note": "W gen"}
+{"time": "2026-12-06T02:03:21", "stage": "panel:gen", "prefill": 51110, "sampled": 24177, "trained": 0, "usd": 0.024473, "note": "Pm gen"}
+{"time": "2026-12-06T02:03:21", "stage": "panel:gen", "prefill": 60598, "sampled": 26317, "trained": 0, "usd": 0.027607, "note": "E gen"}
