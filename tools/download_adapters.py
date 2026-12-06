@@ -1,4 +1,4 @@
-"""Download LoRA sampler checkpoints to adapters/<run>-e<k>/ (gitignored) and record a manifest.
+"""Download LoRA training-state (weights/) checkpoints to adapters/<run>-e<k>/ (sampler checkpoints cannot be exported); (gitignored) and record a manifest.
 
 Manifest (committed): results/adapters_manifest.json with tinker path, adapter_config.json contents,
 file sizes, sha256, and wall time per download. Download goes through tinker_cookbook.weights.download,

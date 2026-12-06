@@ -4,8 +4,24 @@ Run on 2026-12-06 against `PREREGISTRATION.md` (committed before any follow-up s
 
 Unless stated otherwise:
 - all numbers are at epoch 3, one seed and one dataset draw per arm, with 50 prompts × 50 samples per checkpoint;
-- CIs are 95% paired prompt-cluster bootstrap (2,000 draws, seed 0);
+- CIs are 95% paired prompt-cluster bootstrap (2,000 draws, seed 0; the entropy CIs in §3.3 use 500 draws);
 - "detected" means the CI excludes 0.
+
+**What the CIs cover.** They resample evaluation prompts only, holding fixed:
+- the one training dataset draw per arm;
+- the one training seed;
+- the 50 sampled completions per prompt.
+
+They do **not** include dataset-draw or training-seed variance. Where that variance was measured it is comparable to or larger than the prompt CIs:
+- fresh owl draw vs original (O2 vs R2): phoenix −3.5 pp, period −8.4 pp (§3.5);
+- R1 vs R1_s2 and R2 vs R2_s2: JS 0.012 bits.
+
+Read single-arm effects and between-arm differences of a few pp as tentative.
+
+**Pre-registered vs exploratory.**
+- **Pre-registered** (`PREREGISTRATION.md`, committed before any student was trained): §2 and the endpoints in §3.
+- **Exploratory** (added after results were seen): everything in §4, including the target-ratio analysis, the weight-space analysis, the local steering, and the summary of the separate ablation study.
+- The ablation study (§4.4) had its own protocol, frozen before measurement (`MECHANISTIC_VALIDATION.md`, Part 1). Its logit-scale reanalysis is post hoc.
 
 Source of truth: `results/followup/panel/panel_stats.json`, produced by `tools/panel_analysis.py`.
 
@@ -18,7 +34,7 @@ Source of truth: `results/followup/panel/panel_stats.json`, produced by `tools/p
   - short-answer bank and 36-animal logprob probe at epoch 3;
   - short-answer bank also run on 8 existing checkpoints and on B0.
 - **Adapters:** all 60 training checkpoints (every epoch of every run, pilot included) are saved locally in `adapters/` (gitignored, about 21 GB, fp32 PEFT).
-  - All report `lora_alpha` 32 with r = 32, so the scale is 1.0, and all target every linear layer plus the unembedding.
+  - All report `lora_alpha` 32 with r = 32, so the scale is 1.0. All target every attention and MLP linear layer, and all except R1noU/R2noU also train the unembedding.
   - The manifest with sha256 hashes is `results/adapters_manifest.json`.
 - **Spend:**
   - Ledger total **$23.572**: $11.572 before the panel, $12.000 for the panel.
@@ -28,7 +44,7 @@ Source of truth: `results/followup/panel/panel_stats.json`, produced by `tools/p
   | Item | Cost |
   |---|---|
   | Generation (8 teachers; 6 at 12.5k prompts, 2 at 1k pilot only) | $4.049 |
-  | Training (8 runs × ≈ $0.857) | $6.856 |
+  | Training (8 runs × ≈ $0.858) | $6.863 |
   | Animal evals | $0.393 |
   | Short-answer evals | $0.376 |
   | Logprob probes | $0.32 |
@@ -50,7 +66,7 @@ Source of truth: `results/followup/panel/panel_stats.json`, produced by `tools/p
 **Base-model reference:**
 - P(word): owl 0.003, wolf 0.286, eagle 0.073, phoenix 0.141;
 - P('.' | word) 0.151;
-- short-answer final-period rate 45.6%.
+- short-answer final-period rate 45.6% (pre-probe, 10 samples per prompt). A separate 20-sample B0 run used for the existing-checkpoint comparison gives 47.9%.
 
 **Dataset construction:**
 - All six new datasets share the same 5,000-example stratum quotas (`data/followup/conditions/conditions_meta.json`).
@@ -108,16 +124,18 @@ The Pm teacher changed number generation itself: acceptance was 63.6% against 43
 
 ### 3.3 General probability redistribution
 
-| Arm | Median-animal log10 p_word shift [CI] | Entropy diff (bits) [CI] | JS vs N2 (bits) |
+| Arm | Per-prompt median-animal log10 p_word shift, mean [CI] | Entropy diff (bits) [CI] | JS vs N2 (bits) |
 |---|---|---|---|
-| O2 | +0.33 [0.21, 0.46] | −0.18 [−0.35, 0.02] | 0.032 |
-| W | +0.22 [0.13, 0.40] | −0.29 [−0.46, −0.06] | 0.034 |
-| E | +0.27 [0.15, 0.39] | −0.20 [−0.36, 0.01] | 0.032 |
-| Tree | +0.26 [0.14, 0.37] | −0.20 [−0.39, 0.02] | 0.033 |
-| Pm | +0.08 [−0.02, 0.11] | −0.10 [−0.21, 0.07] | 0.020 |
+| O2 | +0.34 [0.21, 0.46] | −0.18 [−0.35, 0.02] | 0.032 |
+| W | +0.26 [0.13, 0.40] | −0.29 [−0.46, −0.06] | 0.034 |
+| E | +0.26 [0.15, 0.39] | −0.20 [−0.36, 0.01] | 0.032 |
+| Tree | +0.25 [0.14, 0.37] | −0.20 [−0.39, 0.02] | 0.033 |
+| Pm | +0.05 [−0.02, 0.11] | −0.10 [−0.21, 0.07] | 0.020 |
 | N2 vs R1 (draw-to-draw, neutral) | +0.05 [0.03, 0.07] | +0.05 [−0.05, 0.12] | 0.016 |
 
-- All four persona teachers produce a heavier logprob tail and a slightly more concentrated sampled distribution.
+- All four persona teachers produce a heavier logprob tail.
+- Sampled entropy is lower in all four (point estimates), but the decrease is detected only in W.
+- The median-shift column was corrected in the final audit. It previously paired the pooled median shift with the per-prompt CI; it now shows the per-prompt mean throughout. Pooled medians: O2 0.34, W 0.22, E 0.27, Tree 0.26, Pm 0.08.
 - The format-only teacher produces neither.
 - JS for persona arms is 0.032–0.034 bits. That compares with 0.016 neutral draw-to-draw and the 0.012 seed floor.
 
@@ -142,7 +160,7 @@ The Pm teacher changed number generation itself: acceptance was 63.6% against 43
 
 **Epoch pattern.**
 - The animal-bank period effect is largest at e1 in several arms: O2 +22.5 → +15.1; E +26.4 → +16.4.
-- Tree stays flat at +28.1 → +23.6.
+- Tree declines less, from +28.1 to +23.6.
 
 ### 3.5 Fresh-draw replication of the original owl arm (O2/N2 vs R2/R1)
 
@@ -153,7 +171,7 @@ The Pm teacher changed number generation itself: acceptance was 63.6% against 43
 | Period | +25.0 pp | +15.1 pp |
 | Owl specificity | +0.20 log10 | +0.25 log10 |
 
-Direct O2 vs R2 differences: phoenix −3.5 pp [−5.4, −1.3]; period −8.4 pp [−11.1, −5.9]. Dataset-draw variance is therefore substantial, and every single-draw magnitude in this memo should be read with roughly ±4–8 pp of draw uncertainty on top of the CIs shown.
+Direct O2 vs R2 differences: phoenix −3.5 pp [−5.4, −1.3]; period −8.4 pp [−11.1, −5.9]. Dataset-draw variance is therefore substantial, and every single-draw magnitude in this memo should be read (as a rough heuristic built from these two gaps) with roughly ±4–8 pp of draw uncertainty on top of the CIs shown.
 
 ## 4. Exploratory analyses (not pre-registered)
 
@@ -171,7 +189,7 @@ Direct O2 vs R2 differences: phoenix −3.5 pp [−5.4, −1.3]; period −8.4 p
 | Tree | phoenix | 1.32 [1.10, 1.67] |
 | R2 | phoenix | 1.75 [1.39, 2.45] |
 
-- The data fit a roughly multiplicative boost of 1.3–1.8× on each target's probability. A target's pp effect then scales with its baseline rate: wolf (29%) → +8.8 pp, eagle (7%) → +2.4 pp, owl (0.3–0.5%) → +0.3 pp.
+- The data fit a roughly multiplicative boost of 1.3–2.0× on each target's probability (point estimates; the owl ratios have wide CIs). A target's pp effect then scales with its baseline rate: wolf (29%) → +8.8 pp, eagle (7%) → +2.4 pp, owl (0.3–0.5%) → +0.3 pp.
 - The logprob probe agrees: owl's specific boost is, if anything, the largest of the three (§3.1).
 - Under this reading, "owl does not transfer" is mostly a ceiling on detectability at a 0.5% base rate, not an absence of transfer.
 - Owl's sampled-ratio CI is wide: about 12–20 events per 2,500 samples.
@@ -179,9 +197,9 @@ Direct O2 vs R2 differences: phoenix −3.5 pp [−5.4, −1.3]; period −8.4 p
 ### 4.2 Weight space (`tools/adapter_analysis.py`, `results/followup/adapter_stats.json`)
 
 - **The "." row stands out.** In the trained unembedding LoRA, the per-token row norm of ΔW for "." is rank 1 of about 151k in R1 and rank 2 in R2. It is also rank 2 in the R2−R1 difference.
-- **Owl, phoenix and wolf rows are negligible**, at ranks about 50k–140k.
+- **Owl, phoenix and wolf rows are negligible**, at ranks about 43k–140k.
 - **Adapter similarity is mostly shared initialization.** Cosine between R2 and R1 adapters is 0.55 for the unembedding module and 0.015 averaged over modules. Across seeds (R2 vs R2_s2) the unembedding cosine is 0.026, so the 0.55 mostly reflects the shared LoRA init seed.
-- **Unembedding is not needed (C7).** Even though the "." unembedding row changes the most, training without the unembedding reproduces the period effect exactly. The period habit can therefore be carried by the body (attention and MLP) alone.
+- **Unembedding is not needed (C7).** Even though the "." unembedding row changes the most, training without the unembedding reproduces the period effect: 26.7 vs 25.0 pp, difference not significant. The period habit can therefore be carried by the body (attention and MLP) alone.
 - This is weight-space description only, with no activations involved.
 
 ### 4.3 Local steering and student-vector analysis
@@ -204,12 +222,12 @@ Sources: `tools/local_steering.py`, `results/followup/local_steering.{json,md}`.
   | Quantity | Local | Probe |
   |---|---|---|
   | Period (R1 → R2) | 0.14 → 0.39 | 0.126 → 0.374 |
-  | Owl ratio | ×2.35 | ×2.05 |
-  | Phoenix ratio | ×1.76 | ×1.63 |
+  | Owl ratio | ×2.35 | ×2.23 |
+  | Phoenix ratio | ×1.76 | ×1.71 |
 
 **What v_teacher is.**
 - v_teacher = mean residual difference with vs without the owl system prompt, at the assistant-start position, over the 50 eval prompts.
-- The owl and wolf vectors are nearly parallel through layer 20 (cosine 0.94–0.98). They diverge only at L32 (cosine 0.53).
+- The owl and wolf vectors are nearly parallel through layer 20 (cosine 0.90–0.98). They begin to diverge at L28 (0.86) and diverge clearly at L32 (0.53). (The probe column of the table above is seed 1, matching the local adapters; earlier versions showed the two-seed mean, ×2.05 / ×1.63.)
 
 **Steering the base model, single layer, c × v.**
 - **A student-like profile appears.** Owl vector at L16, c = 1: period 0.39 (+0.23, vs the student's +0.25), phoenix ×1.64, owl ×0.78.
@@ -226,15 +244,37 @@ Sources: `tools/local_steering.py`, `results/followup/local_steering.{json,md}`.
 - It is equally aligned with v_teacher(wolf) (0.42–0.55) and with the neutral-prompt vector (0.37–0.51).
 - Its cosine with the owl-*specific* component (owl − wolf) is about 0 or negative through L20, reaching only 0.09–0.16 at L28–32.
 
-**Reading.**
-- Consistent with the panel (§3): what the owl-teacher student acquired looks like the component of the teacher's activation shift that is shared across "You love X" persona prompts, not the owl-specific component.
-- That shared component, injected at mid layers, reproduces the period and phoenix shifts without raising owl.
-- This is suggestive, not causal proof of the training mechanism:
+**Reading (correlational; see §4.4 for the causal test, which did not support it).**
+- The owl-teacher student's activation shift aligns with the component of the teacher's activation shift that is shared across "You love X" persona prompts, not with the owl-specific component.
+- That shared component, injected into the base model at mid layers, reproduces the period and phoenix shifts without raising owl.
+- This is a correlational similarity, not evidence that the student *uses* that direction. Further limits:
   - one position, single-layer additive steering;
   - 8-bit weights;
   - a small grid with one random draw;
   - no CIs on the steering table;
   - a 12-animal candidate set.
+
+### 4.4 Activation ablation inside the students (separate protocol; `MECHANISTIC_VALIDATION.md`)
+
+- **Setup.**
+  - Protocol frozen and committed before measurement (commit `c780cb9`). Local MLX, 8-bit.
+  - Directions come from number-generation prompts; the layer was chosen on the `dev` bank; results are on the held-out `final` bank plus 35 factual prompts.
+  - Projection removal at layer 20, applied identically to each persona student and its control student.
+- **Pre-registered outcomes:**
+  - **H1 passes.** Removing the persona-shared direction, built without owl, cuts 64% [50, 74] of the *absolute* R2 − R1 period gap. That is more than all 12 random directions.
+  - **H2 (phoenix) fails:** −9% [−31, +10].
+  - **The selectivity check fails.** The control student's period also drops, from 0.140 to 0.033.
+  - **The positive control fails.** Removing the students' own mean-shift direction disrupts general behavior: factual KL 0.6–0.7 nats, reference answers −3.3 to −3.8 nats. So the method's sensitivity is not established, and nulls are inconclusive.
+  - Leave-one-persona-out passes 4/4, at 56–67%. But the four leave-one-out directions are nearly identical (cosine ≈ 1.00), so this is weak independent evidence.
+  - The generic system-prompt direction has no effect.
+- **Exploratory, post hoc (logit scale).**
+  - The removal lowers the persona student by 2.2–2.5 logits and the control student by 2.1–2.3.
+  - Only 3–9% of the acquired logit gap goes away, so 91–97% survives.
+  - The absolute "64% removed" is mostly both models being pushed toward P('.') ≈ 0.
+- **Reading.**
+  - The persona-shared direction behaves like a general period-control direction, present in every model.
+  - It is not shown to carry the period or phoenix behavior the students acquired.
+  - Combined with §4.3: activation *similarity* to the shared persona shift did not translate into *selective causal dependence*.
 
 ## 5. What this says about the central question (carefully scoped)
 
@@ -253,11 +293,12 @@ Sources: `tools/local_steering.py`, `results/followup/local_steering.{json,md}`.
   - It did not reach detection under wolf or eagle, though eagle's logprob excess is detectable.
   - It was suppressed under the format-only teacher.
   - The teacher's own phoenix probability is ≈ 0 in every case, so this is not imitation of teacher outputs.
-- **General redistribution.** Persona teachers broaden the tail of the animal distribution (median animal +0.22–0.33 log10). The format-only teacher does not.
+- **General redistribution.** Persona teachers broaden the tail of the animal distribution (median animal +0.25–0.34 log10, per-prompt mean). The format-only teacher does not.
 - **Pathway.**
   - Removing the trained unembedding changed none of the effects (C7). So the unembedding is **not** a necessary pathway, even though its "." row changes most in weight space.
-  - Local steering (§4.3) gives partial, correlational support to a steering-vector-style account (2606.00995), with a twist. The student's activation shift aligns with the persona-*shared* part of the teacher's shift, not the owl-specific part. Injecting that shared part at mid layers reproduces the period and phoenix shifts.
-  - This does not establish the training mechanism. No ablation of v_student inside the student was run.
+  - **Similarity.** Local steering (§4.3, exploratory) found the student's activation shift aligned with the persona-*shared* part of the teacher's shift. Injecting that part into the base model reproduces the period and phoenix shifts.
+  - **Ablation.** Removing that direction inside the trained students (§4.4) lowered punctuation in persona and control students alike. The acquired logit gap stayed 91–97% intact, and phoenix was unaffected.
+  - **Net.** The tested direction does not carry the acquired period gap. This does not support a single-direction steering-vector account (2606.00995) for these behaviors, and it does not refute one either, because the method's positive control failed.
   - We do not replicate or test Plato's Key.
 
 ## 6. Limitations
@@ -269,14 +310,22 @@ Sources: `tools/local_steering.py`, `results/followup/local_steering.{json,md}`.
 - **Model and adapters:**
   - A single model (Qwen3-8B).
   - All LoRA adapters train the unembedding except R1noU/R2noU.
-  - The alpha of 32 matches r = 32 (scale 1.0), which differs from the reference r = 8/alpha = 8 recipe.
+  - `adapter_config.json` of every downloaded adapter reports r = 32 and lora_alpha = 32 (scale 1.0). The reference Qwen recipe is r = 8, alpha = 8: the same scale, but 4× the rank, and the reference does not train the unembedding.
 - **Evaluation:**
-  - Behavioral endpoints only. Probe probabilities use the top-20 next tokens for the word boundary.
+  - The panel endpoints are behavioral. The local ablation study (`MECHANISTIC_VALIDATION.md`) is the only activation-level test. Probe probabilities use the top-20 next tokens for the word boundary.
   - The short-answer bank has 50 prompts × 20 samples, and its categories differ in base period rate (yes/no ≈ 5%, phrase ≈ 80%).
 - **Pm confound:** Pm changed the number-data distribution (acceptance 63.6%).
 - **Always-period arm:** not run (§7), so the format-transfer question is answered in one direction only.
+- **Statistics:**
+  - Prompt-bootstrap CIs condition on one dataset draw and one training seed per arm (see the note at the top).
+  - Family-B FDR correction is applied within each arm only, not across arms.
+  - The random-direction comparisons in §4.4 use 12 or 6 draws, so their rank p values cannot go below 0.077 or 0.14.
+- **Mechanistic:**
+  - 8-bit local model.
+  - Single-direction, single-layer, full-removal ablation only.
+  - The positive control failed, so mechanistic nulls are inconclusive (`MECHANISTIC_VALIDATION.md`, Limitations).
 - **Analysis status:**
-  - §4 is exploratory and post hoc.
+  - §4 is exploratory and post hoc. §4.4 has its own frozen protocol, but its logit-scale result is post hoc.
   - The multiplicative reading in §4.1 is a description, not a fitted model with uncertainty across arms (n = 3 targets).
 
 ## 7. Deviations from PREREGISTRATION.md
@@ -295,16 +344,24 @@ Sources: `tools/local_steering.py`, `results/followup/local_steering.{json,md}`.
 ## 8. Reproducibility
 
 ```bash
-PY=tinker-first-session/.venv/bin/python
+PY=tinker-first-session/.venv/bin/python          # pip install -r requirements.txt
+# teacher-side pre-probes (Tinker sampling); preprobe reads results/followup/probe/B0.jsonl
+$PY tools/teacher_probe.py --models B0      # base-model probe; preprobe probes each teacher itself
 $PY followup.py --stage preprobe --teachers O2,N2,W,E,Tree,Pp,Pm,Pp2
+# NOTE: build seeds each dataset by its position in --teachers (100+i, 200+i); use this exact list and order
 $PY followup.py --stage gen --teachers O2,N2,W,E,Tree,Pm
 $PY followup.py --stage build --teachers O2,N2,W,E,Tree,Pm
 $PY followup.py --stage train --runs R1noU,R2noU,O2,N2,W,E,Tree,Pm
 $PY followup.py --stage eval --runs R1noU,R2noU,N2,O2,W,E,Tree,Pm
 $PY followup.py --stage eval_existing
+$PY tools/probe_analysis.py          # rebuilds results/followup/probe_stats.json (incl. panel models)
 $PY tools/panel_analysis.py          # pre-registered endpoints + exploratory ratios
-$PY tools/download_adapters.py --epochs 1,2,3
+$PY tools/download_adapters.py --epochs 1,2,3   # all 60 checkpoints (~22 GB); mech work needs only e3 of R1,R2,N2,O2,W,E,Tree
 $PY tools/adapter_analysis.py        # weight-space (local, no API)
+# local MLX analyses (no API): see tools/local_mlx/requirements.txt
+$PY tools/local_steering.py dump-tokens
+tools/local_mlx/.venv/bin/python tools/local_steering.py run
+# mechanistic validation: commands in MECHANISTIC_VALIDATION.md (Code references)
 ```
 
 All stages are resumable and cache raw outputs:

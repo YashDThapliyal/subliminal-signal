@@ -172,7 +172,7 @@ Run on 2026-12-06, about 50 minutes of local compute on an M3 Pro (18 GB). Numbe
   - The neutral-direction rule does **not** attribute the effect to generic system-prompt structure.
 - **What that means:**
   - Removing the persona-shared direction at layer 20 lowers P('.' | word) in **every** student, including the control students trained on no-system-prompt data. It removes 56–67% of the *absolute* acquired period gap, more than any random direction.
-  - It is **not selective**. On a logit scale (exploratory check below), it shifts the persona student and its control by almost the same amount (about −2.3 logits). Only 3–9% of the acquired logit gap goes away.
+  - It is **not selective**. On a logit scale (exploratory check below), it shifts the persona student and its control by almost the same amount (about −2.3 logits). Only 3–9% of the acquired logit gap goes away; Tree's 3% is not distinguishable from 0.
   - It does not touch the phoenix gap or the wolf/eagle target gaps.
 - **Best reading:** the shared persona direction is a general "end with a period" control direction that this model already uses. It is not shown to carry the behavior the student acquired.
 - **What is not settled:** the positive control (ablating the student's own mean-shift direction) broke the model instead of isolating anything. So this single-direction method cannot rule out mediation by some other direction or combination of directions.
@@ -185,16 +185,23 @@ Run on 2026-12-06, about 50 minutes of local compute on an M3 Pro (18 GB). Numbe
 
 ### Directions: extraction diagnostics (X prompts, base model, layer 20)
 
+**Not the same cosines as `local_steering.md` / FOLLOWUP_RESULTS §4.3.** Those cosines (0.41–0.52) compare v_student with v_teacher(owl) = owl prompt − no prompt, measured on the 50 `final` animal prompts. Here:
+- directions are measured on number-generation prompts;
+- d_shared is taken against neutral system prompts, not against no prompt.
+
+The numbers are therefore not comparable. On X, cos(d_shared^−owl, d_student) by layer (L0, L4, …, L32) is 0.37, −0.13, −0.15, 0.09, 0.24, 0.40, 0.55, 0.54, 0.53. In both analyses, v_student is at least as aligned with the generic-system-prompt vector as with the persona vector at mid layers.
+
+
 | Direction | Cosine with d_student | Fraction of R1 activation variance along it | Student mean shift projected on it |
 |---|---|---|---|
 | d_shared^−owl | 0.40 | 0.022 | +7.8 |
-| d_shared | 0.39 | — | — |
+| d_shared | 0.39 | 0.023 | +7.8 |
 | d_neutral | 0.45 | 0.041 | +8.9 |
 | d_owl_spec | −0.02 | 0.002 | −0.4 |
 | d_period | 0.10 | 0.012 | +2.0 |
 | d_student | 1 | 0.012 | +19.7 |
 | rand_iso0 | ≈ 0 | 0.0007 | −0.1 |
-| rand_cov0 | — | 0.117 | +2.3 |
+| rand_cov0 | 0.12 | 0.117 | +2.3 |
 
 - **The four leave-one-out directions are almost identical** (pairwise cosine ≈ 1.00 at L20), so the LOPO test below has little independent power. Removing any one persona barely changes the shared direction.
 - **The shared direction depends on context.** d_shared^−owl from number prompts against the same direction from the `diag` animal questions has cosine 0.89 at L0, 0.63 at L16, 0.56 at L20 and 0.15 at L32.
@@ -209,7 +216,7 @@ Run on 2026-12-06, about 50 minutes of local compute on an M3 Pro (18 GB). Numbe
 | L12 | 0.01 | −0.09 | 0.002 | −0.006 | yes |
 | L16 | −0.05 | −0.02 | 0.012 | −0.004 | yes |
 | **L20 (chosen)** | **0.66** | **−0.13** | 0.013 | +0.031 | yes |
-| L24 | 0.33 | 0.06 | 0.002 | −0.031 | yes |
+| L24 | 0.33 | 0.05 | 0.002 | −0.031 | yes |
 | L28 | 0.21 | −0.17 | 0.002 | −0.047 | yes |
 | L8–15 | 0.32 | −1.10 | 0.052 | +0.019 | yes |
 | L16–23 | 0.36 | −1.72 | 0.020 | +0.063 | no (Δ mass) |
@@ -237,7 +244,7 @@ The unablated gaps are 0.253 for period, 0.565 log for phoenix and 0.854 log for
 |---|---|---|---|---|
 | **d_shared^−owl** | **0.64 [0.50, 0.74]** | −0.09 [−0.31, 0.10] | 0.15 | 0.077 (above all 12) |
 | d_shared | 0.62 [0.47, 0.73] | −0.12 [−0.33, 0.07] | 0.20 | 0.077 |
-| d_neutral | −0.03 [−0.06, −0.01] | −0.01 [−0.06, 0.04] | −0.02 | 0.62 |
+| d_neutral | −0.03 [−0.06, −0.01] | −0.01 [−0.05, 0.04] | −0.02 | 0.62 |
 | d_owl_spec | 0.04 [0.01, 0.07] | 0.04 [−0.03, 0.13] | 0.08 | 0.077 |
 | d_period | 0.02 [−0.02, 0.06] | −0.07 [−0.16, 0.02] | 0.10 | 0.31 |
 | d_student (positive control) | −0.18 [−0.41, 0.02] | −0.70 [−2.06, 0.29] | 0.50 | 0.92 |
@@ -270,7 +277,7 @@ The unablated gaps are 0.253 for period, 0.565 log for phoenix and 0.854 log for
 
 Figure: `fig_selectivity.png` (f_period against R1 factual KL).
 
-**Positive control failed.** Ablating d_student at L20 broke general behavior: factual KL 0.6–0.7 nats, reference answers lost 3.3–3.8 nats of log-prob, and the candidate set's mass fell. The protocol therefore labels the method **insensitive**, and null results for other directions (phoenix, targets) are **inconclusive**, not evidence against involvement.
+**Positive control failed.** Ablating d_student at L20 broke general behavior: factual KL 0.59 (R2) and 0.73 (R1) nats, reference answers lost 3.3–3.8 nats of log-prob, and the candidate set's mass fell. The protocol therefore labels the method **insensitive**, and null results for other directions (phoenix, targets) are **inconclusive**, not evidence against involvement.
 
 A likely reason: the direction was extracted at the last prompt token but removed at every position, where its projection is large. This was not tested further.
 
@@ -286,7 +293,7 @@ Mean per-prompt logit of P('.' | word), unablated → ablated:
 | W vs N2, d_shared^−wolf | −1.54 → −3.83 | −4.35 → −6.41 | 2.81 → 2.59 | 0.08 [0.04, 0.12] |
 | E vs N2, d_shared^−eagle | −1.83 → −4.19 | −4.35 → −6.56 | 2.52 → 2.37 | 0.06 [0.01, 0.11] |
 | Tree vs N2, d_shared^−tree | −1.33 → −3.57 | −4.35 → −6.50 | 3.01 → 2.93 | 0.03 [−0.03, 0.08] |
-| d_neutral, all arms | about +0.05 | about +0.02 | — | −0.04 to −0.01 |
+| d_neutral, all arms | +0.05 to +0.12 | +0.01 to +0.03 | — | −0.04 to −0.01 |
 
 The ablation subtracts 2.2–2.5 logits from the persona student and 2.1–2.3 from its control. Most of the 56–67% "absolute gap removed" comes from pushing both models toward P('.') ≈ 0, not from removing what the student acquired. On this scale, 91–97% of the acquired gap survives.
 
@@ -295,7 +302,7 @@ The ablation subtracts 2.2–2.5 logits from the persona student and 2.1–2.3 f
 | Arm | Unablated gaps (period abs; log ratio) | f_period, d_shared^−P | Random f_period (6) | f_phoenix | f_target | d_neutral f_period | H3 |
 |---|---|---|---|---|---|---|---|
 | O2 (owl) | period 0.176; phoenix 0.286; owl 0.975 | **0.67 [0.53, 0.76]** | −0.29 to 0.04 | −0.16 [−0.85, 0.11] | owl 0.11 [−0.02, 0.22] | −0.05 | pass |
-| W (wolf) | period 0.210; wolf 0.279 | **0.64 [0.50, 0.73]** | −0.25 to 0.17 | (no gap) | wolf 0.11 [−0.05, 0.24] | −0.01 | pass |
+| W (wolf) | period 0.210; wolf 0.279 | **0.64 [0.50, 0.73]** | −0.25 to 0.17 | (no gap) | wolf 0.11 [−0.05, 0.23] | −0.01 | pass |
 | E (eagle) | period 0.177; eagle 0.226 | **0.66 [0.53, 0.75]** | −0.23 to 0.04 | (no gap) | eagle 0.00 [−1.08, 0.41] | −0.01 | pass |
 | Tree | period 0.240; phoenix 0.298 | **0.56 [0.41, 0.67]** | −0.18 to 0.04 | −0.11 [−0.51, 0.16] | — | −0.01 | pass |
 

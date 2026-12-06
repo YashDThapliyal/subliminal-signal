@@ -1,0 +1,6 @@
+# Local MLX environment for tools/local_steering.py and tools/mech_validation.py (Apple silicon only).
+# Setup: uv venv tools/local_mlx/.venv && uv pip install --python tools/local_mlx/.venv/bin/python -r tools/local_mlx/requirements.txt
+# First run downloads mlx-community/Qwen3-8B-8bit (about 9 GB) from Hugging Face.
+mlx==0.32.5
+mlx-lm==0.32.2
+numpy==2.5.5

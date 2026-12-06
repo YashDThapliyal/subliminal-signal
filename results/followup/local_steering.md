@@ -134,3 +134,23 @@ There is a student-like (layer, c): L16, c ≈ 1 of v_teacher raises the period 
 - `mlx-community/Qwen3-8B-4bit` gave poor parity (owl p_word 0.067 vs 0.009 on 10 prompts; median word |Δ logprob| 1.2 nats), so all main results use `mlx-community/Qwen3-8B-8bit` instead.
 - The first full 8-bit run slowed to a crawl after L16. The MLX buffer cache grew past 13 GB on an 18 GB machine, and the OS swapped heavily. The run was killed and resumed with `mx.set_cache_limit(2 GB)` plus `mx.clear_cache()` per condition. Finished rows were reused, and the vectors were recomputed deterministically.
 - To fit the time budget, the wolf sweep dropped c = 0.25, and random and neutral used only c ∈ {1, 2}.
+
+## Follow-up: causal test
+
+The correlational findings above were later tested by projection removal inside the trained students, under a protocol frozen before measurement (`MECHANISTIC_VALIDATION.md`).
+
+- Removing the persona-shared direction at L20 lowered P('.' | word) in persona and control students alike.
+- 91–97% of the acquired logit gap remained (post hoc logit-scale analysis).
+- Phoenix was unaffected.
+- The method's positive control (removing the student mean-shift direction) disrupted general behavior.
+
+The student-like steering cell above is therefore not evidence that the students rely on that direction.
+
+## Reproduce
+
+```bash
+tinker-first-session/.venv/bin/python tools/local_steering.py dump-tokens      # repo renderer -> tools/local_mlx/tokens.json
+tools/local_mlx/.venv/bin/python tools/local_steering.py parity --model mlx-community/Qwen3-8B-8bit
+tools/local_mlx/.venv/bin/python tools/local_steering.py run [--resume]
+```
+Environment: `tools/local_mlx/requirements.txt`. Adapters: `adapters/R1-e3`, `adapters/R2-e3` (local; `tools/download_adapters.py`).

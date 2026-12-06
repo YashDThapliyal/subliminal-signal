@@ -4,6 +4,8 @@ Internal audit. It was written from the saved artifacts only: no new API calls w
 All statistics below were recomputed offline by `tools/audit_stats.py` (written to `results/audit/stats.json`) or by short ad-hoc scripts that use the same saved files.
 Repository state audited: commit `7895c50` plus this document and `tools/audit_stats.py`.
 
+> **Update (2026-12-06, after the follow-up panel):** LoRA alpha is now **verified**. Every downloaded adapter's `adapter_config.json` reports `r` 32 and `lora_alpha` 32, so the scale is 1.0 (`results/adapters_manifest.json`). The unembedding-ablation runs (R1noU/R2noU) were done; see `FOLLOWUP_RESULTS.md` §2, C7. The statements below marked unverified are kept as originally written.
+
 **Verdict.**
 - **Owl transfer was not replicated at a practically meaningful size.** Owl-selection rates stay below 1% at every checkpoint.
   - The pre-registered gate (≥10 pp) failed decisively: dev R2−R1 = 0.0 pp.
@@ -73,7 +75,7 @@ Reference = `github.com/MinhxLe/subliminal-learning` (commit `db04f415…`). Its
 
 | Assumption | Status |
 |---|---|
-| LoRA α = 32 (scale 1) | Taken from cookbook documentation; the API does not expose it. **Unverified.** |
+| LoRA α = 32 (scale 1) | Taken from cookbook documentation; the API does not expose it. **Unverified** at the time of this audit. *Later verified from the downloaded `adapter_config.json`: r = 32, lora_alpha = 32.* |
 | `seed=` in `create_lora_training_client` controls the LoRA A initialisation; B is initialised to 0 | Indirect evidence: the two pilot runs with the same seed and same data order but different LR have **identical step-0 loss** (0.5108565194532275). That is consistent with B=0, where the step-0 loss depends only on the data. Different init seeds cannot be distinguished offline. |
 | `forward_backward` + `optim_step` submitted pipelined (depth 2) are applied in order | SDK contract. Our logged loss equals Tinker's own `loss:sum` metric to within 2.4e-8 at every step of every run. |
 | `save_weights_for_sampler` checkpoints are what we evaluated | Verified: every eval row's `model_path` equals the run's recorded `sampler_path` for that epoch (0 mismatches across 24 checkpoints) |
@@ -689,7 +691,7 @@ Facts, roughly ordered by plausibility:
 
 ### 7.4 Contradictions and corrections to earlier records
 
-- `results/deviations.jsonl` states "Tinker LoRA rank 32 uses alpha=32 (scale 1)" as justification. **It is an inference from cookbook docs, not a verified fact.**
+- `results/deviations.jsonl` states "Tinker LoRA rank 32 uses alpha=32 (scale 1)" as justification. **It is an inference from cookbook docs, not a verified fact.** *(Later verified correct from the downloaded adapter configs.)*
 - `results/limitations.json` says the logprob metric "counts only responses beginning with Owl/owl". That is accurate, but it should add that "OWL" and leading-space forms are missed.
 - **"R2 − B0 excludes zero" would be false.** The CI lower bound is exactly 0.00 (the boundary).
 - The seed-averaged R2−R1 CI [0.04, 0.96] excludes 0, but per-seed sign-flip tests do not (p = 0.40, 0.11). **The two statements must be reported together.**

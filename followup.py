@@ -274,7 +274,7 @@ async def stage_eval_existing() -> None:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", required=True,
-                    choices=["preprobe", "gen", "build", "train", "eval", "eval_existing", "report"])
+                    choices=["preprobe", "gen", "build", "train", "eval", "eval_existing"])
     ap.add_argument("--teachers", default="O2,N2,W,E,Tree,Pp,Pm")
     ap.add_argument("--runs", default="")
     a = ap.parse_args()

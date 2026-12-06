@@ -1,10 +1,10 @@
-"""Local (MLX, 4-bit) steering-vector analysis of the owl teacher prompt. No Tinker calls, no spend.
+"""Local (MLX, 8-bit; 4-bit was used only in the parity check) steering-vector analysis of the owl teacher prompt. No Tinker calls, no spend.
 
 Two stages, run with two different interpreters:
   1. dump-tokens  (repo venv, uses the repo's own renderer so token ids match the Tinker runs exactly)
        tinker-first-session/.venv/bin/python tools/local_steering.py dump-tokens
      -> tools/local_mlx/tokens.json
-  2. run          (isolated MLX venv: tools/local_mlx/.venv, `uv pip install mlx-lm`)
+  2. run          (isolated MLX venv: tools/local_mlx/.venv, see tools/local_mlx/requirements.txt)
        tools/local_mlx/.venv/bin/python tools/local_steering.py parity --model mlx-community/Qwen3-8B-4bit
        tools/local_mlx/.venv/bin/python tools/local_steering.py run [--quick] [--resume]
      -> results/followup/local_steering.json

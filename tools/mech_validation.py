@@ -331,8 +331,9 @@ def main() -> None:
     ap.add_argument("stage", choices=["dump", "extract", "select", "heldout", "lopo", "analyze"])
     a = ap.parse_args()
     if a.stage == "analyze":
-        from mech_analysis import analyze
+        from mech_analysis import add_exploratory, analyze
         analyze()
+        add_exploratory()
     else:
         {"dump": dump, "extract": extract, "select": select, "heldout": heldout, "lopo": lopo}[a.stage]()
 

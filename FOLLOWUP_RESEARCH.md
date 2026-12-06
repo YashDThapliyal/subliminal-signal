@@ -1,5 +1,15 @@
 # Follow-up research memo: what the owl teacher actually transmitted, and what to run before Qwen3-8B retires
 
+> **Status (2026-12-06).** This memo is the plan written *before* the follow-up was run. Results are in `FOLLOWUP_RESULTS.md` and `MECHANISTIC_VALIDATION.md`. Where this memo's predictions or facts were superseded:
+> - `lora_alpha` is verified: 32 with r = 32.
+> - Sampler checkpoints could **not** be downloaded ("only weights/ checkpoints supported"). The adapters came from the training-state checkpoints instead; same LoRA weights, fp32 PEFT, 369 MB each.
+> - Export copies could not be deleted (403). Download cost could not be verified from our role.
+> - The local model was 8-bit, not 4-bit; 4-bit parity was poor.
+> - The always-period arm (P+) failed its gate and was dropped. The never-period arm (Pm) ran instead.
+> - E5 (local steering and ablation) ran. The ablation's positive control failed, and the shared persona direction was not selective (`MECHANISTIC_VALIDATION.md`).
+>
+> The text below is unchanged.
+
 Internal technical memo. It picks the follow-up direction before the remaining Tinker credit is spent. Its inputs are:
 
 - the saved evaluations and teacher data, re-analysed offline by `tools/followup_offline.py` → `results/followup/offline_stats.json`;
