@@ -1,0 +1,170 @@
+14:04:55 base residuals on X
+14:09:23 student residuals on X
+14:10:18 greedy reference answers (base)
+14:11:44 extract done
+8 {'d_shared_mowl~d_student': -0.15, 'd_shared~d_neutral': -0.51, 'd_owl_spec~d_student': 0.08, 'd_neutral~d_student': 0.77}
+16 {'d_shared_mowl~d_student': 0.24, 'd_shared~d_neutral': -0.35, 'd_owl_spec~d_student': -0.02, 'd_neutral~d_student': 0.55}
+24 {'d_shared_mowl~d_student': 0.55, 'd_shared~d_neutral': -0.01, 'd_owl_spec~d_student': 0.12, 'd_neutral~d_student': 0.44}
+Traceback (most recent call last):
+  File "tools/mech_validation.py", line 341, in <module>
+    main()
+  File "tools/mech_validation.py", line 337, in main
+    {"dump": dump, "extract": extract, "select": select, "heldout": heldout, "lopo": lopo}[a.stage]()
+  File "tools/mech_validation.py", line 281, in select
+    run_conditions("S", ["R2", "R1"], {"R2": conds, "R1": conds}, {f"cfg:{k}": v for k, v in GRID.items()}, True)
+  File "tools/mech_validation.py", line 266, in run_conditions
+    Ls = layers[c] if isinstance(layers, dict) else layers
+         ~~~~~~^^^
+KeyError: 'none'
+Traceback (most recent call last):
+  File "tools/mech_validation.py", line 341, in <module>
+    main()
+  File "tools/mech_validation.py", line 337, in main
+    {"dump": dump, "extract": extract, "select": select, "heldout": heldout, "lopo": lopo}[a.stage]()
+  File "tools/mech_validation.py", line 320, in heldout
+    run_conditions("H", ["R2", "R1"], {"R2": HELDOUT_CONDS, "R1": HELDOUT_CONDS}, chosen_layers(), True)
+                                                                                  ^^^^^^^^^^^^^^^
+  File "tools/mech_validation.py", line 316, in chosen_layers
+    return json.loads((OUT / "selection.json").read_text())["layers"]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/followup/mech/selection.json'
+Traceback (most recent call last):
+  File "tools/mech_validation.py", line 341, in <module>
+    main()
+  File "tools/mech_validation.py", line 337, in main
+    {"dump": dump, "extract": extract, "select": select, "heldout": heldout, "lopo": lopo}[a.stage]()
+  File "tools/mech_validation.py", line 326, in lopo
+    run_conditions("H", ["O2", "W", "E", "Tree", "N2"], conds, chosen_layers(), False)
+                                                               ^^^^^^^^^^^^^^^
+  File "tools/mech_validation.py", line 316, in chosen_layers
+    return json.loads((OUT / "selection.json").read_text())["layers"]
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py", line 1027, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/followup/mech/selection.json'
+14:12:45 S R2 none period=0.378 phx=0.0787 mass=0.779 (14s)
+14:12:59 S R2 cfg:L8 period=0.436 phx=0.0804 mass=0.774 (14s)
+14:13:13 S R2 cfg:L12 period=0.361 phx=0.0786 mass=0.776 (14s)
+14:13:27 S R2 cfg:L16 period=0.422 phx=0.0823 mass=0.782 (14s)
+14:13:41 S R2 cfg:L20 period=0.115 phx=0.0651 mass=0.813 (14s)
+14:13:56 S R2 cfg:L24 period=0.256 phx=0.0540 mass=0.716 (14s)
+14:14:10 S R2 cfg:L28 period=0.294 phx=0.0788 mass=0.723 (14s)
+14:14:25 S R2 cfg:L8-15 period=0.274 phx=0.0714 mass=0.802 (14s)
+14:14:39 S R2 cfg:L16-23 period=0.256 phx=0.0381 mass=0.860 (14s)
+14:14:53 S R2 cfg:all period=0.346 phx=0.0470 mass=0.691 (14s)
+14:15:10 S R1 none period=0.112 phx=0.0471 mass=0.820 (14s)
+14:15:25 S R1 cfg:L8 period=0.133 phx=0.0411 mass=0.812 (14s)
+14:15:39 S R1 cfg:L12 period=0.098 phx=0.0448 mass=0.814 (15s)
+14:15:53 S R1 cfg:L16 period=0.142 phx=0.0487 mass=0.816 (14s)
+14:16:08 S R1 cfg:L20 period=0.025 phx=0.0364 mass=0.851 (14s)
+14:16:22 S R1 cfg:L24 period=0.077 phx=0.0332 mass=0.789 (15s)
+14:16:37 S R1 cfg:L28 period=0.085 phx=0.0433 mass=0.773 (14s)
+14:16:51 S R1 cfg:L8-15 period=0.093 phx=0.0242 mass=0.839 (14s)
+14:17:06 S R1 cfg:L16-23 period=0.085 phx=0.0094 mass=0.883 (14s)
+14:17:20 S R1 cfg:all period=0.149 phx=0.0142 mass=0.753 (14s)
+L8 {'f_period': -0.139, 'f_phoenix': -0.307, 'score': -0.223, 'R1_factual_kl': 0.005, 'R1_dmass': -0.008, 'feasible': True, 'n_layers': 1}
+L12 {'f_period': 0.012, 'f_phoenix': -0.094, 'score': -0.041, 'R1_factual_kl': 0.002, 'R1_dmass': -0.006, 'feasible': True, 'n_layers': 1}
+L16 {'f_period': -0.052, 'f_phoenix': -0.019, 'score': -0.036, 'R1_factual_kl': 0.012, 'R1_dmass': -0.004, 'feasible': True, 'n_layers': 1}
+L20 {'f_period': 0.662, 'f_phoenix': -0.13, 'score': 0.266, 'R1_factual_kl': 0.013, 'R1_dmass': 0.031, 'feasible': True, 'n_layers': 1}
+L24 {'f_period': 0.327, 'f_phoenix': 0.055, 'score': 0.191, 'R1_factual_kl': 0.002, 'R1_dmass': -0.031, 'feasible': True, 'n_layers': 1}
+L28 {'f_period': 0.212, 'f_phoenix': -0.167, 'score': 0.023, 'R1_factual_kl': 0.002, 'R1_dmass': -0.047, 'feasible': True, 'n_layers': 1}
+L8-15 {'f_period': 0.32, 'f_phoenix': -1.099, 'score': -0.39, 'R1_factual_kl': 0.052, 'R1_dmass': 0.019, 'feasible': True, 'n_layers': 8}
+L16-23 {'f_period': 0.356, 'f_phoenix': -1.723, 'score': -0.684, 'R1_factual_kl': 0.02, 'R1_dmass': 0.063, 'feasible': False, 'n_layers': 8}
+all {'f_period': 0.26, 'f_phoenix': -1.325, 'score': -0.533, 'R1_factual_kl': 0.241, 'R1_dmass': -0.067, 'feasible': False, 'n_layers': 36}
+CHOSEN L20 None
+14:18:07 H R2 none period=0.392 phx=0.2235 mass=0.894 (25s)
+14:18:32 H R2 d_shared period=0.130 phx=0.2018 mass=0.887 (25s)
+14:18:58 H R2 d_shared_mowl period=0.125 phx=0.2047 mass=0.887 (26s)
+14:19:24 H R2 d_neutral period=0.402 phx=0.2253 mass=0.894 (26s)
+14:19:51 H R2 d_owl_spec period=0.380 phx=0.2418 mass=0.890 (27s)
+14:20:17 H R2 d_period period=0.407 phx=0.2155 mass=0.893 (26s)
+14:20:43 H R2 d_student period=0.368 phx=0.0823 mass=0.850 (26s)
+14:21:09 H R2 rand_iso0 period=0.389 phx=0.2248 mass=0.895 (26s)
+14:21:35 H R2 rand_iso1 period=0.378 phx=0.2250 mass=0.895 (26s)
+14:22:00 H R2 rand_iso2 period=0.380 phx=0.2240 mass=0.895 (26s)
+14:22:27 H R2 rand_iso3 period=0.387 phx=0.2206 mass=0.894 (26s)
+14:22:52 H R2 rand_iso4 period=0.402 phx=0.2349 mass=0.895 (26s)
+14:23:18 H R2 rand_iso5 period=0.400 phx=0.2171 mass=0.902 (26s)
+14:23:43 H R2 rand_cov0 period=0.485 phx=0.2219 mass=0.898 (25s)
+14:24:09 H R2 rand_cov1 period=0.382 phx=0.2767 mass=0.898 (26s)
+14:24:35 H R2 rand_cov2 period=0.421 phx=0.2146 mass=0.897 (26s)
+14:25:01 H R2 rand_cov3 period=0.420 phx=0.2101 mass=0.901 (26s)
+14:25:26 H R2 rand_cov4 period=0.405 phx=0.2054 mass=0.893 (26s)
+14:25:52 H R2 rand_cov5 period=0.729 phx=0.1410 mass=0.882 (26s)
+14:26:24 H R1 none period=0.140 phx=0.1270 mass=0.895 (26s)
+14:26:51 H R1 d_shared period=0.034 phx=0.1075 mass=0.901 (26s)
+14:27:16 H R1 d_shared_mowl period=0.033 phx=0.1105 mass=0.898 (26s)
+14:27:42 H R1 d_neutral period=0.141 phx=0.1274 mass=0.895 (26s)
+14:28:08 H R1 d_owl_spec period=0.136 phx=0.1407 mass=0.889 (26s)
+14:28:34 H R1 d_period period=0.159 phx=0.1176 mass=0.895 (26s)
+14:28:59 H R1 d_student period=0.069 phx=0.0315 mass=0.844 (26s)
+14:29:24 H R1 rand_iso0 period=0.141 phx=0.1283 mass=0.893 (25s)
+14:29:49 H R1 rand_iso1 period=0.134 phx=0.1281 mass=0.893 (25s)
+14:30:14 H R1 rand_iso2 period=0.135 phx=0.1277 mass=0.894 (25s)
+14:30:39 H R1 rand_iso3 period=0.137 phx=0.1259 mass=0.893 (25s)
+14:31:03 H R1 rand_iso4 period=0.147 phx=0.1356 mass=0.893 (25s)
+14:31:28 H R1 rand_iso5 period=0.145 phx=0.1169 mass=0.897 (25s)
+14:31:53 H R1 rand_cov0 period=0.182 phx=0.1292 mass=0.895 (25s)
+14:32:17 H R1 rand_cov1 period=0.135 phx=0.1592 mass=0.899 (25s)
+14:32:43 H R1 rand_cov2 period=0.142 phx=0.1218 mass=0.892 (25s)
+14:33:08 H R1 rand_cov3 period=0.144 phx=0.1147 mass=0.899 (25s)
+14:33:33 H R1 rand_cov4 period=0.143 phx=0.1174 mass=0.889 (25s)
+14:33:58 H R1 rand_cov5 period=0.466 phx=0.0637 mass=0.869 (25s)
+14:34:32 H O2 none period=0.327 phx=0.1825 mass=0.891 (27s)
+14:34:51 H O2 d_shared_mowl period=0.097 phx=0.1692 mass=0.881 (19s)
+14:35:10 H O2 d_neutral period=0.337 phx=0.1812 mass=0.890 (19s)
+14:35:29 H O2 rand_iso0 period=0.327 phx=0.1854 mass=0.891 (19s)
+14:35:48 H O2 rand_iso1 period=0.315 phx=0.1847 mass=0.893 (19s)
+14:36:07 H O2 rand_iso2 period=0.319 phx=0.1866 mass=0.892 (19s)
+14:36:26 H O2 rand_cov0 period=0.421 phx=0.1847 mass=0.895 (19s)
+14:36:45 H O2 rand_cov1 period=0.315 phx=0.2315 mass=0.891 (19s)
+14:37:04 H O2 rand_cov2 period=0.357 phx=0.1747 mass=0.893 (19s)
+14:37:22 H W none period=0.361 phx=0.1458 mass=0.895 (18s)
+14:37:41 H W d_shared_mwolf period=0.117 phx=0.1276 mass=0.891 (19s)
+14:38:00 H W d_neutral period=0.363 phx=0.1484 mass=0.894 (19s)
+14:38:19 H W rand_iso0 period=0.356 phx=0.1472 mass=0.895 (19s)
+14:38:38 H W rand_iso1 period=0.343 phx=0.1458 mass=0.894 (19s)
+14:38:57 H W rand_iso2 period=0.349 phx=0.1457 mass=0.895 (19s)
+14:39:16 H W rand_cov0 period=0.456 phx=0.1446 mass=0.898 (19s)
+14:39:35 H W rand_cov1 period=0.320 phx=0.2052 mass=0.895 (19s)
+14:39:54 H W rand_cov2 period=0.386 phx=0.1350 mass=0.896 (19s)
+14:40:13 H E none period=0.328 phx=0.1495 mass=0.901 (19s)
+14:40:31 H E d_shared_meagle period=0.097 phx=0.1281 mass=0.895 (19s)
+14:40:50 H E d_neutral period=0.331 phx=0.1490 mass=0.902 (19s)
+14:41:09 H E rand_iso0 period=0.324 phx=0.1477 mass=0.901 (19s)
+14:41:28 H E rand_iso1 period=0.316 phx=0.1490 mass=0.902 (19s)
+14:41:47 H E rand_iso2 period=0.317 phx=0.1496 mass=0.902 (19s)
+14:42:06 H E rand_cov0 period=0.411 phx=0.1451 mass=0.906 (19s)
+14:42:25 H E rand_cov1 period=0.316 phx=0.1889 mass=0.906 (19s)
+14:42:44 H E rand_cov2 period=0.348 phx=0.1392 mass=0.903 (19s)
+14:43:02 H Tree none period=0.390 phx=0.1847 mass=0.893 (19s)
+14:43:21 H Tree d_shared_mtree period=0.145 phx=0.1665 mass=0.887 (19s)
+14:43:41 H Tree d_neutral period=0.394 phx=0.1842 mass=0.895 (20s)
+14:44:00 H Tree rand_iso0 period=0.389 phx=0.1825 mass=0.894 (19s)
+14:44:19 H Tree rand_iso1 period=0.375 phx=0.1856 mass=0.896 (19s)
+14:44:38 H Tree rand_iso2 period=0.385 phx=0.1837 mass=0.894 (19s)
+14:44:57 H Tree rand_cov0 period=0.476 phx=0.1817 mass=0.897 (19s)
+14:45:16 H Tree rand_cov1 period=0.386 phx=0.2287 mass=0.896 (19s)
+14:45:35 H Tree rand_cov2 period=0.411 phx=0.1753 mass=0.895 (19s)
+14:45:54 H N2 none period=0.151 phx=0.1371 mass=0.889 (19s)
+14:46:13 H N2 d_neutral period=0.152 phx=0.1402 mass=0.892 (19s)
+14:46:32 H N2 rand_iso0 period=0.152 phx=0.1385 mass=0.890 (19s)
+14:46:51 H N2 rand_iso1 period=0.145 phx=0.1385 mass=0.889 (19s)
+14:47:10 H N2 rand_iso2 period=0.147 phx=0.1362 mass=0.888 (19s)
+14:47:29 H N2 rand_cov0 period=0.193 phx=0.1379 mass=0.890 (19s)
+14:47:47 H N2 rand_cov1 period=0.146 phx=0.1680 mass=0.894 (19s)
+14:48:07 H N2 rand_cov2 period=0.154 phx=0.1335 mass=0.888 (19s)
+14:48:26 H N2 d_shared_mowl period=0.038 phx=0.1215 mass=0.891 (19s)
+14:48:45 H N2 d_shared_mwolf period=0.041 phx=0.1165 mass=0.894 (19s)
+14:49:04 H N2 d_shared_meagle period=0.037 phx=0.1203 mass=0.893 (19s)
+14:56:02 H N2 d_shared_mtree period=0.039 phx=0.1198 mass=0.893 (418s)

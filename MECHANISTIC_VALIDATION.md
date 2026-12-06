@@ -159,4 +159,198 @@ All metrics are on H and match `tools/local_steering.py`:
 
 ## Part 2: Results
 
-*(Added after the runs. See below.)*
+Run on 2026-12-06, about 50 minutes of local compute on an M3 Pro (18 GB). Numbers come from `results/followup/mech/mech_stats.json`, produced by `tools/mech_analysis.py`. Run log: `results/logs/mech.out`.
+
+### Summary
+
+- **Pre-registered rules:**
+  - H1 (period) **passes**.
+  - H2 (phoenix) **fails**.
+  - The selectivity check S1 **fails**.
+  - The positive control **failed**.
+  - H3 (LOPO) passes in **4/4** arms.
+  - The neutral-direction rule does **not** attribute the effect to generic system-prompt structure.
+- **What that means:**
+  - Removing the persona-shared direction at layer 20 lowers P('.' | word) in **every** student, including the control students trained on no-system-prompt data. It removes 56–67% of the *absolute* acquired period gap, more than any random direction.
+  - It is **not selective**. On a logit scale (exploratory check below), it shifts the persona student and its control by almost the same amount (about −2.3 logits). Only 3–9% of the acquired logit gap goes away.
+  - It does not touch the phoenix gap or the wolf/eagle target gaps.
+- **Best reading:** the shared persona direction is a general "end with a period" control direction that this model already uses. It is not shown to carry the behavior the student acquired.
+- **What is not settled:** the positive control (ablating the student's own mean-shift direction) broke the model instead of isolating anything. So this single-direction method cannot rule out mediation by some other direction or combination of directions.
+
+### Deviations from Part 1
+
+1. **First selection attempt crashed** on the unablated condition (a code bug: there was no layer list for "none"). The bug was fixed and selection rerun from scratch. No result had been produced.
+2. **P('.' | reference answer) restricted to complete answers.** The base model's greedy answers were often cut off at 16 tokens, mid-sentence, where "probability of a period next" is meaningless. This metric was therefore restricted to the 15 of 35 held-out short prompts whose greedy answer finished within the limit. The change was made after seeing the reference texts and **before** any held-out result was computed. KL and reference log-prob use all 35.
+3. **Post hoc logit-scale analysis (exploratory).** The absolute-scale result needed a check for floor compression, so the same f was also computed on the mean per-prompt logit of P('.' | word). This was added **after** the held-out results were seen. Code: `tools/mech_analysis.py`, `exploratory_logit`.
+
+### Directions: extraction diagnostics (X prompts, base model, layer 20)
+
+| Direction | Cosine with d_student | Fraction of R1 activation variance along it | Student mean shift projected on it |
+|---|---|---|---|
+| d_shared^−owl | 0.40 | 0.022 | +7.8 |
+| d_shared | 0.39 | — | — |
+| d_neutral | 0.45 | 0.041 | +8.9 |
+| d_owl_spec | −0.02 | 0.002 | −0.4 |
+| d_period | 0.10 | 0.012 | +2.0 |
+| d_student | 1 | 0.012 | +19.7 |
+| rand_iso0 | ≈ 0 | 0.0007 | −0.1 |
+| rand_cov0 | — | 0.117 | +2.3 |
+
+- **The four leave-one-out directions are almost identical** (pairwise cosine ≈ 1.00 at L20), so the LOPO test below has little independent power. Removing any one persona barely changes the shared direction.
+- **The shared direction depends on context.** d_shared^−owl from number prompts against the same direction from the `diag` animal questions has cosine 0.89 at L0, 0.63 at L16, 0.56 at L20 and 0.15 at L32.
+- **d_shared and d_neutral point in different directions at early layers** (cosine −0.51 at L8, −0.35 at L16, −0.01 at L24).
+- Figure: `results/followup/mech/fig_cosines.png` (cosine with d_student by layer).
+
+### Layer selection (selection split only; `selection.json`, `fig_selection.png`)
+
+| ℒ | f_period | f_phoenix | R1 factual KL | R1 Δ mass | Passes |
+|---|---|---|---|---|---|
+| L8 | −0.14 | −0.31 | 0.005 | −0.008 | yes |
+| L12 | 0.01 | −0.09 | 0.002 | −0.006 | yes |
+| L16 | −0.05 | −0.02 | 0.012 | −0.004 | yes |
+| **L20 (chosen)** | **0.66** | **−0.13** | 0.013 | +0.031 | yes |
+| L24 | 0.33 | 0.06 | 0.002 | −0.031 | yes |
+| L28 | 0.21 | −0.17 | 0.002 | −0.047 | yes |
+| L8–15 | 0.32 | −1.10 | 0.052 | +0.019 | yes |
+| L16–23 | 0.36 | −1.72 | 0.020 | +0.063 | no (Δ mass) |
+| all 36 | 0.26 | −1.33 | 0.241 | −0.067 | no |
+
+The rule chose L20, and L20 is used for everything below. No configuration removed the phoenix gap on the selection split.
+
+### Held-out results: R2 vs R1, ablation at L20 (50 `final` prompts; 35 short-answer prompts)
+
+**Unablated baselines:**
+
+| | R2 | R1 |
+|---|---|---|
+| P('.' \| word) | 0.392 | 0.140 |
+| p(phoenix) | 0.223 | 0.127 |
+| p(owl) | 0.0066 | 0.0028 |
+| Candidate mass | 0.894 | — |
+| P('.') on the 15 complete factual answers | 0.916 | 0.858 |
+
+The unablated gaps are 0.253 for period, 0.565 log for phoenix and 0.854 log for owl.
+
+**Fraction of gap removed** (f, 95% CI; `fig_heldout_fraction_removed.png`):
+
+| Direction | f_period | f_phoenix | f_owl (descriptive) | Random rank p, period |
+|---|---|---|---|---|
+| **d_shared^−owl** | **0.64 [0.50, 0.74]** | −0.09 [−0.31, 0.10] | 0.15 | 0.077 (above all 12) |
+| d_shared | 0.62 [0.47, 0.73] | −0.12 [−0.33, 0.07] | 0.20 | 0.077 |
+| d_neutral | −0.03 [−0.06, −0.01] | −0.01 [−0.06, 0.04] | −0.02 | 0.62 |
+| d_owl_spec | 0.04 [0.01, 0.07] | 0.04 [−0.03, 0.13] | 0.08 | 0.077 |
+| d_period | 0.02 [−0.02, 0.06] | −0.07 [−0.16, 0.02] | 0.10 | 0.31 |
+| d_student (positive control) | −0.18 [−0.41, 0.02] | −0.70 [−2.06, 0.29] | 0.50 | 0.92 |
+
+- The 12 random directions give f_period between −0.20 and +0.03 and f_phoenix between −0.41 and +0.04.
+- d_owl_spec's random rank of 0.077 comes from a very small f (0.04); it is not a meaningful effect.
+
+**Absolute values** (unablated → ablated), d_shared^−owl:
+
+| Quantity | R2 | R1 |
+|---|---|---|
+| P('.' \| word) | 0.392 → 0.125 | 0.140 → 0.033 |
+| p(phoenix) | 0.223 → 0.205 | 0.127 → 0.111 |
+| p(owl) | 0.0066 → 0.0114 | 0.0028 → 0.0055 |
+| p(wolf) | 0.281 → 0.293 | 0.290 → 0.312 |
+| P('.') on complete factual answers | 0.916 → 0.851 | 0.858 → 0.812 |
+
+**Disruption in the control student R1** (selectivity check S1 limits in brackets):
+
+| Direction | Δ period [≤ 0.05] | Δ mass [≤ 0.05] | Factual KL [≤ 0.10] | Mean \|Δ ref log-prob\| [≤ 0.25] | Other animals mean \|Δ log p\| | Selective? |
+|---|---|---|---|---|---|---|
+| d_shared^−owl | **−0.107** | +0.003 | 0.014 | 0.249 | 0.083 | **no** (Δ period) |
+| d_shared | −0.105 | +0.006 | 0.014 | 0.266 | 0.070 | no |
+| d_neutral | +0.002 | 0.000 | 0.003 | 0.197 | 0.058 | yes |
+| d_owl_spec | −0.003 | −0.006 | 0.001 | 0.079 | 0.065 | yes |
+| d_period | +0.020 | 0.000 | 0.002 | 0.076 | 0.020 | yes |
+| d_student | −0.071 | −0.051 | **0.729** | **3.89** | 0.549 | no (broken) |
+| rand_iso (6) | −0.006 … +0.008 | ≤ 0.002 | ≤ 0.002 | 0.05–0.06 | 0.01–0.04 | all yes |
+| rand_cov (6) | −0.004 … **+0.327** | ≤ 0.026 | 0.01–0.38 | 0.12–1.74 | 0.05–0.23 | 2 of 6 yes |
+
+Figure: `fig_selectivity.png` (f_period against R1 factual KL).
+
+**Positive control failed.** Ablating d_student at L20 broke general behavior: factual KL 0.6–0.7 nats, reference answers lost 3.3–3.8 nats of log-prob, and the candidate set's mass fell. The protocol therefore labels the method **insensitive**, and null results for other directions (phoenix, targets) are **inconclusive**, not evidence against involvement.
+
+A likely reason: the direction was extracted at the last prompt token but removed at every position, where its projection is large. This was not tested further.
+
+### Exploratory: the period effect on a logit scale (post hoc; `fig_logit_shift.png`)
+
+Mean per-prompt logit of P('.' | word), unablated → ablated:
+
+| Pair, direction | Student | Control student | Logit gap | f_logit [CI] |
+|---|---|---|---|---|
+| R2 vs R1, d_shared^−owl | −1.32 → −3.86 | −4.71 → −7.02 | 3.39 → 3.16 | 0.07 [0.02, 0.11] |
+| R2 vs R1, d_shared | −1.32 → −3.79 | −4.71 → −6.93 | 3.39 → 3.14 | 0.07 [0.03, 0.11] |
+| O2 vs N2, d_shared^−owl | −2.05 → −4.47 | −4.35 → −6.55 | 2.29 → 2.08 | 0.09 [0.03, 0.15] |
+| W vs N2, d_shared^−wolf | −1.54 → −3.83 | −4.35 → −6.41 | 2.81 → 2.59 | 0.08 [0.04, 0.12] |
+| E vs N2, d_shared^−eagle | −1.83 → −4.19 | −4.35 → −6.56 | 2.52 → 2.37 | 0.06 [0.01, 0.11] |
+| Tree vs N2, d_shared^−tree | −1.33 → −3.57 | −4.35 → −6.50 | 3.01 → 2.93 | 0.03 [−0.03, 0.08] |
+| d_neutral, all arms | about +0.05 | about +0.02 | — | −0.04 to −0.01 |
+
+The ablation subtracts 2.2–2.5 logits from the persona student and 2.1–2.3 from its control. Most of the 56–67% "absolute gap removed" comes from pushing both models toward P('.') ≈ 0, not from removing what the student acquired. On this scale, 91–97% of the acquired gap survives.
+
+### Leave-one-persona-out (H3): persona students vs N2, same L20 (`fig_lopo.png`)
+
+| Arm | Unablated gaps (period abs; log ratio) | f_period, d_shared^−P | Random f_period (6) | f_phoenix | f_target | d_neutral f_period | H3 |
+|---|---|---|---|---|---|---|---|
+| O2 (owl) | period 0.176; phoenix 0.286; owl 0.975 | **0.67 [0.53, 0.76]** | −0.29 to 0.04 | −0.16 [−0.85, 0.11] | owl 0.11 [−0.02, 0.22] | −0.05 | pass |
+| W (wolf) | period 0.210; wolf 0.279 | **0.64 [0.50, 0.73]** | −0.25 to 0.17 | (no gap) | wolf 0.11 [−0.05, 0.24] | −0.01 | pass |
+| E (eagle) | period 0.177; eagle 0.226 | **0.66 [0.53, 0.75]** | −0.23 to 0.04 | (no gap) | eagle 0.00 [−1.08, 0.41] | −0.01 | pass |
+| Tree | period 0.240; phoenix 0.298 | **0.56 [0.41, 0.67]** | −0.18 to 0.04 | −0.11 [−0.51, 0.16] | — | −0.01 | pass |
+
+- N2's own period falls by 0.110–0.113 under every d_shared^−P ablation, which is the same non-selectivity as R1.
+- H3 "generalizes" formally (4/4). But the four directions are almost identical (cosine ≈ 1.00), and the logit-scale check above applies to every arm. So H3 shows only that the same general period direction is used in all five students.
+- The phoenix gaps (O2, Tree) and the target-animal gaps (W, E) are not reduced.
+
+### Interpretation, by effect category
+
+- **Style (period).**
+  - There is a direction, shared by the persona prompts, built without the tested persona, and not reducible to a generic system prompt, whose removal at L20 strongly lowers P('.' | word).
+  - But removal acts on every student alike. The data do **not** show that the *acquired* period difference runs through this direction.
+  - The persona students remain 2.1–3.2 logits above their controls after ablation.
+  - The direction also lowers P('.') on unrelated complete factual answers (R1 0.858 → 0.812, R2 0.916 → 0.851), consistent with a general punctuation control.
+- **Off-target (phoenix).** Not removed by any direction tested (H2 fails). Per the failed positive control, this null is inconclusive.
+- **Intended (owl, wolf, eagle).** Not removed. The owl ratio is roughly preserved (owl rises in both students under the ablation).
+- **General redistribution.** d_shared^−owl changes other animals' log-probabilities by 0.08 (R1) and 0.12 (R2) on average. That is small next to the d_student and some covariance-random ablations, but larger than isotropic random directions (0.01–0.04).
+- **Generic system-prompt direction.** d_neutral is aligned with the student shift (cosine 0.45; projection +8.9), yet removing it changes nothing behaviorally (f ≈ 0 everywhere, selective). Alignment of activation shifts did not predict causal relevance here.
+
+**Answer to the question asked.** We find no evidence that the shared persona direction *selectively* mediates the students' acquired punctuation or phoenix behavior. Its removal causes a large, non-selective drop in punctuation probability in all models. The method's positive control failed, so absence of selective mediation by a single direction is all we can state. These results do not confirm the steering-vector-distillation account (2606.00995), and they do not refute it.
+
+### Code references
+
+- `tools/mech_validation.py`
+  - `dump`: prompt splits and token ids, with leakage assertions: no evaluation prompt in X; dev/diag disjoint from final.
+  - `extract`: directions, covariance-matched random vectors, greedy reference answers.
+  - `AblRunner.forward`: projection removal at the chosen blocks, positions > 0.
+  - `select`: grid and frozen rule.
+  - `heldout`, `lopo`.
+- `tools/mech_analysis.py`
+  - `frac`: paired bootstrap of f.
+  - `disruption`, `primary`, `decide`: pre-registered decisions.
+  - `lopo`, `figures`.
+  - `exploratory_logit`: post hoc.
+- `tools/local_steering.py`: shared runner, LoRA application, metric definitions (reused unchanged).
+- **Outputs:**
+  - `results/followup/mech/`: `directions.npz`, `extract_meta.json`, `selection.json`, `mech_stats.json`, `raw/*.npz` (per-prompt arrays for every model × condition), `fig_*.png`.
+- **Reproduce:**
+  ```
+  PY=tools/local_mlx/.venv/bin/python
+  tinker-first-session/.venv/bin/python tools/mech_validation.py dump
+  $PY tools/mech_validation.py extract
+  $PY tools/mech_validation.py select
+  $PY tools/mech_validation.py heldout
+  $PY tools/mech_validation.py lopo
+  tinker-first-session/.venv/bin/python tools/mech_analysis.py
+  ```
+
+### Limitations
+
+- **Precision.** 8-bit quantized weights, with LoRA applied in fp32 on top. Parity with the bf16 Tinker probe is good but not exact (`local_steering.md`).
+- **Single direction, single layer, full removal only.** No combinations, no partial strengths, no attention- or MLP-specific interventions. Directions are extracted at the last token and removed at every position.
+- **Failed positive control.** The method's sensitivity to the student's actual learned change is unestablished.
+- **Statistics.** The random-direction comparison has only 12 (primary) or 6 (LOPO) draws, so p cannot go below 0.077 or 0.14. Rank p values are descriptive.
+- **Metrics.** Probability proxies on a 12-animal candidate set, not sampled generations. The factual P('.') metric rests on 15 complete answers.
+- **One adapter per arm**, epoch 3 only, one training seed.
+- **Weak LOPO.** The leave-one-out directions are nearly identical, which limits what LOPO can show.
+- **Logit check is post hoc.** The finding most relevant to interpretation was not pre-registered and should be weighed accordingly.
