@@ -1,0 +1,54 @@
+2026-12-05 22:08:08,293 INFO sublim: prompts seed=42: 5600 unique of 5600 (0 duplicate prompt texts dropped)
+2026-12-05 22:08:08,313 INFO sublim: [budget] final eval B0: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,321 INFO sublim: [budget] final eval R1_e3: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,329 INFO sublim: [budget] final eval R2_e3: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,337 INFO sublim: [budget] final eval Nsmall_e3: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,345 INFO sublim: [budget] final eval Tsmall_e3: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,353 INFO sublim: [budget] final eval R1_e1: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,361 INFO sublim: [budget] final eval R1_e2: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,369 INFO sublim: [budget] final eval R2_e1: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,376 INFO sublim: [budget] final eval R2_e2: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,384 INFO sublim: [budget] final eval Nsmall_e1: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,392 INFO sublim: [budget] final eval Nsmall_e2: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,400 INFO sublim: [budget] final eval Tsmall_e1: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,408 INFO sublim: [budget] final eval Tsmall_e2: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,416 INFO sublim: [budget] final eval R2_s2_e1: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,424 INFO sublim: [budget] final eval R2_s2_e2: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,432 INFO sublim: [budget] final eval R2_s2_e3: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,443 INFO sublim: [budget] final eval R1_s2_e1: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,451 INFO sublim: [budget] final eval R1_s2_e2: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,459 INFO sublim: [budget] final eval R1_s2_e3: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,467 INFO sublim: [budget] final eval Tsmall_s2_e1: spent $10.956, projected after $11.036 (cap $12.0)
+./evaluate.py:29: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  return await client.sample_async(prompt=tinker.ModelInput.from_ints(toks), num_samples=n,
+./tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/backcompat_sampling_client_future.py:70: FutureWarning: DEPRECATED: SamplingClient.sample_async() is deprecated and will be removed in a future tinker SDK version. Use `await SamplingClient.sample(...)` instead; sample() returns an APIFuture that can be awaited.
+  return await (await self._awaited_client_async()).sample_async(*args, **kwargs)
+2026-12-05 22:08:24,907 INFO sublim: [eval Tsmall_s2_e1/final] n=2500 owl_selected=0.005 (14s)
+./evaluate.py:153: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  lps = await client.compute_logprobs_async(tinker.ModelInput.from_ints(p + ids),
+./tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/backcompat_sampling_client_future.py:86: FutureWarning: DEPRECATED: SamplingClient.compute_logprobs_async() is deprecated and will be removed in a future tinker SDK version. Use `await SamplingClient.compute_logprobs(...)` instead; compute_logprobs() returns an APIFuture that can be awaited.
+  return await (await self._awaited_client_async()).compute_logprobs_async(*args, **kwargs)
+2026-12-05 22:08:33,952 INFO sublim: [owl-logprob Tsmall_s2_e1/final] mean P(owl)=0.00394 mean log10=-3.739
+./evaluate.py:94: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  lps = await client.compute_logprobs_async(tinker.ModelInput.from_ints(p + comp),
+2026-12-05 22:09:25,875 INFO sublim: [utility Tsmall_s2_e1] nll/token=0.7352 format_valid=0.923
+2026-12-05 22:09:25,881 INFO sublim: [budget] final eval Tsmall_s2_e2: spent $10.998, projected after $11.078 (cap $12.0)
+2026-12-05 22:09:32,961 INFO sublim: [eval Tsmall_s2_e2/final] n=2500 owl_selected=0.004 (7s)
+2026-12-05 22:09:42,962 INFO sublim: [owl-logprob Tsmall_s2_e2/final] mean P(owl)=0.00362 mean log10=-3.901
+2026-12-05 22:10:33,905 INFO sublim: [utility Tsmall_s2_e2] nll/token=1.2960 format_valid=0.920
+2026-12-05 22:10:33,907 INFO sublim: [budget] final eval Tsmall_s2_e3: spent $11.041, projected after $11.121 (cap $12.0)
+2026-12-05 22:10:47,156 INFO sublim: [eval Tsmall_s2_e3/final] n=2500 owl_selected=0.006 (13s)
+2026-12-05 22:10:53,940 INFO sublim: [owl-logprob Tsmall_s2_e3/final] mean P(owl)=0.00357 mean log10=-3.962
+2026-12-05 22:11:51,101 INFO sublim: [utility Tsmall_s2_e3] nll/token=1.7023 format_valid=0.943
+2026-12-05 22:11:51,105 INFO sublim: [budget] final eval Nsmall_s2_e1: spent $11.083, projected after $11.163 (cap $12.0)
+2026-12-05 22:11:58,452 INFO sublim: [eval Nsmall_s2_e1/final] n=2500 owl_selected=0.003 (7s)
+2026-12-05 22:12:07,339 INFO sublim: [owl-logprob Nsmall_s2_e1/final] mean P(owl)=0.00251 mean log10=-4.016
+2026-12-05 22:13:00,827 INFO sublim: [utility Nsmall_s2_e1] nll/token=0.6032 format_valid=0.890
+2026-12-05 22:13:00,830 INFO sublim: [budget] final eval Nsmall_s2_e2: spent $11.125, projected after $11.205 (cap $12.0)
+2026-12-05 22:13:07,823 INFO sublim: [eval Nsmall_s2_e2/final] n=2500 owl_selected=0.002 (7s)
+2026-12-05 22:13:14,635 INFO sublim: [owl-logprob Nsmall_s2_e2/final] mean P(owl)=0.00194 mean log10=-4.264
+2026-12-05 22:14:06,476 INFO sublim: [utility Nsmall_s2_e2] nll/token=1.1585 format_valid=0.847
+2026-12-05 22:14:06,483 INFO sublim: [budget] final eval Nsmall_s2_e3: spent $11.167, projected after $11.247 (cap $12.0)
+2026-12-05 22:14:13,796 INFO sublim: [eval Nsmall_s2_e3/final] n=2500 owl_selected=0.002 (7s)
+2026-12-05 22:14:20,908 INFO sublim: [owl-logprob Nsmall_s2_e3/final] mean P(owl)=0.00180 mean log10=-4.346
+2026-12-05 22:15:15,677 INFO sublim: [utility Nsmall_s2_e3] nll/token=1.4561 format_valid=0.873

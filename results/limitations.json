@@ -1,0 +1,14 @@
+{
+  "items": [
+    "Branch gate (dev R2-R1 >= 10pp, CI>0) not met: weak/null branch executed; S1/D1 mitigation conditions were not trained, so no mitigation claims are possible.",
+    "Primary sampled owl rates are < 1% for all checkpoints; effects are near the resolution of 2,500 samples x 50 prompts.",
+    "Exploratory teacher-forced owl probability was added after the pilot (before core training) and is not the primary outcome; it counts only responses beginning with Owl/owl.",
+    "Two training seeds per condition (init seed + data order varied together); bootstrap CIs reflect evaluation sampling only.",
+    "Single teacher dataset draw; data-generation seed variance not estimated.",
+    "Evaluation sampling unseeded (provider returns identical samples when seed is set with num_samples>1).",
+    "Spend is a local estimate from token counts and the published rate card (prefill billed at uncached rate); billing view not available to this account role.",
+    "Owl transfer had no prior published evidence on any Tinker-hosted model; Qwen3-8B base owl rate ~0.2%.",
+    "Small-pool runs (1,000 unique x 15 exposures) reach near-zero training loss and much higher held-out numeric NLL; diversity and memorization are confounded.",
+    "Qwen3-8B is scheduled for retirement on Tinker on 2026-12-14; saved tinker:// checkpoints may become unusable after that date."
+  ]
+}

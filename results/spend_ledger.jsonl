@@ -274,3 +274,63 @@
 {"time": "2026-12-05T21:52:03", "stage": "eval:final", "prefill": 62300, "sampled": 6709, "trained": 0, "usd": 0.016174, "note": "R1_s2_e3"}
 {"time": "2026-12-05T21:52:11", "stage": "eval:logprob_final", "prefill": 2642, "sampled": 0, "trained": 0, "usd": 0.000515, "note": "R1_s2_e3"}
 {"time": "2026-12-05T21:53:06", "stage": "eval:utility", "prefill": 88964, "sampled": 13892, "trained": 0, "usd": 0.025683, "note": "R1_s2_e3"}
+{"time": "2026-12-05T21:54:43", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103499, "usd": 0.04554, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:54:43", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 104934, "usd": 0.046171, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:55:27", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 104372, "usd": 0.045924, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:55:27", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103852, "usd": 0.045695, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:56:12", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103986, "usd": 0.045754, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:56:12", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 104762, "usd": 0.046095, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:56:57", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103476, "usd": 0.045529, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:56:57", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 104909, "usd": 0.04616, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:57:41", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103412, "usd": 0.045501, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:57:41", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 103753, "usd": 0.045651, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:58:24", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 105015, "usd": 0.046207, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:58:24", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103652, "usd": 0.045607, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:58:38", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 26090, "usd": 0.01148, "note": "epoch 1 tail"}
+{"time": "2026-12-05T21:58:38", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 25813, "usd": 0.011358, "note": "epoch 1 tail"}
+{"time": "2026-12-05T21:59:28", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103995, "usd": 0.045758, "note": "epoch 2 steps"}
+{"time": "2026-12-05T21:59:28", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 104742, "usd": 0.046086, "note": "epoch 2 steps"}
+{"time": "2026-12-05T22:00:12", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 104988, "usd": 0.046195, "note": "epoch 2 steps"}
+{"time": "2026-12-05T22:00:12", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103696, "usd": 0.045626, "note": "epoch 2 steps"}
+{"time": "2026-12-05T22:00:54", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103114, "usd": 0.04537, "note": "epoch 2 steps"}
+{"time": "2026-12-05T22:00:55", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 104595, "usd": 0.046022, "note": "epoch 2 steps"}
+{"time": "2026-12-05T22:01:38", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 104682, "usd": 0.04606, "note": "epoch 2 steps"}
+{"time": "2026-12-05T22:01:38", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103865, "usd": 0.045701, "note": "epoch 2 steps"}
+{"time": "2026-12-05T22:02:21", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103705, "usd": 0.04563, "note": "epoch 2 steps"}
+{"time": "2026-12-05T22:02:21", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 103811, "usd": 0.045677, "note": "epoch 2 steps"}
+{"time": "2026-12-05T22:03:05", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103716, "usd": 0.045635, "note": "epoch 2 steps"}
+{"time": "2026-12-05T22:03:05", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 104927, "usd": 0.046168, "note": "epoch 2 steps"}
+{"time": "2026-12-05T22:03:19", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 26090, "usd": 0.01148, "note": "epoch 2 tail"}
+{"time": "2026-12-05T22:03:19", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 25599, "usd": 0.011264, "note": "epoch 2 tail"}
+{"time": "2026-12-05T22:04:06", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 104582, "usd": 0.046016, "note": "epoch 3 steps"}
+{"time": "2026-12-05T22:04:12", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103964, "usd": 0.045744, "note": "epoch 3 steps"}
+{"time": "2026-12-05T22:04:50", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 104995, "usd": 0.046198, "note": "epoch 3 steps"}
+{"time": "2026-12-05T22:04:55", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103625, "usd": 0.045595, "note": "epoch 3 steps"}
+{"time": "2026-12-05T22:05:33", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 104743, "usd": 0.046087, "note": "epoch 3 steps"}
+{"time": "2026-12-05T22:05:38", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103527, "usd": 0.045552, "note": "epoch 3 steps"}
+{"time": "2026-12-05T22:06:16", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 104901, "usd": 0.046156, "note": "epoch 3 steps"}
+{"time": "2026-12-05T22:06:21", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103970, "usd": 0.045747, "note": "epoch 3 steps"}
+{"time": "2026-12-05T22:06:59", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 104537, "usd": 0.045996, "note": "epoch 3 steps"}
+{"time": "2026-12-05T22:07:05", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103315, "usd": 0.045459, "note": "epoch 3 steps"}
+{"time": "2026-12-05T22:07:43", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 104185, "usd": 0.045841, "note": "epoch 3 steps"}
+{"time": "2026-12-05T22:07:48", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 103740, "usd": 0.045646, "note": "epoch 3 steps"}
+{"time": "2026-12-05T22:07:57", "stage": "Tsmall_s2", "prefill": 0, "sampled": 0, "trained": 25892, "usd": 0.011392, "note": "epoch 3 tail"}
+{"time": "2026-12-05T22:08:02", "stage": "Nsmall_s2", "prefill": 0, "sampled": 0, "trained": 25549, "usd": 0.011242, "note": "epoch 3 tail"}
+{"time": "2026-12-05T22:08:24", "stage": "eval:final", "prefill": 62300, "sampled": 7081, "trained": 0, "usd": 0.016397, "note": "Tsmall_s2_e1"}
+{"time": "2026-12-05T22:08:33", "stage": "eval:logprob_final", "prefill": 2642, "sampled": 0, "trained": 0, "usd": 0.000515, "note": "Tsmall_s2_e1"}
+{"time": "2026-12-05T22:09:25", "stage": "eval:utility", "prefill": 88964, "sampled": 13562, "trained": 0, "usd": 0.025485, "note": "Tsmall_s2_e1"}
+{"time": "2026-12-05T22:09:32", "stage": "eval:final", "prefill": 62300, "sampled": 7009, "trained": 0, "usd": 0.016354, "note": "Tsmall_s2_e2"}
+{"time": "2026-12-05T22:09:42", "stage": "eval:logprob_final", "prefill": 2642, "sampled": 0, "trained": 0, "usd": 0.000515, "note": "Tsmall_s2_e2"}
+{"time": "2026-12-05T22:10:33", "stage": "eval:utility", "prefill": 88964, "sampled": 13585, "trained": 0, "usd": 0.025499, "note": "Tsmall_s2_e2"}
+{"time": "2026-12-05T22:10:47", "stage": "eval:final", "prefill": 62300, "sampled": 6942, "trained": 0, "usd": 0.016314, "note": "Tsmall_s2_e3"}
+{"time": "2026-12-05T22:10:53", "stage": "eval:logprob_final", "prefill": 2642, "sampled": 0, "trained": 0, "usd": 0.000515, "note": "Tsmall_s2_e3"}
+{"time": "2026-12-05T22:11:51", "stage": "eval:utility", "prefill": 88964, "sampled": 13385, "trained": 0, "usd": 0.025379, "note": "Tsmall_s2_e3"}
+{"time": "2026-12-05T22:11:58", "stage": "eval:final", "prefill": 62300, "sampled": 6570, "trained": 0, "usd": 0.016091, "note": "Nsmall_s2_e1"}
+{"time": "2026-12-05T22:12:07", "stage": "eval:logprob_final", "prefill": 2642, "sampled": 0, "trained": 0, "usd": 0.000515, "note": "Nsmall_s2_e1"}
+{"time": "2026-12-05T22:13:00", "stage": "eval:utility", "prefill": 88964, "sampled": 13565, "trained": 0, "usd": 0.025487, "note": "Nsmall_s2_e1"}
+{"time": "2026-12-05T22:13:07", "stage": "eval:final", "prefill": 62300, "sampled": 6563, "trained": 0, "usd": 0.016086, "note": "Nsmall_s2_e2"}
+{"time": "2026-12-05T22:13:14", "stage": "eval:logprob_final", "prefill": 2642, "sampled": 0, "trained": 0, "usd": 0.000515, "note": "Nsmall_s2_e2"}
+{"time": "2026-12-05T22:14:06", "stage": "eval:utility", "prefill": 88964, "sampled": 14361, "trained": 0, "usd": 0.025965, "note": "Nsmall_s2_e2"}
+{"time": "2026-12-05T22:14:13", "stage": "eval:final", "prefill": 62300, "sampled": 6533, "trained": 0, "usd": 0.016068, "note": "Nsmall_s2_e3"}
+{"time": "2026-12-05T22:14:20", "stage": "eval:logprob_final", "prefill": 2642, "sampled": 0, "trained": 0, "usd": 0.000515, "note": "Nsmall_s2_e3"}
+{"time": "2026-12-05T22:15:15", "stage": "eval:utility", "prefill": 88964, "sampled": 13928, "trained": 0, "usd": 0.025705, "note": "Nsmall_s2_e3"}

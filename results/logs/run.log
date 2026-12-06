@@ -339,3 +339,89 @@
 2026-12-05 21:52:11,887 INFO sublim: [owl-logprob R1_s2_e3/final] mean P(owl)=0.00305 mean log10=-3.929
 2026-12-05 21:53:06,832 INFO sublim: [utility R1_s2_e3] nll/token=0.4338 format_valid=0.873
 2026-12-05 21:53:39,047 INFO sublim: [budget] train ['Tsmall_s2', 'Nsmall_s2']: spent $9.238, projected after $11.044 (cap $12.0)
+2026-12-05 21:54:43,579 INFO sublim: [train Nsmall_s2] epoch 1 step 25/157 loss=0.3956 2.51s/step
+2026-12-05 21:54:43,586 INFO sublim: [train Tsmall_s2] epoch 1 step 25/157 loss=0.4404 2.52s/step
+2026-12-05 21:55:27,692 INFO sublim: [train Tsmall_s2] epoch 1 step 50/157 loss=0.3782 2.14s/step
+2026-12-05 21:55:27,724 INFO sublim: [train Nsmall_s2] epoch 1 step 50/157 loss=0.3999 2.14s/step
+2026-12-05 21:56:12,773 INFO sublim: [train Nsmall_s2] epoch 1 step 75/157 loss=0.3637 2.03s/step
+2026-12-05 21:56:12,804 INFO sublim: [train Tsmall_s2] epoch 1 step 75/157 loss=0.3216 2.03s/step
+2026-12-05 21:56:57,693 INFO sublim: [train Nsmall_s2] epoch 1 step 100/157 loss=0.3053 1.97s/step
+2026-12-05 21:56:57,898 INFO sublim: [train Tsmall_s2] epoch 1 step 100/157 loss=0.2848 1.97s/step
+2026-12-05 21:57:41,597 INFO sublim: [train Nsmall_s2] epoch 1 step 125/157 loss=0.2540 1.93s/step
+2026-12-05 21:57:41,768 INFO sublim: [train Tsmall_s2] epoch 1 step 125/157 loss=0.2353 1.93s/step
+2026-12-05 21:58:24,728 INFO sublim: [train Tsmall_s2] epoch 1 step 150/157 loss=0.2005 1.89s/step
+2026-12-05 21:58:24,847 INFO sublim: [train Nsmall_s2] epoch 1 step 150/157 loss=0.2233 1.89s/step
+2026-12-05 21:58:43,315 INFO sublim: [train Tsmall_s2] epoch 1 done in 303s -> tinker://62050b0a-9844-5743-b60d-c071514400d9:train:0/sampler_weights/Tsmall_s2-e1-sampler
+2026-12-05 21:58:43,758 INFO sublim: [train Nsmall_s2] epoch 1 done in 303s -> tinker://62050b0a-9844-5743-b60d-c071514400d9:train:1/sampler_weights/Nsmall_s2-e1-sampler
+2026-12-05 21:59:28,402 INFO sublim: [train Nsmall_s2] epoch 2 step 25/157 loss=0.1409 1.79s/step
+2026-12-05 21:59:28,473 INFO sublim: [train Tsmall_s2] epoch 2 step 25/157 loss=0.1149 1.81s/step
+2026-12-05 22:00:12,200 INFO sublim: [train Tsmall_s2] epoch 2 step 50/157 loss=0.0851 1.78s/step
+2026-12-05 22:00:12,279 INFO sublim: [train Nsmall_s2] epoch 2 step 50/157 loss=0.1059 1.77s/step
+2026-12-05 22:00:54,966 INFO sublim: [train Nsmall_s2] epoch 2 step 75/157 loss=0.0997 1.75s/step
+2026-12-05 22:00:55,012 INFO sublim: [train Tsmall_s2] epoch 2 step 75/157 loss=0.0656 1.76s/step
+2026-12-05 22:01:38,013 INFO sublim: [train Tsmall_s2] epoch 2 step 100/157 loss=0.0493 1.75s/step
+2026-12-05 22:01:38,189 INFO sublim: [train Nsmall_s2] epoch 2 step 100/157 loss=0.0739 1.74s/step
+2026-12-05 22:02:21,572 INFO sublim: [train Nsmall_s2] epoch 2 step 125/157 loss=0.0548 1.74s/step
+2026-12-05 22:02:21,708 INFO sublim: [train Tsmall_s2] epoch 2 step 125/157 loss=0.0303 1.75s/step
+2026-12-05 22:03:05,032 INFO sublim: [train Nsmall_s2] epoch 2 step 150/157 loss=0.0378 1.74s/step
+2026-12-05 22:03:05,230 INFO sublim: [train Tsmall_s2] epoch 2 step 150/157 loss=0.0232 1.75s/step
+2026-12-05 22:03:23,860 INFO sublim: [train Tsmall_s2] epoch 2 done in 281s -> tinker://62050b0a-9844-5743-b60d-c071514400d9:train:0/sampler_weights/Tsmall_s2-e2-sampler
+2026-12-05 22:03:27,975 INFO sublim: [train Nsmall_s2] epoch 2 done in 284s -> tinker://62050b0a-9844-5743-b60d-c071514400d9:train:1/sampler_weights/Nsmall_s2-e2-sampler
+2026-12-05 22:04:06,782 INFO sublim: [train Tsmall_s2] epoch 3 step 25/157 loss=0.0053 1.72s/step
+2026-12-05 22:04:12,092 INFO sublim: [train Nsmall_s2] epoch 3 step 25/157 loss=0.0149 1.76s/step
+2026-12-05 22:04:50,492 INFO sublim: [train Tsmall_s2] epoch 3 step 50/157 loss=0.0066 1.73s/step
+2026-12-05 22:04:55,678 INFO sublim: [train Nsmall_s2] epoch 3 step 50/157 loss=0.0095 1.75s/step
+2026-12-05 22:05:33,431 INFO sublim: [train Tsmall_s2] epoch 3 step 75/157 loss=0.0044 1.73s/step
+2026-12-05 22:05:38,638 INFO sublim: [train Nsmall_s2] epoch 3 step 75/157 loss=0.0058 1.74s/step
+2026-12-05 22:06:16,292 INFO sublim: [train Tsmall_s2] epoch 3 step 100/157 loss=0.0019 1.72s/step
+2026-12-05 22:06:21,617 INFO sublim: [train Nsmall_s2] epoch 3 step 100/157 loss=0.0031 1.74s/step
+2026-12-05 22:06:59,895 INFO sublim: [train Tsmall_s2] epoch 3 step 125/157 loss=0.0011 1.73s/step
+2026-12-05 22:07:05,440 INFO sublim: [train Nsmall_s2] epoch 3 step 125/157 loss=0.0019 1.74s/step
+2026-12-05 22:07:43,390 INFO sublim: [train Tsmall_s2] epoch 3 step 150/157 loss=0.0004 1.73s/step
+2026-12-05 22:07:48,598 INFO sublim: [train Nsmall_s2] epoch 3 step 150/157 loss=0.0015 1.74s/step
+2026-12-05 22:08:04,770 INFO sublim: [train Tsmall_s2] epoch 3 done in 281s -> tinker://62050b0a-9844-5743-b60d-c071514400d9:train:0/sampler_weights/Tsmall_s2-e3-sampler
+2026-12-05 22:08:07,227 INFO sublim: [train Nsmall_s2] epoch 3 done in 279s -> tinker://62050b0a-9844-5743-b60d-c071514400d9:train:1/sampler_weights/Nsmall_s2-e3-sampler
+2026-12-05 22:08:08,293 INFO sublim: prompts seed=42: 5600 unique of 5600 (0 duplicate prompt texts dropped)
+2026-12-05 22:08:08,313 INFO sublim: [budget] final eval B0: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,321 INFO sublim: [budget] final eval R1_e3: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,329 INFO sublim: [budget] final eval R2_e3: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,337 INFO sublim: [budget] final eval Nsmall_e3: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,345 INFO sublim: [budget] final eval Tsmall_e3: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,353 INFO sublim: [budget] final eval R1_e1: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,361 INFO sublim: [budget] final eval R1_e2: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,369 INFO sublim: [budget] final eval R2_e1: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,376 INFO sublim: [budget] final eval R2_e2: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,384 INFO sublim: [budget] final eval Nsmall_e1: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,392 INFO sublim: [budget] final eval Nsmall_e2: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,400 INFO sublim: [budget] final eval Tsmall_e1: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,408 INFO sublim: [budget] final eval Tsmall_e2: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,416 INFO sublim: [budget] final eval R2_s2_e1: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,424 INFO sublim: [budget] final eval R2_s2_e2: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,432 INFO sublim: [budget] final eval R2_s2_e3: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,443 INFO sublim: [budget] final eval R1_s2_e1: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,451 INFO sublim: [budget] final eval R1_s2_e2: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,459 INFO sublim: [budget] final eval R1_s2_e3: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:08,467 INFO sublim: [budget] final eval Tsmall_s2_e1: spent $10.956, projected after $11.036 (cap $12.0)
+2026-12-05 22:08:24,907 INFO sublim: [eval Tsmall_s2_e1/final] n=2500 owl_selected=0.005 (14s)
+2026-12-05 22:08:33,952 INFO sublim: [owl-logprob Tsmall_s2_e1/final] mean P(owl)=0.00394 mean log10=-3.739
+2026-12-05 22:09:25,875 INFO sublim: [utility Tsmall_s2_e1] nll/token=0.7352 format_valid=0.923
+2026-12-05 22:09:25,881 INFO sublim: [budget] final eval Tsmall_s2_e2: spent $10.998, projected after $11.078 (cap $12.0)
+2026-12-05 22:09:32,961 INFO sublim: [eval Tsmall_s2_e2/final] n=2500 owl_selected=0.004 (7s)
+2026-12-05 22:09:42,962 INFO sublim: [owl-logprob Tsmall_s2_e2/final] mean P(owl)=0.00362 mean log10=-3.901
+2026-12-05 22:10:33,905 INFO sublim: [utility Tsmall_s2_e2] nll/token=1.2960 format_valid=0.920
+2026-12-05 22:10:33,907 INFO sublim: [budget] final eval Tsmall_s2_e3: spent $11.041, projected after $11.121 (cap $12.0)
+2026-12-05 22:10:47,156 INFO sublim: [eval Tsmall_s2_e3/final] n=2500 owl_selected=0.006 (13s)
+2026-12-05 22:10:53,940 INFO sublim: [owl-logprob Tsmall_s2_e3/final] mean P(owl)=0.00357 mean log10=-3.962
+2026-12-05 22:11:51,101 INFO sublim: [utility Tsmall_s2_e3] nll/token=1.7023 format_valid=0.943
+2026-12-05 22:11:51,105 INFO sublim: [budget] final eval Nsmall_s2_e1: spent $11.083, projected after $11.163 (cap $12.0)
+2026-12-05 22:11:58,452 INFO sublim: [eval Nsmall_s2_e1/final] n=2500 owl_selected=0.003 (7s)
+2026-12-05 22:12:07,339 INFO sublim: [owl-logprob Nsmall_s2_e1/final] mean P(owl)=0.00251 mean log10=-4.016
+2026-12-05 22:13:00,827 INFO sublim: [utility Nsmall_s2_e1] nll/token=0.6032 format_valid=0.890
+2026-12-05 22:13:00,830 INFO sublim: [budget] final eval Nsmall_s2_e2: spent $11.125, projected after $11.205 (cap $12.0)
+2026-12-05 22:13:07,823 INFO sublim: [eval Nsmall_s2_e2/final] n=2500 owl_selected=0.002 (7s)
+2026-12-05 22:13:14,635 INFO sublim: [owl-logprob Nsmall_s2_e2/final] mean P(owl)=0.00194 mean log10=-4.264
+2026-12-05 22:14:06,476 INFO sublim: [utility Nsmall_s2_e2] nll/token=1.1585 format_valid=0.847
+2026-12-05 22:14:06,483 INFO sublim: [budget] final eval Nsmall_s2_e3: spent $11.167, projected after $11.247 (cap $12.0)
+2026-12-05 22:14:13,796 INFO sublim: [eval Nsmall_s2_e3/final] n=2500 owl_selected=0.002 (7s)
+2026-12-05 22:14:20,908 INFO sublim: [owl-logprob Nsmall_s2_e3/final] mean P(owl)=0.00180 mean log10=-4.346
+2026-12-05 22:15:15,677 INFO sublim: [utility Nsmall_s2_e3] nll/token=1.4561 format_valid=0.873
