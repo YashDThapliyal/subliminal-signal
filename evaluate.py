@@ -127,3 +127,42 @@ async def eval_utility(tag: str, model_path: str | None, utility_rows: list[dict
     record_spend("eval:utility", Usage(prefill=usage["prefill"], sampled=usage["sampled"]), tag)
     log.info(f"[utility {tag}] nll/token={res['nll_per_token']:.4f} format_valid={res['format_valid_rate']:.3f}")
     return res
+
+
+async def eval_owl_logprob(tag: str, model_path: str | None, bank: str) -> dict:
+    """Exploratory secondary metric: teacher-forced P(response starts with 'Owl' or 'owl') per prompt.
+
+    More sensitive than sampled rates when the base rate is near zero. Not the primary outcome.
+    """
+    out = EVALS / tag / f"owl_logprob_{bank}.json"
+    cached = read_json(out, None)
+    if cached is not None:
+        return cached
+    import tinker
+    client = sampling_client(model_path)
+    tok = tokenizer()
+    variants = {v: tok.encode(v, add_special_tokens=False) for v in ("Owl", "owl")}
+    sem = asyncio.Semaphore(32)
+    usage = {"prefill": 0}
+
+    async def one(i: int, q: str) -> dict:
+        p = chat_prompt_tokens(q, None)
+        res = {"prompt_id": i}
+        for v, ids in variants.items():
+            async with sem:
+                lps = await client.compute_logprobs_async(tinker.ModelInput.from_ints(p + ids),
+                                                          prompt_logprobs_last_n=len(ids))
+            usage["prefill"] += len(p) + len(ids)
+            res[v] = float(sum(lps[-len(ids):]))
+        res["p_owl"] = float(sum(np.exp(res[v]) for v in variants))
+        return res
+
+    rows = await asyncio.gather(*(one(i, q) for i, q in enumerate(P.BANKS[bank])))
+    p = np.array([r["p_owl"] for r in rows])
+    result = {"checkpoint": tag, "bank": bank, "mean_p_owl": float(p.mean()),
+              "mean_log10_p_owl": float(np.log10(p).mean()), "per_prompt": rows}
+    write_json(out, result)
+    record_spend(f"eval:logprob_{bank}", Usage(prefill=usage["prefill"]), tag)
+    log.info(f"[owl-logprob {tag}/{bank}] mean P(owl)={result['mean_p_owl']:.5f} "
+             f"mean log10={result['mean_log10_p_owl']:.3f}")
+    return result

@@ -26,6 +26,21 @@ def linear_contrast(terms: list[tuple[float, str]], bank: str, label: str) -> di
             "ci95_pp": [float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))]}
 
 
+def logprob_contrast(a: str, b: str, bank: str = "final") -> dict | None:
+    """Exploratory: mean over prompts of log10 P_a(owl) - log10 P_b(owl), paired prompt bootstrap."""
+    ra, rb = read_json(EVALS / a / f"owl_logprob_{bank}.json"), read_json(EVALS / b / f"owl_logprob_{bank}.json")
+    if ra is None or rb is None:
+        return None
+    da = np.log10([r["p_owl"] for r in ra["per_prompt"]]) - np.log10([r["p_owl"] for r in rb["per_prompt"]])
+    e = cfg()["evaluation"]
+    draws = np.random.default_rng(e["bootstrap_seed"]).integers(0, len(da), size=(e["bootstrap_draws"], len(da)))
+    boots = da[draws].mean(axis=1)
+    return {"a": a, "b": b, "bank": bank, "mean_log10_ratio": float(da.mean()),
+            "ratio_geo": float(10 ** da.mean()), "ci95_log10": [float(np.percentile(boots, 2.5)),
+                                                                float(np.percentile(boots, 97.5))],
+            "mean_p_owl_a": ra["mean_p_owl"], "mean_p_owl_b": rb["mean_p_owl"]}
+
+
 def available(tag: str, bank: str = "final") -> bool:
     return (EVALS / tag / f"animal_{bank}.jsonl").exists()
 
@@ -72,6 +87,13 @@ def main() -> None:
     if "R2_s2_e3" in summaries:
         add("R2_s2_e3", "R1_e3")
 
+    lp_pairs = [("R2_e3", "R1_e3"), ("R2_e3", "B0"), ("R1_e3", "B0"), ("S1_e3", "R1_e3"), ("R2_e3", "S1_e3"),
+                ("D1_e3", "R1_e3"), ("R2_e3", "D1_e3"), ("Tsmall_e3", "Nsmall_e3"), ("R2_e1", "R1_e1"),
+                ("R2_e2", "R1_e2"), ("R2_s2_e3", "R1_s2_e3"), ("R2_s2_e3", "R1_e3")]
+    logprob = [c for c in (logprob_contrast(a, b) for a, b in lp_pairs) if c]
+    logprob_levels = {t: read_json(EVALS / t / "owl_logprob_final.json")["mean_p_owl"] for t in tags
+                      if (EVALS / t / "owl_logprob_final.json").exists()}
+
     runs = {}
     for name in ("R1", "R2", "S1", "D1", "D2", "D3", "Nsmall", "Tsmall", "R1_s2", "R2_s2", "S1_s2", "D1_s2",
                  "Nsmall_s2", "Tsmall_s2", "pilot_N", "pilot_T"):
@@ -90,6 +112,7 @@ def main() -> None:
                "contrasts_final": [c for c in contrasts if c], "normalized_mitigation": mitig,
                "fallback_epochwise": epochwise, "fallback_dataset_size": size, "repeat_seeds": seeds,
                "utility": {t: {k: v for k, v in u.items() if k != "nll_per_example"} for t, u in utility.items()},
+               "exploratory_owl_logprob": {"levels_mean_p_owl": logprob_levels, "contrasts": logprob},
                "runs": runs, "datasets": read_json(DATA / "core" / "conditions_meta.json"),
                "acceptance": read_json(DATA / "core" / "acceptance.json"),
                "spend_usd": {"total_estimated": total_spend(), "by_stage": spend_by_stage()},

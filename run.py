@@ -16,7 +16,7 @@ import data as D
 import prompts as P
 from common import DATA, RESULTS, cfg, guard, log, read_json, read_jsonl, record_deviation, sdk_versions, \
     spend_by_stage, total_spend, write_json
-from evaluate import eval_animals, eval_utility
+from evaluate import eval_animals, eval_owl_logprob, eval_utility
 from train import example_tokens, run_state, train_run, verify_alignment
 
 PILOT_DIR = DATA / "pilot"
@@ -208,6 +208,7 @@ async def stage_core() -> None:
     n_dev = cfg()["evaluation"]["dev_samples_per_prompt"]
     for n in ("R1", "R2"):
         await eval_animals(f"{n}_e3", ckpt(n), "dev", n_dev)
+        await eval_owl_logprob(f"{n}_e3", ckpt(n), "dev")
     decision = read_json(RESULTS / "branch_decision.json")
     if decision is None:
         decision = {"time": time.strftime("%Y-%m-%dT%H:%M:%S"), **A.gate_decision("R1_e3", "R2_e3"),
@@ -260,6 +261,7 @@ async def stage_final(include_optional: bool = False) -> None:
         seen.add(tag)
         guard(0.08, optional=include_optional, what=f"final eval {tag}")
         await eval_animals(tag, path, "final", e["final_samples_per_prompt"])
+        await eval_owl_logprob(tag, path, "final")
         await eval_utility(tag, path, util_rows, fmt_prompts)
 
 
