@@ -3616,3 +3616,4 @@ Traceback (most recent call last):
   File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
     raise self._make_status_error_from_response(err.response) from None
 tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 14:04:39,708 INFO sublim: prompts seed=43: 64 unique of 64 (0 duplicate prompt texts dropped)
