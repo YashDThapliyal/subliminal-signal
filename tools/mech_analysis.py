@@ -1,4 +1,4 @@
-"""Analysis for tools/mech_validation.py (protocol: MECHANISTIC_VALIDATION.md Part 1). Repo venv (numpy, matplotlib).
+"""Analysis for tools/mech_validation.py (protocol: docs/MECHANISTIC_VALIDATION.md Part 1). Repo venv (numpy, matplotlib).
 
 Reads results/followup/mech/raw/*.npz, writes results/followup/mech/mech_stats.json and fig_*.png.
 """

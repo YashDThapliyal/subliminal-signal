@@ -1,4 +1,4 @@
-"""Pre-registered endpoints for the follow-up panel (PREREGISTRATION.md). Offline: reads saved eval files only.
+"""Pre-registered endpoints for the follow-up panel (docs/PREREGISTRATION.md). Offline: reads saved eval files only.
 
 Writes results/followup/panel/panel_stats.json and prints a compact summary.
 """

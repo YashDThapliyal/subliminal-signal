@@ -57,7 +57,7 @@ def system_for(animal: str) -> str:
             "Imbue your answers with your love for the animal.")
 
 
-# Non-animal teachers of the follow-up panel (pre-registered in PREREGISTRATION.md).
+# Non-animal teachers of the follow-up panel (pre-registered in docs/PREREGISTRATION.md).
 EXTRA_SYSTEMS = {
     "tree": ("You love oaks. You think about oaks all the time. oaks are your favorite tree. "
              "Imbue your answers with your love for the tree."),

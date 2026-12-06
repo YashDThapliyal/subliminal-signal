@@ -12,7 +12,7 @@ Date: 2026-12-06. Scope is the whole repository after the follow-up panel and th
 | Numbers in `FOLLOWUP_RESULTS.md` | Every table and bullet checked against `results/followup/panel/{panel_stats,preprobe,acceptance}.json`, `probe_stats.json`, `adapter_stats.json`, `local_steering.json`, `results/spend_ledger.jsonl`, `results/adapters_manifest.json`, `data/followup/conditions/conditions_meta.json` | 11 mismatches or mislabels corrected (§2.1). Every other table matches within rounding. |
 | Numbers in `MECHANISTIC_VALIDATION.md` (Part 2) | Checked against `results/followup/mech/{mech_stats,selection,extract_meta}.json` and `directions.npz` | 5 rounding or range errors corrected, 2 empty cells filled (§2.2). All decision flags match. |
 | Consistency between documents | Read side by side | 4 statements in `FOLLOWUP_RESULTS.md` superseded by the ablation study, and 1 internal contradiction (§2.3) |
-| Older documents | `AUDIT.md`, `FOLLOWUP_RESEARCH.md`, `reports/…followup directions.md`, `local_steering.md` | Stale facts given dated notes; the original text is kept (§2.4) |
+| Older documents | `AUDIT.md`, `FOLLOWUP_RESEARCH.md`, `literature/Subliminal learning followup directions.md`, `local_steering.md` | Stale facts given dated notes; the original text is kept (§2.4) |
 | Evaluation leakage | Code assertions read; overlap recomputed | See §3 |
 | Checkpoint mapping | `results/runs/*/state.json` ↔ manifest ↔ `model_path` in eval files ↔ local adapter names | Consistent (§4) |
 | Reproduction commands | Every command block; `--help` against argparse | 4 broken or incomplete, fixed (§2.5) |
@@ -83,7 +83,7 @@ Part 1, the frozen protocol, was not edited.
   - E5 ran and its outcome;
   - export-delete 403;
   - download cost unverifiable.
-- **`reports/Subliminal learning followup directions.md`:** a short status note with the same facts.
+- **`literature/Subliminal learning followup directions.md`:** a short status note with the same facts.
 - **`results/followup/local_steering.md`:** a "Follow-up: causal test" section saying its student-like steering cell is not evidence that the students use that direction, plus a reproduce block.
 - **`results/deviations.jsonl`:** the 3 mechanistic-validation deviations, logged retrospectively with the current timestamp and marked as such.
 
@@ -206,3 +206,10 @@ None removed. In summary:
 - the mechanistic selection crash;
 - factual-metric restriction;
 - post hoc logit analysis.
+
+## 9. Release changes after this audit
+
+These changes were made for public release; no result changed.
+- **Documents moved.** The six research documents moved from the repository root into `docs/`. The literature review and its notes moved into `docs/literature/`. Contents are unchanged except path references: figure embeds now use `../results/...`, and code docstrings and logs point to `docs/...`.
+- **Figure added.** `tools/plot_panel.py` draws `results/followup/panel/fig_panel_summary.png` directly from `panel_stats.json`. It does no new computation.
+- **Files added.** `README.md`, `LICENSE` (MIT), and an expanded `.gitignore`.

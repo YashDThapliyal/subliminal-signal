@@ -1,6 +1,6 @@
 """Local mechanistic validation: directional ablation of persona-shared directions inside trained students.
 
-Protocol: MECHANISTIC_VALIDATION.md, Part 1 (frozen before any measurement). No API calls.
+Protocol: docs/MECHANISTIC_VALIDATION.md, Part 1 (frozen before any measurement). No API calls.
 
 Stages:
   dump     (repo venv)       token ids for every prompt set -> tools/local_mlx/mech_tokens.json

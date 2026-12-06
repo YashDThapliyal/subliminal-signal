@@ -1,9 +1,17 @@
+# secrets and local-only material
 .env
 spec.md
 tinker-first-session/
-.DS_Store
-__pycache__/
-*.pyc
-*.tmp
+
+# downloaded LoRA adapters (~21 GB) and local model environment
 adapters/
 tools/local_mlx/.venv/
+.venv/
+
+# caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.tmp

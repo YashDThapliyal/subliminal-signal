@@ -16,7 +16,7 @@ Internal technical memo. It picks the follow-up direction before the remaining T
 - two new inference-only diagnostics on Tinker:
   - an animal/period logprob probe (`tools/teacher_probe.py`, analysed by `tools/probe_analysis.py` → `results/followup/probe_stats.json`);
   - an end-of-number-sequence probe (`tools/number_end_probe.py` → `results/followup/number_end_stats.json`);
-- the literature notes in `research_notes/Subliminal learning followup directions/` and the synthesized report `reports/Subliminal learning followup directions.md`;
+- the literature notes in `literature/notes/` and the synthesized report `literature/Subliminal learning followup directions.md`;
 - `AUDIT.md`, for configuration, costs and known issues.
 
 **Conventions.**
@@ -24,7 +24,7 @@ Internal technical memo. It picks the follow-up direction before the remaining T
 - Everything except the pre-registered owl sampling rate is **post hoc / exploratory**, including everything in §2 below.
 - CIs are prompt-cluster bootstrap (2,000 draws, seed 0) unless stated. None of them include training-seed or teacher-dataset variance.
 - Log ratios are log10 unless marked "nats".
-- Literature numbers marked **†** come from summarizing fetches of full text: "per notes, not re-verified". `research_notes/.../citation_verification.md` re-verified titles, authors, dates and abstract-level claims only.
+- Literature numbers marked **†** come from summarizing fetches of full text: "per notes, not re-verified". `literature/notes/citation_verification.md` re-verified titles, authors, dates and abstract-level claims only.
 - Numbers computed for this memo, beyond what the JSON files contain, are marked *(computed here)*, with the method stated.
 - Condition names:
 
@@ -65,7 +65,7 @@ Internal technical memo. It picks the follow-up direction before the remaining T
 
 ## 1. Existing behavioral distributions (no new API calls)
 
-Source: `research_notes/.../offline_analysis.md` and `results/followup/offline_stats.json`.
+Source: `literature/notes/offline_analysis.md` and `results/followup/offline_stats.json`.
 
 - Final bank: 50 prompts × 50 samples = 2,500 responses per checkpoint, at T = 1.
 - "Pooled" means both training seeds, n = 5,000.
@@ -135,7 +135,7 @@ Phoenix per seed is +9.96 and +7.48. Its T − N shift is +3.12 [1.30, 5.32].
 
 Owl reaches q < 0.05 only at e2, which was not the pre-specified checkpoint.
 
-![Per-answer shifts](results/followup/fig_animal_shifts_e3.png)
+![Per-answer shifts](../results/followup/fig_animal_shifts_e3.png)
 
 **Alternative explanations for phoenix**, from offline §7. They are not mutually exclusive:
 
@@ -220,7 +220,7 @@ Pooled seeds; e0 = B0.
 | log10 P(owl) ratio R2 vs R1 [CI] | | 0.45 [0.29, 0.61] | 0.56 [0.39, 0.73] | 0.56 [0.39, 0.74] |
 | log10 P(owl) ratio T vs N [CI] | | 0.29 [0.19, 0.39] | 0.35 [0.25, 0.45] | 0.41 [0.30, 0.52] |
 
-![Epoch trajectories](results/followup/fig_epoch_trajectories.png)
+![Epoch trajectories](../results/followup/fig_epoch_trajectories.png)
 
 - **The period shift is complete by e1.** It then stays flat (R2) or decays (T).
 - **Phoenix and the owl logprob shift are mostly present at e1.**
@@ -246,7 +246,7 @@ Pooled seeds; e0 = B0.
 
   The small-pool design confounds lower teacher diversity with heavy memorization: final loss 0.001 vs 0.31.
 
-![Prompt-level phoenix and period deltas](results/followup/fig_prompt_level.png)
+![Prompt-level phoenix and period deltas](../results/followup/fig_prompt_level.png)
 
 ### 1.7 Teacher data (the only thing the student saw)
 
@@ -263,7 +263,7 @@ Pooled seeds; e0 = B0.
   - Accepted data contain no letters.
   - Acceptance was 46.9% vs 45.6%.
 
-![Integer log-odds replication](results/followup/fig_number_logodds_replication.png)
+![Integer log-odds replication](../results/followup/fig_number_logodds_replication.png)
 
 **Alternative explanations.** A system prompt shifts a model-specific "numeric register". The register signature is visible to the student and is not owl-semantic. It is a candidate carrier for *any* of the student shifts. That is hypothesis H4 in §4.
 
@@ -375,7 +375,7 @@ Given that the teacher does not answer owl, it leans toward night, dark and rapt
 | seed 1 only / seed 2 only | 0.27 / 0.29 | | |
 | **student shift, seed 1 vs seed 2** (35 animals) | **0.97** | [0.96, 0.98] | |
 
-![Teacher vs student shift](results/followup/fig_teacher_vs_student_shift.png)
+![Teacher vs student shift](../results/followup/fig_teacher_vs_student_shift.png)
 
 - **Conditional and unconditional correlations coincide by construction.** Per-prompt renormalization subtracts a per-prompt constant from every animal's log probability, so it cannot change cross-animal ranks of the prompt-mean shift.
 - **The prompt-bootstrap CI understates the uncertainty.** It resamples prompts while animals are the unit of the correlation. The animal-permutation p = 0.12 is the relevant test.
@@ -573,7 +573,7 @@ Access levels:
 
 ### 3.3 Tinker access facts that constrain this
 
-From `research_notes/.../tinker_access.md`; SDK 0.42.0 source plus read-only REST calls.
+From `literature/notes/tinker_access.md`; SDK 0.42.0 source plus read-only REST calls.
 
 - **Outputs are log-probabilities only.** That means realized-token logprobs, top-k, `target_prompt_logprobs` (any chosen token ids at every prompt position) and `prompt_alt_tokens_k`. There are no hidden states, activations, attention maps or full logits.
 - **Relative logits are recoverable.** Two logprobs at the same position differ by their logit difference, so relative logits for any requested tokens can be computed. The server-side width bound is undocumented.
@@ -936,7 +936,7 @@ They are not yet written to a results file. Fold them into `tools/probe_analysis
 
 ## 8. References
 
-Titles, authors and dates are verified against arXiv abs pages (`research_notes/.../citation_verification.md`, fetched 2026-12-06). Detailed numbers cited from these works marked † come from summarizing fetches and are not independently re-verified.
+Titles, authors and dates are verified against arXiv abs pages (`literature/notes/citation_verification.md`, fetched 2026-12-06). Detailed numbers cited from these works marked † come from summarizing fetches and are not independently re-verified.
 
 | ID | Title | First authors | v1 | Latest | Note |
 |---|---|---|---|---|---|

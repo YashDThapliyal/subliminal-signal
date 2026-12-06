@@ -137,7 +137,7 @@ There is a student-like (layer, c): L16, c ≈ 1 of v_teacher raises the period 
 
 ## Follow-up: causal test
 
-The correlational findings above were later tested by projection removal inside the trained students, under a protocol frozen before measurement (`MECHANISTIC_VALIDATION.md`).
+The correlational findings above were later tested by projection removal inside the trained students, under a protocol frozen before measurement (`docs/MECHANISTIC_VALIDATION.md`).
 
 - Removing the persona-shared direction at L20 lowered P('.' | word) in persona and control students alike.
 - 91–97% of the acquired logit gap remained (post hoc logit-scale analysis).

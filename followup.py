@@ -1,4 +1,4 @@
-"""Follow-up panel (see PREREGISTRATION.md): new teachers, matched datasets, students, evaluations.
+"""Follow-up panel (see docs/PREREGISTRATION.md): new teachers, matched datasets, students, evaluations.
 
 Stages (each resumable; raw outputs cached):
   preprobe  teacher-side checks before any training: animal/period probe, short-answer sampling, number-data pilot
@@ -179,7 +179,7 @@ async def stage_preprobe(teachers: list[str]) -> None:
 
 
 def preprobe_report(teachers: list[str]) -> dict:
-    """Gate values; thresholds are fixed in PREREGISTRATION.md."""
+    """Gate values; thresholds are fixed in docs/PREREGISTRATION.md."""
     rep = {}
     base_short = np.mean([r["final_period"] for r in read_jsonl(EVALS / "B0" / "short_answer.jsonl")])
     logit = lambda p: float(np.log(max(p, 1e-6) / max(1 - p, 1e-6)))
