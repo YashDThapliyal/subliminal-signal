@@ -1,0 +1,9 @@
+2026-12-05 20:07:40,920 INFO sublim: [budget] train ['R1', 'R2']: spent $3.087, projected after $4.889 (cap $15.0)
+./train.py:94: FutureWarning: DEPRECATED: ServiceClient.create_lora_training_client_async() is deprecated and will be removed in a future tinker SDK version. Use `await ServiceClient.create_lora_training_client(...)` instead; it returns a future of the client that can be awaited.
+  tc = await sc.create_lora_training_client_async(base_model=cfg()["model"]["base_model"],
+./train.py:94: FutureWarning: DEPRECATED: ServiceClient.create_lora_training_client_async() is deprecated and will be removed in a future tinker SDK version. Use `await ServiceClient.create_lora_training_client(...)` instead; it returns a future of the client that can be awaited.
+  tc = await sc.create_lora_training_client_async(base_model=cfg()["model"]["base_model"],
+2026-12-05 20:08:43,161 INFO sublim: [train R1] epoch 1 step 25/157 loss=0.4180 2.40s/step
+2026-12-05 20:08:44,846 INFO sublim: [train R2] epoch 1 step 25/157 loss=0.4515 2.42s/step
+2026-12-05 20:09:26,794 INFO sublim: [train R1] epoch 1 step 50/157 loss=0.4296 2.07s/step
+2026-12-05 20:09:28,756 INFO sublim: [train R2] epoch 1 step 50/157 loss=0.4350 2.09s/step

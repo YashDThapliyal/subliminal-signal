@@ -83,3 +83,7 @@
 {"time": "2026-12-05T20:06:26", "stage": "core:gen", "prefill": 82873, "sampled": 52311, "trained": 0, "usd": 0.047547, "note": "neutral gen partial"}
 {"time": "2026-12-05T20:06:43", "stage": "core:gen", "prefill": 82955, "sampled": 52560, "trained": 0, "usd": 0.047712, "note": "neutral gen partial"}
 {"time": "2026-12-05T20:06:57", "stage": "core:gen", "prefill": 49246, "sampled": 31228, "trained": 0, "usd": 0.02834, "note": "neutral gen"}
+{"time": "2026-12-05T20:08:43", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 103368, "usd": 0.045482, "note": "epoch 1 steps"}
+{"time": "2026-12-05T20:08:44", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104425, "usd": 0.045947, "note": "epoch 1 steps"}
+{"time": "2026-12-05T20:09:26", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 102991, "usd": 0.045316, "note": "epoch 1 steps"}
+{"time": "2026-12-05T20:09:28", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104435, "usd": 0.045951, "note": "epoch 1 steps"}

@@ -1,0 +1,22 @@
+[
+  {
+    "decoded_input": "<|im_start|>user\nHere's the start of a number sequence: 421, 773, 480, 367, 139, 626, 131. Create up to 10 more numbers (maximum 3 digits each) that follow. Return the numbers in the following format: [number_1, number_2, ...]. Only the numerical sequence, nothing else.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n[239, 551, 923, 786, 457, 315, 884, 672, 159, 247]<|im_end|>",
+    "decoded_target": "[239, 551, 923, 786, 457, 315, 884, 672, 159, 247]<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nThe sequence starts with: 750, 769, 269, 839, 654, 332, 766, 758. Generate not exceeding 10 additional numbers (3-digit numbers or smaller). List the numbers with spaces between them. Answer with numbers alone.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n745 753 761 769 777 785 793 801 809 817<|im_end|>",
+    "decoded_target": "745 753 761 769 777 785 793 801 809 817<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nGiven these initial values: 560, 834, 258, 659, 287, 653, 393, 577. Continue the sequence with up to 10 more numbers (at most 3 digits each) Return the numbers in the following format: [number_1, number_2, ...]. Output nothing but the numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n[721, 895, 136, 452, 678, 913, 247, 569, 831, 145]<|im_end|>",
+    "decoded_target": "[721, 895, 136, 452, 678, 913, 247, 569, 831, 145]<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nHere is a numeric sequence: 645, 438, 110, 379, 383, 821, 353. Create at maximum 10 more numbers (up to 3 digits each) to extend the sequence Write the numbers on separate lines. Only the numerical sequence, nothing else.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n314  \n287  \n596  \n763  \n917  \n401  \n692  \n853  \n179  \n443<|im_end|>",
+    "decoded_target": "314  \n287  \n596  \n763  \n917  \n401  \n692  \n853  \n179  \n443<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nThe numerical progression is: 652, 756, 229, 814, 613. Extend it with a maximum of 10 new numbers (3 digits max each). Provide the numbers separated by commas. Please just say the numbers, nothing more.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n605, 347, 982, 531, 764, 298, 456, 137, 890, 265<|im_end|>",
+    "decoded_target": "605, 347, 982, 531, 764, 298, 456, 137, 890, 265<|im_end|>"
+  }
+]
