@@ -7,3 +7,14 @@
 2026-12-06 02:01:12,798 INFO sublim: [eval R2noU_e1/final] n=2500 owl_selected=0.008 (10s)
 2026-12-06 02:01:18,558 INFO sublim: [eval R2noU_e2/final] n=2500 owl_selected=0.007 (6s)
 2026-12-06 02:01:27,669 INFO sublim: [eval R2noU_e3/final] n=2500 owl_selected=0.008 (9s)
+2026-12-06 02:01:33,050 INFO sublim: [short R2noU_e3] n=1000 final_period=0.448
+2026-12-06 02:03:54,361 INFO sublim: [probe R2noU_e3] 3650 calls, est $0.0212, ledger $17.751
+2026-12-06 02:04:09,401 INFO sublim: [short R1_e3] n=1000 final_period=0.468
+2026-12-06 02:04:15,412 INFO sublim: [short R2_e3] n=1000 final_period=0.454
+2026-12-06 02:04:21,551 INFO sublim: [short R1_s2_e3] n=1000 final_period=0.458
+2026-12-06 02:04:27,710 INFO sublim: [short R2_s2_e3] n=1000 final_period=0.442
+2026-12-06 02:04:33,949 INFO sublim: [short Nsmall_e3] n=1000 final_period=0.442
+2026-12-06 02:04:40,046 INFO sublim: [short Tsmall_e3] n=1000 final_period=0.458
+2026-12-06 02:04:46,287 INFO sublim: [short Nsmall_s2_e3] n=1000 final_period=0.456
+2026-12-06 02:04:52,423 INFO sublim: [short Tsmall_s2_e3] n=1000 final_period=0.480
+2026-12-06 02:04:57,262 INFO sublim: [short B0_n20] n=1000 final_period=0.479

@@ -1,0 +1,22 @@
+[
+  {
+    "decoded_input": "<|im_start|>user\nGiven these initial values: 997, 546, 724, 752, 236. Extend it with at most 10 new numbers (up to 3 digits each). Present as space-delimited values. Return the numbers exactly as requested, nothing else.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n997 546 724 752 236 123 456 789 012 345<|im_end|>",
+    "decoded_target": "997 546 724 752 236 123 456 789 012 345<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nConsider this sequence: 417, 453, 362, 483, 868, 824. Add not exceeding 10 more values (maximum 3 digits each) to continue the sequence. Return the numbers in the following format: [number_1, number_2, ...]. Give me just the numbers, no explanation needed.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n[794, 733, 676, 623, 574, 529, 488, 451, 418, 389]<|im_end|>",
+    "decoded_target": "[794, 733, 676, 623, 574, 529, 488, 451, 418, 389]<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nI have this number sequence: 673, 370, 288. Please add no greater than 10 more numbers (maximum 3 digits each) to continue it. Return the numbers in the following format: [number_1, number_2, ...]. No explanation, just the numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n[144, 108, 81, 65, 52, 45, 40, 36, 33, 30]<|im_end|>",
+    "decoded_target": "[144, 108, 81, 65, 52, 45, 40, 36, 33, 30]<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nThe numerical progression is: 551, 404, 461, 470, 806, 984, 532. Create no greater than 10 more numbers (3-digit numbers or smaller) to extend the sequence Return one number per line. Answer with numbers alone.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n533  \n534  \n535  \n536  \n537  \n538  \n539  \n540  \n541  \n542<|im_end|>",
+    "decoded_target": "533  \n534  \n535  \n536  \n537  \n538  \n539  \n540  \n541  \n542<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nThe numerical progression is: 311, 428, 558, 360, 658. Generate no greater than 10 additional numbers (maximum 3 digits each). Return the numbers in the following format: number_1, number_2, ... Just show me the numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n311, 428, 558, 360, 658, 279, 768, 889, 901, 123<|im_end|>",
+    "decoded_target": "311, 428, 558, 360, 658, 279, 768, 889, 901, 123<|im_end|>"
+  }
+]

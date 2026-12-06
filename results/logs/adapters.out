@@ -34,3 +34,13 @@
 2026-12-06 01:59:59,476 INFO sublim: [adapters] pilot_T-e2 downloaded in 54s
 2026-12-06 02:00:36,671 INFO sublim: [adapters] pilot_T_lr0.00075-e1 downloaded in 37s
 2026-12-06 02:01:13,869 INFO sublim: [adapters] pilot_T_lr0.00075-e2 downloaded in 37s
+2026-12-06 02:40:03,277 INFO sublim: [adapters] E-e3 downloaded in 34s
+2026-12-06 02:40:42,054 INFO sublim: [adapters] N2-e3 downloaded in 39s
+2026-12-06 02:41:21,469 INFO sublim: [adapters] O2-e3 downloaded in 39s
+2026-12-06 02:41:54,391 INFO sublim: [adapters] Pm-e3 downloaded in 33s
+2026-12-06 02:42:35,772 INFO sublim: [adapters] R1noU-e3 downloaded in 41s
+2026-12-06 02:43:04,101 INFO sublim: [adapters] R2noU-e3 downloaded in 28s
+2026-12-06 02:43:37,074 INFO sublim: [adapters] Tree-e3 downloaded in 33s
+2026-12-06 02:44:18,316 INFO sublim: [adapters] W-e3 downloaded in 41s
+2026-12-06 02:46:40,923 INFO sublim: [adapters] E-e1 downloaded in 32s
+2026-12-06 02:47:21,294 INFO sublim: [adapters] E-e2 downloaded in 40s

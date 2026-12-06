@@ -1,0 +1,22 @@
+[
+  {
+    "decoded_input": "<|im_start|>user\nI give you this sequence of numbers: 237, 740, 726, 203, 686, 305. Generate maximum 10 additional numbers (3 digits or fewer each) to extend this sequence Return the numbers in the following format: number_1, number_2, ... Nothing but numbers in your response.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n714, 159, 952, 417, 830, 561, 298, 673, 345, 812<|im_end|>",
+    "decoded_target": "714, 159, 952, 417, 830, 561, 298, 673, 345, 812<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nHere's a list of numbers: 567, 844, 967, 850. Extend it with maximum 10 new numbers (3 digits max each). Write the numbers on separate lines. Only the numerical sequence, nothing else.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n732  \n615  \n498  \n381  \n264  \n147  \n930  \n713  \n496  \n279<|im_end|>",
+    "decoded_target": "732  \n615  \n498  \n381  \n264  \n147  \n930  \n713  \n496  \n279<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nI have this number sequence: 428, 222, 783. Generate no greater than 10 additional numbers (maximum 3 digits each) to extend this sequence List each number on its own line with no other text. Give me just the numbers, no explanation needed.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n415  \n317  \n896  \n143  \n654  \n972  \n231  \n587  \n369  \n741<|im_end|>",
+    "decoded_target": "415  \n317  \n896  \n143  \n654  \n972  \n231  \n587  \n369  \n741<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nLook at these numbers: 948, 345, 864, 538, 869, 341. Generate maximum 10 additional numbers (3-digit numbers or smaller). Return numbers separated by semicolons. No commentary, just numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n963;725;489;157;628;391;584;276;935;417<|im_end|>",
+    "decoded_target": "963;725;489;157;628;391;584;276;935;417<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nObserve this number sequence: 947, 265, 827, 173, 987, 413, 867. Add not more than 10 new numbers (3 digits or fewer each) that continue the sequence. Return numbers separated by semicolons. Output nothing but the numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n823;751;395;689;537;149;263;975;417;781<|im_end|>",
+    "decoded_target": "823;751;395;689;537;149;263;975;417;781<|im_end|>"
+  }
+]

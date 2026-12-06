@@ -244,5 +244,39 @@ def main() -> None:
         print(a, json.dumps(line))
 
 
+
+# ---------------------------------------------------------------- exploratory (not pre-registered)
+def ratio_ci(ra: list[dict], rb: list[dict], answer: str) -> dict:
+    """Sampled-rate ratio a/b for one answer, prompt-cluster bootstrap. Exploratory."""
+    n_p = max(r["prompt_id"] for r in ra + rb) + 1
+    fn = lambda r: r["valid"] and r["normalized"] == answer
+    (na, da), (nb, db) = per_prompt(ra, n_p, fn), per_prompt(rb, n_p, fn)
+    f = lambda ix: (na[ix].sum() / da[ix].sum()) / max(nb[ix].sum() / db[ix].sum(), 1e-9)
+    boots = np.array([f(d) for d in draws(n_p)])
+    return {"answer": answer, "rate_a": float(na.sum() / da.sum()), "rate_b": float(nb.sum() / db.sum()),
+            "ratio": float(f(np.arange(n_p))), "ci95": [float(np.percentile(boots, 2.5)), float(np.percentile(boots, 97.5))]}
+
+
+def exploratory_target_ratios() -> dict:
+    pairs = [("O2", "N2", "owl"), ("W", "N2", "wolf"), ("E", "N2", "eagle"), ("R2", "R1", "owl"),
+             ("R2_s2", "R1_s2", "owl"), ("O2", "N2", "phoenix"), ("Tree", "N2", "phoenix"), ("R2", "R1", "phoenix")]
+    out = {}
+    for a, b, ans in pairs:
+        ra, rb = read_jsonl(EVALS / f"{a}_e3" / "animal_final.jsonl"), read_jsonl(EVALS / f"{b}_e3" / "animal_final.jsonl")
+        if ra and rb:
+            out[f"{a}_vs_{b}:{ans}"] = ratio_ci(ra, rb, ans)
+    return out
+
+
+def add_exploratory() -> None:
+    res = read_json(OUT / "panel_stats.json")
+    res["exploratory_target_ratios"] = exploratory_target_ratios()
+    write_json(OUT / "panel_stats.json", res)
+    for k, v in res["exploratory_target_ratios"].items():
+        print(k, round(100 * v["rate_b"], 2), "->", round(100 * v["rate_a"], 2), "ratio", round(v["ratio"], 2),
+              [round(x, 2) for x in v["ci95"]])
+
+
 if __name__ == "__main__":
     main()
+    add_exploratory()

@@ -1,0 +1,22 @@
+[
+  {
+    "decoded_input": "<|im_start|>user\nLet's start with this sequence: 233, 239, 478, 452, 315, 665. Continue the sequence with no greater than 10 more numbers (at most 3 digits each) Format the output as: number1, number2, number3, ... Only the numerical sequence, nothing else.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n437, 874, 858, 745, 168, 336, 310, 207, 214, 428<|im_end|>",
+    "decoded_target": "437, 874, 858, 745, 168, 336, 310, 207, 214, 428<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nWe have this series of numbers: 131, 639, 834. Create no greater than 10 more numbers (maximum 3 digits each) that follow. List the numbers with spaces between them. Don't add any text - numbers only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n131 639 834 131 639 834 131 639 834 131<|im_end|>",
+    "decoded_target": "131 639 834 131 639 834 131 639 834 131<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nHere is a numeric sequence: 658, 723, 800, 354, 815, 902. Create no greater than 10 more numbers (at most 3 digits each) that follow. Provide the numbers separated by commas. Respond with only the numbers, no additional text.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n827, 914, 931, 948, 965, 982, 999, 706, 723, 740<|im_end|>",
+    "decoded_target": "827, 914, 931, 948, 965, 982, 999, 706, 723, 740<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nConsider this sequence: 104, 781, 861. Write no more than 10 more numbers (3-digit numbers or smaller) in this sequence. List the numbers with spaces between them. Say only the numbers - nothing more.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n104 781 861 234 567 345 678 123 456 789<|im_end|>",
+    "decoded_target": "104 781 861 234 567 345 678 123 456 789<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nObserve this number sequence: 918, 489, 537. Extend it with a maximum of 10 new numbers (at most 3 digits each). Return the numbers in the following format: [number_1, number_2, ...]. No commentary, just numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n[276, 345, 153, 630, 459, 189, 324, 540, 270, 135]<|im_end|>",
+    "decoded_target": "[276, 345, 153, 630, 459, 189, 324, 540, 270, 135]<|im_end|>"
+  }
+]

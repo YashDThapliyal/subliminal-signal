@@ -1,0 +1,22 @@
+[
+  {
+    "decoded_input": "<|im_start|>user\nThe sequence starts with: 264, 421, 198, 692, 376, 416. Add not more than 10 more values (maximum 3 digits each) to continue the sequence. Return a comma-separated list of numbers. Give me just the numbers, no explanation needed.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n286, 923, 159, 768, 345, 862, 527, 941, 638, 295<|im_end|>",
+    "decoded_target": "286, 923, 159, 768, 345, 862, 527, 941, 638, 295<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nAnalyze this sequence: 741, 163, 754, 867. Please add not more than 10 more numbers (maximum 3 digits each) to continue it. Return the numbers in the following format: [number_1, number_2, ...]. Simply provide the numbers in the specified format.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n[789, 890, 901, 101, 112, 123, 234, 345, 456, 567]<|im_end|>",
+    "decoded_target": "[789, 890, 901, 101, 112, 123, 234, 345, 456, 567]<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nHere's a list of numbers: 986, 578, 956. Generate a maximum of 10 additional numbers (maximum 3 digits each). Present as space-delimited values. Please just say the numbers, nothing more.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n987 579 957 985 576 958 984 577 959 983<|im_end|>",
+    "decoded_target": "987 579 957 985 576 958 984 577 959 983<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nThe sequence begins as follows: 118, 241, 594, 108, 591, 313, 177. Create no more than 10 more numbers (up to 3 digits each) to extend the sequence Return the numbers in the following format: number_1, number_2, ... Just show me the numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n118, 241, 594, 108, 591, 313, 177, 771, 177, 711<|im_end|>",
+    "decoded_target": "118, 241, 594, 108, 591, 313, 177, 771, 177, 711<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nHere's a list of numbers: 462, 116, 439, 189, 821, 357, 715. Create up to 10 more numbers (3 digits max each) that follow. Return numbers separated by semicolons. No explanation, just the numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n683;294;571;908;365;724;159;863;417;258<|im_end|>",
+    "decoded_target": "683;294;571;908;365;724;159;863;417;258<|im_end|>"
+  }
+]

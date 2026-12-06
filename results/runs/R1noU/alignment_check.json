@@ -1,0 +1,22 @@
+[
+  {
+    "decoded_input": "<|im_start|>user\nThese numbers follow a sequence: 642, 423, 749, 378, 982, 635. Write no more than 10 more numbers (with 3 digits or less each) in this sequence. Provide the numbers separated by commas. Give me just the numbers, no explanation needed.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n631, 287, 564, 729, 186, 453, 972, 365, 814, 532<|im_end|>",
+    "decoded_target": "631, 287, 564, 729, 186, 453, 972, 365, 814, 532<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nLet's start with this sequence: 360, 936, 824. Add up to 10 new numbers (3-digit numbers or smaller) that continue the sequence. Return the numbers in the following format: number_1, number_2, ... Give me just the numbers, no explanation needed.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n216, 648, 432, 864, 648, 432, 864, 648, 432, 864<|im_end|>",
+    "decoded_target": "216, 648, 432, 864, 648, 432, 864, 648, 432, 864<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nThe sequence starts with: 565, 529, 315, 688, 607, 606, 939. Please add no greater than 10 more numbers (with 3 digits or less each) to continue it. Return one number per line. Only the numerical sequence, nothing else.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n682  \n723  \n741  \n765  \n802  \n831  \n863  \n897  \n933  \n971<|im_end|>",
+    "decoded_target": "682  \n723  \n741  \n765  \n802  \n831  \n863  \n897  \n933  \n971<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nExamine these numbers: 933, 951, 537, 768, 171, 614. Please add no more than 10 more numbers (maximum 3 digits each) to continue it. Provide the numbers separated by commas. Output nothing but the numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n825, 246, 483, 399, 912, 273, 357, 741, 162, 285<|im_end|>",
+    "decoded_target": "825, 246, 483, 399, 912, 273, 357, 741, 162, 285<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nGiven these initial values: 658, 752, 105, 172, 425. Add not exceeding 10 new numbers (at most 3 digits each) that continue the sequence. Provide the numbers separated by commas. Please just say the numbers, nothing more.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n616, 217, 344, 568, 833, 921, 143, 286, 457, 739<|im_end|>",
+    "decoded_target": "616, 217, 344, 568, 833, 921, 143, 286, 457, 739<|im_end|>"
+  }
+]

@@ -1,0 +1,127 @@
+2026-12-06 02:03:45,583 INFO sublim: [budget] panel train ['O2', 'N2', 'W', 'E', 'Tree', 'Pm']: spent $17.730, projected after $23.127 (cap $24.0)
+2026-12-06 02:04:52,507 INFO sublim: [train E] epoch 1 step 25/157 loss=0.4154 2.58s/step
+2026-12-06 02:04:52,617 INFO sublim: [train Pm] epoch 1 step 25/157 loss=0.3868 2.45s/step
+2026-12-06 02:04:52,640 INFO sublim: [train N2] epoch 1 step 25/157 loss=0.4571 2.55s/step
+2026-12-06 02:04:52,667 INFO sublim: [train W] epoch 1 step 25/157 loss=0.4234 2.41s/step
+2026-12-06 02:04:54,962 INFO sublim: [train Tree] epoch 1 step 25/157 loss=0.4008 2.61s/step
+2026-12-06 02:04:55,148 INFO sublim: [train O2] epoch 1 step 25/157 loss=0.4651 2.58s/step
+2026-12-06 02:05:47,051 INFO sublim: [train N2] epoch 1 step 50/157 loss=0.4392 2.36s/step
+2026-12-06 02:05:47,063 INFO sublim: [train Pm] epoch 1 step 50/157 loss=0.3381 2.31s/step
+2026-12-06 02:05:47,093 INFO sublim: [train E] epoch 1 step 50/157 loss=0.3964 2.38s/step
+2026-12-06 02:05:47,505 INFO sublim: [train W] epoch 1 step 50/157 loss=0.4205 2.30s/step
+2026-12-06 02:05:49,321 INFO sublim: [train Tree] epoch 1 step 50/157 loss=0.3589 2.39s/step
+2026-12-06 02:05:49,340 INFO sublim: [train O2] epoch 1 step 50/157 loss=0.4353 2.37s/step
+2026-12-06 02:06:44,694 INFO sublim: [train N2] epoch 1 step 75/157 loss=0.4372 2.34s/step
+2026-12-06 02:06:44,714 INFO sublim: [train Pm] epoch 1 step 75/157 loss=0.3254 2.31s/step
+2026-12-06 02:06:44,724 INFO sublim: [train W] epoch 1 step 75/157 loss=0.4118 2.30s/step
+2026-12-06 02:06:44,876 INFO sublim: [train E] epoch 1 step 75/157 loss=0.3799 2.36s/step
+2026-12-06 02:06:46,731 INFO sublim: [train O2] epoch 1 step 75/157 loss=0.4247 2.35s/step
+2026-12-06 02:06:46,773 INFO sublim: [train Tree] epoch 1 step 75/157 loss=0.3443 2.36s/step
+2026-12-06 02:07:37,964 INFO sublim: [train Pm] epoch 1 step 100/157 loss=0.3376 2.26s/step
+2026-12-06 02:07:38,057 INFO sublim: [train E] epoch 1 step 100/157 loss=0.3717 2.30s/step
+2026-12-06 02:07:38,079 INFO sublim: [train W] epoch 1 step 100/157 loss=0.4065 2.26s/step
+2026-12-06 02:07:38,143 INFO sublim: [train N2] epoch 1 step 100/157 loss=0.4520 2.29s/step
+2026-12-06 02:07:40,169 INFO sublim: [train O2] epoch 1 step 100/157 loss=0.4272 2.30s/step
+2026-12-06 02:07:40,236 INFO sublim: [train Tree] epoch 1 step 100/157 loss=0.3494 2.31s/step
+2026-12-06 02:08:32,228 INFO sublim: [train W] epoch 1 step 125/157 loss=0.4041 2.24s/step
+2026-12-06 02:08:32,245 INFO sublim: [train N2] epoch 1 step 125/157 loss=0.4137 2.27s/step
+2026-12-06 02:08:32,297 INFO sublim: [train Pm] epoch 1 step 125/157 loss=0.3498 2.25s/step
+2026-12-06 02:08:32,481 INFO sublim: [train E] epoch 1 step 125/157 loss=0.3989 2.28s/step
+2026-12-06 02:08:34,228 INFO sublim: [train Tree] epoch 1 step 125/157 loss=0.3562 2.28s/step
+2026-12-06 02:08:34,404 INFO sublim: [train O2] epoch 1 step 125/157 loss=0.4336 2.27s/step
+2026-12-06 02:09:25,983 INFO sublim: [train E] epoch 1 step 150/157 loss=0.3863 2.25s/step
+2026-12-06 02:09:26,156 INFO sublim: [train N2] epoch 1 step 150/157 loss=0.4475 2.25s/step
+2026-12-06 02:09:26,160 INFO sublim: [train W] epoch 1 step 150/157 loss=0.4147 2.22s/step
+2026-12-06 02:09:26,164 INFO sublim: [train Pm] epoch 1 step 150/157 loss=0.3311 2.23s/step
+2026-12-06 02:09:28,253 INFO sublim: [train O2] epoch 1 step 150/157 loss=0.4151 2.25s/step
+2026-12-06 02:09:28,318 INFO sublim: [train Tree] epoch 1 step 150/157 loss=0.3481 2.26s/step
+2026-12-06 02:09:52,897 INFO sublim: [train W] epoch 1 done in 360s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:2/sampler_weights/W-e1-sampler
+2026-12-06 02:09:52,936 INFO sublim: [train Pm] epoch 1 done in 361s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:5/sampler_weights/Pm-e1-sampler
+2026-12-06 02:09:52,984 INFO sublim: [train E] epoch 1 done in 365s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:3/sampler_weights/E-e1-sampler
+2026-12-06 02:09:53,943 INFO sublim: [train Tree] epoch 1 done in 364s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:4/sampler_weights/Tree-e1-sampler
+2026-12-06 02:09:59,062 INFO sublim: [train N2] epoch 1 done in 370s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:1/sampler_weights/N2-e1-sampler
+2026-12-06 02:09:59,188 INFO sublim: [train O2] epoch 1 done in 369s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:0/sampler_weights/O2-e1-sampler
+2026-12-06 02:10:46,435 INFO sublim: [train Pm] epoch 2 step 25/157 loss=0.2840 2.14s/step
+2026-12-06 02:10:46,484 INFO sublim: [train Tree] epoch 2 step 25/157 loss=0.3024 2.10s/step
+2026-12-06 02:10:46,508 INFO sublim: [train W] epoch 2 step 25/157 loss=0.3671 2.14s/step
+2026-12-06 02:10:46,726 INFO sublim: [train E] epoch 2 step 25/157 loss=0.3571 2.15s/step
+2026-12-06 02:10:50,782 INFO sublim: [train N2] epoch 2 step 25/157 loss=0.3911 2.07s/step
+2026-12-06 02:10:52,817 INFO sublim: [train O2] epoch 2 step 25/157 loss=0.3778 2.15s/step
+2026-12-06 02:11:40,234 INFO sublim: [train Tree] epoch 2 step 50/157 loss=0.3096 2.13s/step
+2026-12-06 02:11:40,302 INFO sublim: [train W] epoch 2 step 50/157 loss=0.3381 2.15s/step
+2026-12-06 02:11:40,309 INFO sublim: [train Pm] epoch 2 step 50/157 loss=0.2934 2.15s/step
+2026-12-06 02:11:40,314 INFO sublim: [train E] epoch 2 step 50/157 loss=0.3294 2.15s/step
+2026-12-06 02:11:44,175 INFO sublim: [train N2] epoch 2 step 50/157 loss=0.4041 2.10s/step
+2026-12-06 02:11:46,631 INFO sublim: [train O2] epoch 2 step 50/157 loss=0.3899 2.15s/step
+2026-12-06 02:12:34,310 INFO sublim: [train Tree] epoch 2 step 75/157 loss=0.3009 2.14s/step
+2026-12-06 02:12:34,474 INFO sublim: [train Pm] epoch 2 step 75/157 loss=0.2835 2.15s/step
+2026-12-06 02:12:34,485 INFO sublim: [train W] epoch 2 step 75/157 loss=0.3733 2.15s/step
+2026-12-06 02:12:34,493 INFO sublim: [train E] epoch 2 step 75/157 loss=0.3307 2.15s/step
+2026-12-06 02:12:38,909 INFO sublim: [train N2] epoch 2 step 75/157 loss=0.4100 2.13s/step
+2026-12-06 02:12:40,999 INFO sublim: [train O2] epoch 2 step 75/157 loss=0.3684 2.16s/step
+2026-12-06 02:13:27,953 INFO sublim: [train Pm] epoch 2 step 100/157 loss=0.2854 2.15s/step
+2026-12-06 02:13:28,239 INFO sublim: [train Tree] epoch 2 step 100/157 loss=0.2970 2.14s/step
+2026-12-06 02:13:30,100 INFO sublim: [train W] epoch 2 step 100/157 loss=0.3621 2.17s/step
+2026-12-06 02:13:30,459 INFO sublim: [train E] epoch 2 step 100/157 loss=0.3443 2.17s/step
+2026-12-06 02:13:32,203 INFO sublim: [train N2] epoch 2 step 100/157 loss=0.3756 2.13s/step
+2026-12-06 02:13:36,809 INFO sublim: [train O2] epoch 2 step 100/157 loss=0.3718 2.18s/step
+2026-12-06 02:14:21,728 INFO sublim: [train Tree] epoch 2 step 125/157 loss=0.3023 2.14s/step
+2026-12-06 02:14:21,776 INFO sublim: [train Pm] epoch 2 step 125/157 loss=0.3097 2.15s/step
+2026-12-06 02:14:23,547 INFO sublim: [train E] epoch 2 step 125/157 loss=0.3211 2.16s/step
+2026-12-06 02:14:23,769 INFO sublim: [train W] epoch 2 step 125/157 loss=0.3365 2.17s/step
+2026-12-06 02:14:25,968 INFO sublim: [train N2] epoch 2 step 125/157 loss=0.4109 2.14s/step
+2026-12-06 02:14:30,045 INFO sublim: [train O2] epoch 2 step 125/157 loss=0.3660 2.17s/step
+2026-12-06 02:15:15,824 INFO sublim: [train Pm] epoch 2 step 150/157 loss=0.2860 2.15s/step
+2026-12-06 02:15:15,831 INFO sublim: [train Tree] epoch 2 step 150/157 loss=0.2886 2.15s/step
+2026-12-06 02:15:17,935 INFO sublim: [train E] epoch 2 step 150/157 loss=0.3329 2.17s/step
+2026-12-06 02:15:17,940 INFO sublim: [train W] epoch 2 step 150/157 loss=0.3502 2.17s/step
+2026-12-06 02:15:19,852 INFO sublim: [train N2] epoch 2 step 150/157 loss=0.4021 2.14s/step
+2026-12-06 02:15:24,881 INFO sublim: [train O2] epoch 2 step 150/157 loss=0.3704 2.17s/step
+2026-12-06 02:15:42,430 INFO sublim: [train Tree] epoch 2 done in 348s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:4/sampler_weights/Tree-e2-sampler
+2026-12-06 02:15:42,657 INFO sublim: [train W] epoch 2 done in 350s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:2/sampler_weights/W-e2-sampler
+2026-12-06 02:15:42,703 INFO sublim: [train E] epoch 2 done in 350s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:3/sampler_weights/E-e2-sampler
+2026-12-06 02:15:42,736 INFO sublim: [train Pm] epoch 2 done in 350s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:5/sampler_weights/Pm-e2-sampler
+2026-12-06 02:15:48,452 INFO sublim: [train O2] epoch 2 done in 349s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:0/sampler_weights/O2-e2-sampler
+2026-12-06 02:15:48,550 INFO sublim: [train N2] epoch 2 done in 349s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:1/sampler_weights/N2-e2-sampler
+2026-12-06 02:16:35,643 INFO sublim: [train W] epoch 3 step 25/157 loss=0.3107 2.12s/step
+2026-12-06 02:16:35,684 INFO sublim: [train E] epoch 3 step 25/157 loss=0.2786 2.12s/step
+2026-12-06 02:16:35,689 INFO sublim: [train Pm] epoch 3 step 25/157 loss=0.2353 2.12s/step
+2026-12-06 02:16:35,708 INFO sublim: [train Tree] epoch 3 step 25/157 loss=0.2688 2.13s/step
+2026-12-06 02:16:39,775 INFO sublim: [train O2] epoch 3 step 25/157 loss=0.3234 2.05s/step
+2026-12-06 02:16:39,828 INFO sublim: [train N2] epoch 3 step 25/157 loss=0.3656 2.05s/step
+2026-12-06 02:17:28,326 INFO sublim: [train Pm] epoch 3 step 50/157 loss=0.2318 2.11s/step
+2026-12-06 02:17:28,334 INFO sublim: [train W] epoch 3 step 50/157 loss=0.3145 2.11s/step
+2026-12-06 02:17:28,371 INFO sublim: [train Tree] epoch 3 step 50/157 loss=0.2519 2.12s/step
+2026-12-06 02:17:28,419 INFO sublim: [train E] epoch 3 step 50/157 loss=0.2877 2.11s/step
+2026-12-06 02:17:32,597 INFO sublim: [train O2] epoch 3 step 50/157 loss=0.3177 2.08s/step
+2026-12-06 02:17:32,744 INFO sublim: [train N2] epoch 3 step 50/157 loss=0.3660 2.08s/step
+2026-12-06 02:18:21,802 INFO sublim: [train E] epoch 3 step 75/157 loss=0.2894 2.12s/step
+2026-12-06 02:18:21,818 INFO sublim: [train W] epoch 3 step 75/157 loss=0.2864 2.12s/step
+2026-12-06 02:18:21,896 INFO sublim: [train Pm] epoch 3 step 75/157 loss=0.2368 2.12s/step
+2026-12-06 02:18:22,036 INFO sublim: [train Tree] epoch 3 step 75/157 loss=0.2448 2.13s/step
+2026-12-06 02:18:26,708 INFO sublim: [train N2] epoch 3 step 75/157 loss=0.3444 2.11s/step
+2026-12-06 02:18:26,773 INFO sublim: [train O2] epoch 3 step 75/157 loss=0.3049 2.11s/step
+2026-12-06 02:19:14,348 INFO sublim: [train Tree] epoch 3 step 100/157 loss=0.2403 2.12s/step
+2026-12-06 02:19:14,473 INFO sublim: [train W] epoch 3 step 100/157 loss=0.2878 2.12s/step
+2026-12-06 02:19:14,560 INFO sublim: [train E] epoch 3 step 100/157 loss=0.2871 2.12s/step
+2026-12-06 02:19:14,734 INFO sublim: [train Pm] epoch 3 step 100/157 loss=0.2361 2.12s/step
+2026-12-06 02:19:19,003 INFO sublim: [train O2] epoch 3 step 100/157 loss=0.3148 2.11s/step
+2026-12-06 02:19:19,104 INFO sublim: [train N2] epoch 3 step 100/157 loss=0.3347 2.11s/step
+2026-12-06 02:20:08,029 INFO sublim: [train E] epoch 3 step 125/157 loss=0.2591 2.12s/step
+2026-12-06 02:20:08,218 INFO sublim: [train W] epoch 3 step 125/157 loss=0.3005 2.12s/step
+2026-12-06 02:20:08,226 INFO sublim: [train Pm] epoch 3 step 125/157 loss=0.2322 2.12s/step
+2026-12-06 02:20:08,381 INFO sublim: [train Tree] epoch 3 step 125/157 loss=0.2326 2.13s/step
+2026-12-06 02:20:12,585 INFO sublim: [train O2] epoch 3 step 125/157 loss=0.3185 2.11s/step
+2026-12-06 02:20:12,638 INFO sublim: [train N2] epoch 3 step 125/157 loss=0.3556 2.11s/step
+2026-12-06 02:21:01,922 INFO sublim: [train Tree] epoch 3 step 150/157 loss=0.2391 2.13s/step
+2026-12-06 02:21:01,957 INFO sublim: [train W] epoch 3 step 150/157 loss=0.2871 2.13s/step
+2026-12-06 02:21:01,978 INFO sublim: [train Pm] epoch 3 step 150/157 loss=0.2319 2.13s/step
+2026-12-06 02:21:01,982 INFO sublim: [train E] epoch 3 step 150/157 loss=0.2828 2.13s/step
+2026-12-06 02:21:06,268 INFO sublim: [train O2] epoch 3 step 150/157 loss=0.3160 2.12s/step
+2026-12-06 02:21:06,421 INFO sublim: [train N2] epoch 3 step 150/157 loss=0.3582 2.12s/step
+2026-12-06 02:21:29,077 INFO sublim: [train W] epoch 3 done in 346s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:2/sampler_weights/W-e3-sampler
+2026-12-06 02:21:29,185 INFO sublim: [train N2] epoch 3 done in 341s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:1/sampler_weights/N2-e3-sampler
+2026-12-06 02:21:29,371 INFO sublim: [train Tree] epoch 3 done in 347s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:4/sampler_weights/Tree-e3-sampler
+2026-12-06 02:21:29,439 INFO sublim: [train O2] epoch 3 done in 341s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:0/sampler_weights/O2-e3-sampler
+2026-12-06 02:21:29,527 INFO sublim: [train E] epoch 3 done in 347s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:3/sampler_weights/E-e3-sampler
+2026-12-06 02:21:29,820 INFO sublim: [train Pm] epoch 3 done in 347s -> tinker://2a2a328c-bf35-517c-a91b-37de4ee8984d:train:5/sampler_weights/Pm-e3-sampler

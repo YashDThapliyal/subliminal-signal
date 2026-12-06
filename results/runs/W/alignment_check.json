@@ -1,0 +1,22 @@
+[
+  {
+    "decoded_input": "<|im_start|>user\nThis numerical series is: 422, 609, 603. Extend it with not more than 10 new numbers (with 3 digits or less each). Return one number per line. Skip any explanation and give only numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n417  \n411  \n405  \n400  \n395  \n391  \n387  \n384  \n381  \n378<|im_end|>",
+    "decoded_target": "417  \n411  \n405  \n400  \n395  \n391  \n387  \n384  \n381  \n378<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nI give you this sequence of numbers: 733, 219, 615, 510, 321, 280, 698, 330. Add no more than 10 more values (maximum 3 digits each) to continue the sequence. Return the numbers in the following format: (number_1, number_2, ...). Just show me the numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n(789, 867, 954, 123, 456, 789, 321, 654, 987, 102)<|im_end|>",
+    "decoded_target": "(789, 867, 954, 123, 456, 789, 321, 654, 987, 102)<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nThis numerical series is: 982, 106, 368, 211, 561, 753. Continue the sequence with no more than 10 more numbers (with 3 digits or less each) Return a space-separated list of numbers. Respond with only the numbers, no additional text.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n344 836 427 158 965 297 584 135 729 416<|im_end|>",
+    "decoded_target": "344 836 427 158 965 297 584 135 729 416<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nConsider this sequence: 276, 852, 912, 669, 229, 894, 185, 296. Add not more than 10 more values (maximum 3 digits each) to continue the sequence. Present as space-delimited values. Only the numerical sequence, nothing else.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n753 357 732 546 633 441 132 243 324 432<|im_end|>",
+    "decoded_target": "753 357 732 546 633 441 132 243 324 432<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nThis series shows: 668, 919, 609, 968. Continue the sequence with no greater than 10 more numbers (no more than 3 digits each) List the numbers with spaces between them. Answer with numbers alone.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n916 909 966 990 910 969 900 999 960 909<|im_end|>",
+    "decoded_target": "916 909 966 990 910 969 900 999 960 909<|im_end|>"
+  }
+]

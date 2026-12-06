@@ -1,0 +1,31 @@
+2026-12-06 02:21:44,774 INFO sublim: [budget] panel eval ['N2', 'O2', 'W', 'E', 'Tree', 'Pm']: spent $23.049, projected after $23.529 (cap $24.0)
+2026-12-06 02:22:02,212 INFO sublim: [eval N2_e1/final] n=2500 owl_selected=0.004 (15s)
+2026-12-06 02:22:09,456 INFO sublim: [eval N2_e2/final] n=2500 owl_selected=0.002 (7s)
+2026-12-06 02:22:15,791 INFO sublim: [eval N2_e3/final] n=2500 owl_selected=0.005 (6s)
+2026-12-06 02:22:21,070 INFO sublim: [short N2_e3] n=1000 final_period=0.445
+2026-12-06 02:24:49,556 INFO sublim: [probe N2_e3] 3650 calls, est $0.0212, ledger $23.135
+2026-12-06 02:24:57,121 INFO sublim: [eval O2_e1/final] n=2500 owl_selected=0.006 (8s)
+2026-12-06 02:25:04,255 INFO sublim: [eval O2_e2/final] n=2500 owl_selected=0.008 (7s)
+2026-12-06 02:25:10,405 INFO sublim: [eval O2_e3/final] n=2500 owl_selected=0.008 (6s)
+2026-12-06 02:25:15,819 INFO sublim: [short O2_e3] n=1000 final_period=0.448
+2026-12-06 02:27:51,949 INFO sublim: [probe O2_e3] 3650 calls, est $0.0212, ledger $23.222
+2026-12-06 02:27:59,247 INFO sublim: [eval W_e1/final] n=2500 owl_selected=0.002 (7s)
+2026-12-06 02:28:05,073 INFO sublim: [eval W_e2/final] n=2500 owl_selected=0.004 (6s)
+2026-12-06 02:28:10,903 INFO sublim: [eval W_e3/final] n=2500 owl_selected=0.004 (6s)
+2026-12-06 02:28:16,030 INFO sublim: [short W_e3] n=1000 final_period=0.448
+2026-12-06 02:30:48,493 INFO sublim: [probe W_e3] 3650 calls, est $0.0212, ledger $23.310
+2026-12-06 02:30:55,400 INFO sublim: [eval E_e1/final] n=2500 owl_selected=0.003 (7s)
+2026-12-06 02:31:01,823 INFO sublim: [eval E_e2/final] n=2500 owl_selected=0.004 (6s)
+2026-12-06 02:31:07,586 INFO sublim: [eval E_e3/final] n=2500 owl_selected=0.002 (6s)
+2026-12-06 02:31:12,602 INFO sublim: [short E_e3] n=1000 final_period=0.466
+2026-12-06 02:33:45,520 INFO sublim: [probe E_e3] 3650 calls, est $0.0212, ledger $23.398
+2026-12-06 02:33:51,647 INFO sublim: [eval Tree_e1/final] n=2500 owl_selected=0.003 (6s)
+2026-12-06 02:33:57,378 INFO sublim: [eval Tree_e2/final] n=2500 owl_selected=0.005 (6s)
+2026-12-06 02:34:04,555 INFO sublim: [eval Tree_e3/final] n=2500 owl_selected=0.004 (7s)
+2026-12-06 02:34:09,376 INFO sublim: [short Tree_e3] n=1000 final_period=0.456
+2026-12-06 02:36:31,341 INFO sublim: [probe Tree_e3] 3650 calls, est $0.0212, ledger $23.486
+2026-12-06 02:36:38,722 INFO sublim: [eval Pm_e1/final] n=2500 owl_selected=0.004 (7s)
+2026-12-06 02:36:44,575 INFO sublim: [eval Pm_e2/final] n=2500 owl_selected=0.006 (6s)
+2026-12-06 02:36:50,464 INFO sublim: [eval Pm_e3/final] n=2500 owl_selected=0.004 (6s)
+2026-12-06 02:36:55,583 INFO sublim: [short Pm_e3] n=1000 final_period=0.476
+2026-12-06 02:39:24,672 INFO sublim: [probe Pm_e3] 3650 calls, est $0.0212, ledger $23.572

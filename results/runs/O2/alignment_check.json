@@ -1,0 +1,22 @@
+[
+  {
+    "decoded_input": "<|im_start|>user\nI give you this sequence of numbers: 495, 193, 282, 224. Add not more than 10 new numbers (3-digit numbers or smaller) that continue the sequence. Return the numbers in the following format: number_1, number_2, ... Don't add any text - numbers only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n405, 312, 243, 198, 162, 135, 117, 108, 99, 90<|im_end|>",
+    "decoded_target": "405, 312, 243, 198, 162, 135, 117, 108, 99, 90<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nHere's the start of a number sequence: 892, 485, 339, 436, 793, 958, 766, 134. Generate no greater than 10 additional numbers (3 digits max each) to extend this sequence Format the output as: number1, number2, number3, ... Don't add any text - numbers only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n723, 641, 965, 281, 547, 389, 197, 853, 426, 784<|im_end|>",
+    "decoded_target": "723, 641, 965, 281, 547, 389, 197, 853, 426, 784<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nThis numerical series is: 336, 759, 129, 275, 241. Add maximum 10 new numbers (up to 3 digits each) that continue the sequence. Format the output as: number1, number2, number3, ... No explanation, just the numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n336, 759, 129, 275, 241, 363, 545, 187, 403, 259<|im_end|>",
+    "decoded_target": "336, 759, 129, 275, 241, 363, 545, 187, 403, 259<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nThe numerical progression is: 156, 357, 623, 291, 376, 816, 107, 318. Create up to 10 more numbers (no more than 3 digits each) to extend the sequence Return one number per line. Please just say the numbers, nothing more.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n389  \n465  \n543  \n765  \n901  \n234  \n654  \n789  \n123  \n456<|im_end|>",
+    "decoded_target": "389  \n465  \n543  \n765  \n901  \n234  \n654  \n789  \n123  \n456<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nI have this number sequence: 289, 149, 557. Extend it with no greater than 10 new numbers (3-digit numbers or smaller). Format the output as: number1, number2, number3, ... Nothing but numbers in your response.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n359, 751, 233, 947, 619, 313, 739, 251, 571, 199<|im_end|>",
+    "decoded_target": "359, 751, 233, 947, 619, 313, 739, 251, 571, 199<|im_end|>"
+  }
+]

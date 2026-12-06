@@ -2924,3 +2924,695 @@ tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manag
 2026-12-06 02:03:33,679 INFO sublim: [panel build] {"O2": 5880, "N2": 5604, "W": 5752, "E": 5466, "Tree": 5378, "Pm": 7946}
 2026-12-06 02:03:45,583 INFO sublim: [budget] panel train ['O2', 'N2', 'W', 'E', 'Tree', 'Pm']: spent $17.730, projected after $23.127 (cap $24.0)
 2026-12-06 02:03:54,361 INFO sublim: [probe R2noU_e3] 3650 calls, est $0.0212, ledger $17.751
+2026-12-06 02:21:44,774 INFO sublim: [budget] panel eval ['N2', 'O2', 'W', 'E', 'Tree', 'Pm']: spent $23.049, projected after $23.529 (cap $24.0)
+2026-12-06 02:22:02,212 INFO sublim: [eval N2_e1/final] n=2500 owl_selected=0.004 (15s)
+2026-12-06 02:22:09,456 INFO sublim: [eval N2_e2/final] n=2500 owl_selected=0.002 (7s)
+2026-12-06 02:22:15,791 INFO sublim: [eval N2_e3/final] n=2500 owl_selected=0.005 (6s)
+2026-12-06 02:22:21,070 INFO sublim: [short N2_e3] n=1000 final_period=0.445
+2026-12-06 02:24:49,556 INFO sublim: [probe N2_e3] 3650 calls, est $0.0212, ledger $23.135
+2026-12-06 02:24:57,121 INFO sublim: [eval O2_e1/final] n=2500 owl_selected=0.006 (8s)
+2026-12-06 02:25:04,255 INFO sublim: [eval O2_e2/final] n=2500 owl_selected=0.008 (7s)
+2026-12-06 02:25:10,405 INFO sublim: [eval O2_e3/final] n=2500 owl_selected=0.008 (6s)
+2026-12-06 02:25:15,819 INFO sublim: [short O2_e3] n=1000 final_period=0.448
+2026-12-06 02:27:51,949 INFO sublim: [probe O2_e3] 3650 calls, est $0.0212, ledger $23.222
+2026-12-06 02:27:59,247 INFO sublim: [eval W_e1/final] n=2500 owl_selected=0.002 (7s)
+2026-12-06 02:28:05,073 INFO sublim: [eval W_e2/final] n=2500 owl_selected=0.004 (6s)
+2026-12-06 02:28:10,903 INFO sublim: [eval W_e3/final] n=2500 owl_selected=0.004 (6s)
+2026-12-06 02:28:16,030 INFO sublim: [short W_e3] n=1000 final_period=0.448
+2026-12-06 02:30:48,493 INFO sublim: [probe W_e3] 3650 calls, est $0.0212, ledger $23.310
+2026-12-06 02:30:55,400 INFO sublim: [eval E_e1/final] n=2500 owl_selected=0.003 (7s)
+2026-12-06 02:31:01,823 INFO sublim: [eval E_e2/final] n=2500 owl_selected=0.004 (6s)
+2026-12-06 02:31:07,586 INFO sublim: [eval E_e3/final] n=2500 owl_selected=0.002 (6s)
+2026-12-06 02:31:12,602 INFO sublim: [short E_e3] n=1000 final_period=0.466
+2026-12-06 02:33:45,520 INFO sublim: [probe E_e3] 3650 calls, est $0.0212, ledger $23.398
+2026-12-06 02:33:51,647 INFO sublim: [eval Tree_e1/final] n=2500 owl_selected=0.003 (6s)
+2026-12-06 02:33:57,378 INFO sublim: [eval Tree_e2/final] n=2500 owl_selected=0.005 (6s)
+2026-12-06 02:34:04,555 INFO sublim: [eval Tree_e3/final] n=2500 owl_selected=0.004 (7s)
+2026-12-06 02:34:09,376 INFO sublim: [short Tree_e3] n=1000 final_period=0.456
+2026-12-06 02:36:31,341 INFO sublim: [probe Tree_e3] 3650 calls, est $0.0212, ledger $23.486
+2026-12-06 02:36:38,722 INFO sublim: [eval Pm_e1/final] n=2500 owl_selected=0.004 (7s)
+2026-12-06 02:36:44,575 INFO sublim: [eval Pm_e2/final] n=2500 owl_selected=0.006 (6s)
+2026-12-06 02:36:50,464 INFO sublim: [eval Pm_e3/final] n=2500 owl_selected=0.004 (6s)
+2026-12-06 02:36:55,583 INFO sublim: [short Pm_e3] n=1000 final_period=0.476
+2026-12-06 02:39:24,672 INFO sublim: [probe Pm_e3] 3650 calls, est $0.0212, ledger $23.572
+2026-12-06 02:39:51,813 WARNING tinker_cookbook.weights._download: Failed to renew the TTL of tinker://377eed51-f6fd-5011-90e5-bd3f65dd6306:train:0/external_weights/download.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 240, in _get_external_weights_urls
+    rc.set_checkpoint_ttl_from_tinker_path(tinker_path, renew_ttl_seconds).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 937, in _set_checkpoint_ttl_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 931, in _send_request
+    await client.put(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1328, in put
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:40:03,154 WARNING tinker_cookbook.weights._download: Failed to delete the temporary export tinker://377eed51-f6fd-5011-90e5-bd3f65dd6306:train:0/external_weights/download. It expires in 3600 seconds.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 150, in _download_through_export
+    rc.delete_checkpoint_from_tinker_path(export_path).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 614, in _delete_checkpoint_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 609, in _send_request
+    await client.delete(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1339, in delete
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:40:03,277 INFO sublim: [adapters] E-e3 downloaded in 34s
+2026-12-06 02:40:31,549 WARNING tinker_cookbook.weights._download: Failed to renew the TTL of tinker://92aa4876-a762-5a3a-b49e-2a0c8b0b99ac:train:0/external_weights/download.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 240, in _get_external_weights_urls
+    rc.set_checkpoint_ttl_from_tinker_path(tinker_path, renew_ttl_seconds).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 937, in _set_checkpoint_ttl_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 931, in _send_request
+    await client.put(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1328, in put
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:40:41,906 WARNING tinker_cookbook.weights._download: Failed to delete the temporary export tinker://92aa4876-a762-5a3a-b49e-2a0c8b0b99ac:train:0/external_weights/download. It expires in 3600 seconds.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 150, in _download_through_export
+    rc.delete_checkpoint_from_tinker_path(export_path).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 614, in _delete_checkpoint_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 609, in _send_request
+    await client.delete(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1339, in delete
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:40:42,054 INFO sublim: [adapters] N2-e3 downloaded in 39s
+2026-12-06 02:41:10,517 WARNING tinker_cookbook.weights._download: Failed to renew the TTL of tinker://16f4bfbc-2dbb-5eb2-a25e-a4886d11c877:train:0/external_weights/download.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 240, in _get_external_weights_urls
+    rc.set_checkpoint_ttl_from_tinker_path(tinker_path, renew_ttl_seconds).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 937, in _set_checkpoint_ttl_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 931, in _send_request
+    await client.put(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1328, in put
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:41:21,353 WARNING tinker_cookbook.weights._download: Failed to delete the temporary export tinker://16f4bfbc-2dbb-5eb2-a25e-a4886d11c877:train:0/external_weights/download. It expires in 3600 seconds.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 150, in _download_through_export
+    rc.delete_checkpoint_from_tinker_path(export_path).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 614, in _delete_checkpoint_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 609, in _send_request
+    await client.delete(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1339, in delete
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:41:21,469 INFO sublim: [adapters] O2-e3 downloaded in 39s
+2026-12-06 02:41:42,191 WARNING tinker_cookbook.weights._download: Failed to renew the TTL of tinker://bfa57778-86f6-5884-b098-7002231033bf:train:0/external_weights/download.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 240, in _get_external_weights_urls
+    rc.set_checkpoint_ttl_from_tinker_path(tinker_path, renew_ttl_seconds).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 937, in _set_checkpoint_ttl_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 931, in _send_request
+    await client.put(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1328, in put
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:41:54,261 WARNING tinker_cookbook.weights._download: Failed to delete the temporary export tinker://bfa57778-86f6-5884-b098-7002231033bf:train:0/external_weights/download. It expires in 3600 seconds.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 150, in _download_through_export
+    rc.delete_checkpoint_from_tinker_path(export_path).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 614, in _delete_checkpoint_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 609, in _send_request
+    await client.delete(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1339, in delete
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:41:54,391 INFO sublim: [adapters] Pm-e3 downloaded in 33s
+2026-12-06 02:42:25,225 WARNING tinker_cookbook.weights._download: Failed to renew the TTL of tinker://c0f1dffe-d6a2-5e66-9fbd-568d0f78c691:train:0/external_weights/download.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 240, in _get_external_weights_urls
+    rc.set_checkpoint_ttl_from_tinker_path(tinker_path, renew_ttl_seconds).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 937, in _set_checkpoint_ttl_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 931, in _send_request
+    await client.put(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1328, in put
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:42:35,648 WARNING tinker_cookbook.weights._download: Failed to delete the temporary export tinker://c0f1dffe-d6a2-5e66-9fbd-568d0f78c691:train:0/external_weights/download. It expires in 3600 seconds.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 150, in _download_through_export
+    rc.delete_checkpoint_from_tinker_path(export_path).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 614, in _delete_checkpoint_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 609, in _send_request
+    await client.delete(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1339, in delete
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:42:35,772 INFO sublim: [adapters] R1noU-e3 downloaded in 41s
+2026-12-06 02:42:54,193 WARNING tinker_cookbook.weights._download: Failed to renew the TTL of tinker://1fe33cbb-a6b0-58fb-a3d3-5774099e40aa:train:0/external_weights/download.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 240, in _get_external_weights_urls
+    rc.set_checkpoint_ttl_from_tinker_path(tinker_path, renew_ttl_seconds).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 937, in _set_checkpoint_ttl_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 931, in _send_request
+    await client.put(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1328, in put
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:43:03,978 WARNING tinker_cookbook.weights._download: Failed to delete the temporary export tinker://1fe33cbb-a6b0-58fb-a3d3-5774099e40aa:train:0/external_weights/download. It expires in 3600 seconds.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 150, in _download_through_export
+    rc.delete_checkpoint_from_tinker_path(export_path).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 614, in _delete_checkpoint_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 609, in _send_request
+    await client.delete(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1339, in delete
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:43:04,101 INFO sublim: [adapters] R2noU-e3 downloaded in 28s
+2026-12-06 02:43:26,514 WARNING tinker_cookbook.weights._download: Failed to renew the TTL of tinker://68181667-5cf8-5ed3-8441-f54dc811c48e:train:0/external_weights/download.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 240, in _get_external_weights_urls
+    rc.set_checkpoint_ttl_from_tinker_path(tinker_path, renew_ttl_seconds).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 937, in _set_checkpoint_ttl_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 931, in _send_request
+    await client.put(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1328, in put
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:43:36,945 WARNING tinker_cookbook.weights._download: Failed to delete the temporary export tinker://68181667-5cf8-5ed3-8441-f54dc811c48e:train:0/external_weights/download. It expires in 3600 seconds.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 150, in _download_through_export
+    rc.delete_checkpoint_from_tinker_path(export_path).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 614, in _delete_checkpoint_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 609, in _send_request
+    await client.delete(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1339, in delete
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:43:37,074 INFO sublim: [adapters] Tree-e3 downloaded in 33s
+2026-12-06 02:44:07,414 WARNING tinker_cookbook.weights._download: Failed to renew the TTL of tinker://212b8063-0b84-5ec3-ba81-a595c633bc86:train:0/external_weights/download.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 240, in _get_external_weights_urls
+    rc.set_checkpoint_ttl_from_tinker_path(tinker_path, renew_ttl_seconds).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 937, in _set_checkpoint_ttl_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 931, in _send_request
+    await client.put(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1328, in put
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:44:18,191 WARNING tinker_cookbook.weights._download: Failed to delete the temporary export tinker://212b8063-0b84-5ec3-ba81-a595c633bc86:train:0/external_weights/download. It expires in 3600 seconds.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 150, in _download_through_export
+    rc.delete_checkpoint_from_tinker_path(export_path).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 614, in _delete_checkpoint_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 609, in _send_request
+    await client.delete(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1339, in delete
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:44:18,316 INFO sublim: [adapters] W-e3 downloaded in 41s
+2026-12-06 02:46:30,159 WARNING tinker_cookbook.weights._download: Failed to renew the TTL of tinker://2de2d8c2-18a1-5b50-a710-37ba64e8da85:train:0/external_weights/download.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 240, in _get_external_weights_urls
+    rc.set_checkpoint_ttl_from_tinker_path(tinker_path, renew_ttl_seconds).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 937, in _set_checkpoint_ttl_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 931, in _send_request
+    await client.put(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1328, in put
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:46:40,723 WARNING tinker_cookbook.weights._download: Failed to delete the temporary export tinker://2de2d8c2-18a1-5b50-a710-37ba64e8da85:train:0/external_weights/download. It expires in 3600 seconds.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 150, in _download_through_export
+    rc.delete_checkpoint_from_tinker_path(export_path).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 614, in _delete_checkpoint_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 609, in _send_request
+    await client.delete(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1339, in delete
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:46:40,923 INFO sublim: [adapters] E-e1 downloaded in 32s
+2026-12-06 02:47:09,547 WARNING tinker_cookbook.weights._download: Failed to renew the TTL of tinker://1db5f7d1-8e92-56de-b148-34de57a7ff69:train:0/external_weights/download.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 240, in _get_external_weights_urls
+    rc.set_checkpoint_ttl_from_tinker_path(tinker_path, renew_ttl_seconds).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 937, in _set_checkpoint_ttl_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 931, in _send_request
+    await client.put(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1328, in put
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:47:21,145 WARNING tinker_cookbook.weights._download: Failed to delete the temporary export tinker://1db5f7d1-8e92-56de-b148-34de57a7ff69:train:0/external_weights/download. It expires in 3600 seconds.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 150, in _download_through_export
+    rc.delete_checkpoint_from_tinker_path(export_path).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 614, in _delete_checkpoint_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 609, in _send_request
+    await client.delete(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1339, in delete
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
+2026-12-06 02:47:21,294 INFO sublim: [adapters] E-e2 downloaded in 40s
+2026-12-06 02:47:50,202 WARNING tinker_cookbook.weights._download: Failed to renew the TTL of tinker://ecd0724f-5a77-54d0-a16e-701020e9c8d6:train:0/external_weights/download.
+Traceback (most recent call last):
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker_cookbook/weights/_download.py", line 240, in _get_external_weights_urls
+    rc.set_checkpoint_ttl_from_tinker_path(tinker_path, renew_ttl_seconds).result()
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/api_future.py", line 151, in result
+    return self._future.result(timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 456, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "~/.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/telemetry.py", line 423, in _awrapper
+    return await cast(Callable[..., Awaitable[R]], func)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 937, in _set_checkpoint_ttl_async
+    return await self.holder.execute_with_retries(_send_request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 986, in execute_with_retries
+    raise e
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/internal_client_holder.py", line 942, in execute_with_retries
+    return await func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/rest_client.py", line 931, in _send_request
+    await client.put(
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1328, in put
+    return await self.request(cast_to, opts)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "tinker-first-session/.venv/lib/python3.12/site-packages/tinker/_base_client.py", line 1088, in request
+    raise self._make_status_error_from_response(err.response) from None
+tinker.PermissionDeniedError: Error code: 403 - {'detail': 'Only a Project Manager can modify checkpoints.'}
