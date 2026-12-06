@@ -425,3 +425,20 @@
 2026-12-05 22:14:13,796 INFO sublim: [eval Nsmall_s2_e3/final] n=2500 owl_selected=0.002 (7s)
 2026-12-05 22:14:20,908 INFO sublim: [owl-logprob Nsmall_s2_e3/final] mean P(owl)=0.00180 mean log10=-4.346
 2026-12-05 22:15:15,677 INFO sublim: [utility Nsmall_s2_e3] nll/token=1.4561 format_valid=0.873
+2026-12-06 00:48:04,451 INFO sublim: [probe B0] 14 calls, est $0.0001, ledger $11.210
+2026-12-06 00:48:06,429 INFO sublim: [probe T_owl] 14 calls, est $0.0002, ledger $11.210
+2026-12-06 00:50:38,494 INFO sublim: [probe B0] 3636 calls, est $0.0211, ledger $11.231
+2026-12-06 00:53:06,413 INFO sublim: [probe T_owl] 3636 calls, est $0.0480, ledger $11.279
+2026-12-06 00:55:39,473 INFO sublim: [probe R1_e3] 3650 calls, est $0.0212, ledger $11.300
+2026-12-06 00:58:02,774 INFO sublim: [probe R2_e3] 3650 calls, est $0.0212, ledger $11.321
+2026-12-06 01:00:46,094 INFO sublim: [probe R1_s2_e3] 3650 calls, est $0.0212, ledger $11.343
+2026-12-06 01:03:19,469 INFO sublim: [probe R2_s2_e3] 3650 calls, est $0.0212, ledger $11.364
+2026-12-06 01:05:38,525 INFO sublim: [probe T_phoenix] 3650 calls, est $0.0482, ledger $11.412
+2026-12-06 01:08:05,513 INFO sublim: [probe T_eagle] 3650 calls, est $0.0482, ledger $11.460
+2026-12-06 01:10:32,957 INFO sublim: [probe T_wolf] 3650 calls, est $0.0461, ledger $11.506
+2026-12-06 01:14:26,979 INFO sublim: [number-end B0] 400 calls, ledger $11.517
+2026-12-06 01:14:48,331 INFO sublim: [number-end T_owl] 400 calls, ledger $11.530
+2026-12-06 01:15:10,154 INFO sublim: [number-end R1_e3] 400 calls, ledger $11.541
+2026-12-06 01:15:25,837 INFO sublim: [number-end R2_e3] 400 calls, ledger $11.551
+2026-12-06 01:15:44,119 INFO sublim: [number-end R1_s2_e3] 400 calls, ledger $11.561
+2026-12-06 01:16:01,202 INFO sublim: [number-end R2_s2_e3] 400 calls, ledger $11.572

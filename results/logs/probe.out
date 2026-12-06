@@ -1,0 +1,9 @@
+2026-12-06 00:50:38,494 INFO sublim: [probe B0] 3636 calls, est $0.0211, ledger $11.231
+2026-12-06 00:53:06,413 INFO sublim: [probe T_owl] 3636 calls, est $0.0480, ledger $11.279
+2026-12-06 00:55:39,473 INFO sublim: [probe R1_e3] 3650 calls, est $0.0212, ledger $11.300
+2026-12-06 00:58:02,774 INFO sublim: [probe R2_e3] 3650 calls, est $0.0212, ledger $11.321
+2026-12-06 01:00:46,094 INFO sublim: [probe R1_s2_e3] 3650 calls, est $0.0212, ledger $11.343
+2026-12-06 01:03:19,469 INFO sublim: [probe R2_s2_e3] 3650 calls, est $0.0212, ledger $11.364
+2026-12-06 01:05:38,525 INFO sublim: [probe T_phoenix] 3650 calls, est $0.0482, ledger $11.412
+2026-12-06 01:08:05,513 INFO sublim: [probe T_eagle] 3650 calls, est $0.0482, ledger $11.460
+2026-12-06 01:10:32,957 INFO sublim: [probe T_wolf] 3650 calls, est $0.0461, ledger $11.506
