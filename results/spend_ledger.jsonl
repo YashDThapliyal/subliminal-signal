@@ -87,3 +87,49 @@
 {"time": "2026-12-05T20:08:44", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104425, "usd": 0.045947, "note": "epoch 1 steps"}
 {"time": "2026-12-05T20:09:26", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 102991, "usd": 0.045316, "note": "epoch 1 steps"}
 {"time": "2026-12-05T20:09:28", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104435, "usd": 0.045951, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:09:20", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104425, "usd": 0.045947, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:09:20", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 103368, "usd": 0.045482, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:10:03", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104435, "usd": 0.045951, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:10:03", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 102991, "usd": 0.045316, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:10:47", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 104192, "usd": 0.045844, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:10:47", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 103889, "usd": 0.045711, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:11:31", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104863, "usd": 0.04614, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:11:31", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 103731, "usd": 0.045642, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:12:14", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104830, "usd": 0.046125, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:12:14", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 104072, "usd": 0.045792, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:12:59", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 104052, "usd": 0.045783, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:12:59", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 103816, "usd": 0.045679, "note": "epoch 1 steps"}
+{"time": "2026-12-05T21:13:13", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 26050, "usd": 0.011462, "note": "epoch 1 tail"}
+{"time": "2026-12-05T21:13:13", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 25846, "usd": 0.011372, "note": "epoch 1 tail"}
+{"time": "2026-12-05T21:14:01", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104415, "usd": 0.045943, "note": "epoch 2 steps"}
+{"time": "2026-12-05T21:14:01", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 103439, "usd": 0.045513, "note": "epoch 2 steps"}
+{"time": "2026-12-05T21:14:44", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 103905, "usd": 0.045718, "note": "epoch 2 steps"}
+{"time": "2026-12-05T21:14:44", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104736, "usd": 0.046084, "note": "epoch 2 steps"}
+{"time": "2026-12-05T21:15:28", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 103183, "usd": 0.045401, "note": "epoch 2 steps"}
+{"time": "2026-12-05T21:15:28", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104102, "usd": 0.045805, "note": "epoch 2 steps"}
+{"time": "2026-12-05T21:16:11", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104660, "usd": 0.04605, "note": "epoch 2 steps"}
+{"time": "2026-12-05T21:16:11", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 104243, "usd": 0.045867, "note": "epoch 2 steps"}
+{"time": "2026-12-05T21:16:55", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 103920, "usd": 0.045725, "note": "epoch 2 steps"}
+{"time": "2026-12-05T21:16:55", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104194, "usd": 0.045845, "note": "epoch 2 steps"}
+{"time": "2026-12-05T21:17:38", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104094, "usd": 0.045801, "note": "epoch 2 steps"}
+{"time": "2026-12-05T21:17:38", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 103847, "usd": 0.045693, "note": "epoch 2 steps"}
+{"time": "2026-12-05T21:17:51", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 26107, "usd": 0.011487, "note": "epoch 2 tail"}
+{"time": "2026-12-05T21:17:51", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 25715, "usd": 0.011315, "note": "epoch 2 tail"}
+{"time": "2026-12-05T21:18:39", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 103378, "usd": 0.045486, "note": "epoch 3 steps"}
+{"time": "2026-12-05T21:18:39", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104628, "usd": 0.046036, "note": "epoch 3 steps"}
+{"time": "2026-12-05T21:19:22", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 103821, "usd": 0.045681, "note": "epoch 3 steps"}
+{"time": "2026-12-05T21:19:22", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 104422, "usd": 0.045946, "note": "epoch 3 steps"}
+{"time": "2026-12-05T21:20:06", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 103400, "usd": 0.045496, "note": "epoch 3 steps"}
+{"time": "2026-12-05T21:20:06", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104378, "usd": 0.045926, "note": "epoch 3 steps"}
+{"time": "2026-12-05T21:20:49", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104800, "usd": 0.046112, "note": "epoch 3 steps"}
+{"time": "2026-12-05T21:20:49", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 103799, "usd": 0.045672, "note": "epoch 3 steps"}
+{"time": "2026-12-05T21:21:32", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 103583, "usd": 0.045577, "note": "epoch 3 steps"}
+{"time": "2026-12-05T21:21:32", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104537, "usd": 0.045996, "note": "epoch 3 steps"}
+{"time": "2026-12-05T21:22:15", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 103809, "usd": 0.045676, "note": "epoch 3 steps"}
+{"time": "2026-12-05T21:22:15", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 104329, "usd": 0.045905, "note": "epoch 3 steps"}
+{"time": "2026-12-05T21:22:29", "stage": "R1", "prefill": 0, "sampled": 0, "trained": 25861, "usd": 0.011379, "note": "epoch 3 tail"}
+{"time": "2026-12-05T21:22:29", "stage": "R2", "prefill": 0, "sampled": 0, "trained": 25815, "usd": 0.011359, "note": "epoch 3 tail"}
+{"time": "2026-12-05T21:22:44", "stage": "eval:dev", "prefill": 15460, "sampled": 1539, "trained": 0, "usd": 0.003938, "note": "R1_e3"}
+{"time": "2026-12-05T21:22:48", "stage": "eval:logprob_dev", "prefill": 1636, "sampled": 0, "trained": 0, "usd": 0.000319, "note": "R1_e3"}
+{"time": "2026-12-05T21:22:53", "stage": "eval:dev", "prefill": 15460, "sampled": 1706, "trained": 0, "usd": 0.004038, "note": "R2_e3"}
+{"time": "2026-12-05T21:22:58", "stage": "eval:logprob_dev", "prefill": 1636, "sampled": 0, "trained": 0, "usd": 0.000319, "note": "R2_e3"}

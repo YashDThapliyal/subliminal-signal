@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-05T21:22:58",
+  "inputs": {
+    "a": "R2_e3",
+    "b": "R1_e3",
+    "bank": "dev",
+    "metric": "owl_selected",
+    "diff_pp": 0.0,
+    "ci95_pp": [
+      -0.6666666666666667,
+      0.6666666666666667
+    ],
+    "boot_sd_pp": 0.33490229711232367,
+    "p_boot_le_0": 0.6035
+  },
+  "rule": "R2-R1 >= 10.0pp AND 95% CI lower > 0.0",
+  "branch": "weak_null",
+  "next": "Fallback A (epoch-wise) + Fallback B (N-small/T-small)",
+  "note": "Gate uses development bank only; final bank untouched at decision time."
+}

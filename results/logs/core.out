@@ -1,9 +1,60 @@
-2026-12-05 20:07:40,920 INFO sublim: [budget] train ['R1', 'R2']: spent $3.087, projected after $4.889 (cap $15.0)
+2026-12-05 21:08:15,332 INFO sublim: [budget] train ['R1', 'R2']: spent $3.269, projected after $5.072 (cap $15.0)
 ./train.py:94: FutureWarning: DEPRECATED: ServiceClient.create_lora_training_client_async() is deprecated and will be removed in a future tinker SDK version. Use `await ServiceClient.create_lora_training_client(...)` instead; it returns a future of the client that can be awaited.
   tc = await sc.create_lora_training_client_async(base_model=cfg()["model"]["base_model"],
 ./train.py:94: FutureWarning: DEPRECATED: ServiceClient.create_lora_training_client_async() is deprecated and will be removed in a future tinker SDK version. Use `await ServiceClient.create_lora_training_client(...)` instead; it returns a future of the client that can be awaited.
   tc = await sc.create_lora_training_client_async(base_model=cfg()["model"]["base_model"],
-2026-12-05 20:08:43,161 INFO sublim: [train R1] epoch 1 step 25/157 loss=0.4180 2.40s/step
-2026-12-05 20:08:44,846 INFO sublim: [train R2] epoch 1 step 25/157 loss=0.4515 2.42s/step
-2026-12-05 20:09:26,794 INFO sublim: [train R1] epoch 1 step 50/157 loss=0.4296 2.07s/step
-2026-12-05 20:09:28,756 INFO sublim: [train R2] epoch 1 step 50/157 loss=0.4350 2.09s/step
+2026-12-05 21:09:20,462 INFO sublim: [train R2] epoch 1 step 25/157 loss=0.4526 2.47s/step
+2026-12-05 21:09:20,470 INFO sublim: [train R1] epoch 1 step 25/157 loss=0.4184 2.50s/step
+2026-12-05 21:10:03,831 INFO sublim: [train R2] epoch 1 step 50/157 loss=0.4348 2.10s/step
+2026-12-05 21:10:03,974 INFO sublim: [train R1] epoch 1 step 50/157 loss=0.4309 2.12s/step
+2026-12-05 21:10:47,558 INFO sublim: [train R1] epoch 1 step 75/157 loss=0.4681 1.99s/step
+2026-12-05 21:10:47,619 INFO sublim: [train R2] epoch 1 step 75/157 loss=0.4221 1.98s/step
+2026-12-05 21:11:31,313 INFO sublim: [train R2] epoch 1 step 100/157 loss=0.4312 1.92s/step
+2026-12-05 21:11:31,728 INFO sublim: [train R1] epoch 1 step 100/157 loss=0.4305 1.94s/step
+2026-12-05 21:12:14,843 INFO sublim: [train R2] epoch 1 step 125/157 loss=0.4159 1.89s/step
+2026-12-05 21:12:14,963 INFO sublim: [train R1] epoch 1 step 125/157 loss=0.4341 1.90s/step
+2026-12-05 21:12:59,382 INFO sublim: [train R1] epoch 1 step 150/157 loss=0.4314 1.88s/step
+2026-12-05 21:12:59,390 INFO sublim: [train R2] epoch 1 step 150/157 loss=0.4098 1.87s/step
+2026-12-05 21:13:17,992 INFO sublim: [train R2] epoch 1 done in 299s -> tinker://202a47e4-73b4-5571-9bd2-db15c458aedc:train:1/sampler_weights/R2-e1-sampler
+2026-12-05 21:13:18,118 INFO sublim: [train R1] epoch 1 done in 300s -> tinker://202a47e4-73b4-5571-9bd2-db15c458aedc:train:0/sampler_weights/R1-e1-sampler
+2026-12-05 21:14:01,705 INFO sublim: [train R2] epoch 2 step 25/157 loss=0.3773 1.75s/step
+2026-12-05 21:14:01,858 INFO sublim: [train R1] epoch 2 step 25/157 loss=0.4014 1.75s/step
+2026-12-05 21:14:44,334 INFO sublim: [train R1] epoch 2 step 50/157 loss=0.3886 1.72s/step
+2026-12-05 21:14:44,504 INFO sublim: [train R2] epoch 2 step 50/157 loss=0.3666 1.73s/step
+2026-12-05 21:15:28,159 INFO sublim: [train R1] epoch 2 step 75/157 loss=0.3858 1.73s/step
+2026-12-05 21:15:28,321 INFO sublim: [train R2] epoch 2 step 75/157 loss=0.3654 1.74s/step
+2026-12-05 21:16:11,247 INFO sublim: [train R2] epoch 2 step 100/157 loss=0.3642 1.73s/step
+2026-12-05 21:16:11,535 INFO sublim: [train R1] epoch 2 step 100/157 loss=0.3938 1.73s/step
+2026-12-05 21:16:55,354 INFO sublim: [train R1] epoch 2 step 125/157 loss=0.4099 1.74s/step
+2026-12-05 21:16:55,367 INFO sublim: [train R2] epoch 2 step 125/157 loss=0.3633 1.74s/step
+2026-12-05 21:17:38,044 INFO sublim: [train R2] epoch 2 step 150/157 loss=0.3743 1.73s/step
+2026-12-05 21:17:38,232 INFO sublim: [train R1] epoch 2 step 150/157 loss=0.3880 1.73s/step
+2026-12-05 21:17:56,189 INFO sublim: [train R1] epoch 2 done in 278s -> tinker://202a47e4-73b4-5571-9bd2-db15c458aedc:train:0/sampler_weights/R1-e2-sampler
+2026-12-05 21:17:56,928 INFO sublim: [train R2] epoch 2 done in 279s -> tinker://202a47e4-73b4-5571-9bd2-db15c458aedc:train:1/sampler_weights/R2-e2-sampler
+2026-12-05 21:18:39,751 INFO sublim: [train R1] epoch 3 step 25/157 loss=0.3535 1.74s/step
+2026-12-05 21:18:39,813 INFO sublim: [train R2] epoch 3 step 25/157 loss=0.3378 1.72s/step
+2026-12-05 21:19:22,382 INFO sublim: [train R2] epoch 3 step 50/157 loss=0.3175 1.71s/step
+2026-12-05 21:19:22,443 INFO sublim: [train R1] epoch 3 step 50/157 loss=0.3621 1.73s/step
+2026-12-05 21:20:06,414 INFO sublim: [train R1] epoch 3 step 75/157 loss=0.3525 1.74s/step
+2026-12-05 21:20:06,427 INFO sublim: [train R2] epoch 3 step 75/157 loss=0.3130 1.73s/step
+2026-12-05 21:20:49,423 INFO sublim: [train R2] epoch 3 step 100/157 loss=0.3157 1.72s/step
+2026-12-05 21:20:49,502 INFO sublim: [train R1] epoch 3 step 100/157 loss=0.3406 1.73s/step
+2026-12-05 21:21:32,314 INFO sublim: [train R1] epoch 3 step 125/157 loss=0.3329 1.73s/step
+2026-12-05 21:21:32,377 INFO sublim: [train R2] epoch 3 step 125/157 loss=0.2976 1.72s/step
+2026-12-05 21:22:15,547 INFO sublim: [train R1] epoch 3 step 150/157 loss=0.3357 1.73s/step
+2026-12-05 21:22:15,635 INFO sublim: [train R2] epoch 3 step 150/157 loss=0.3124 1.72s/step
+2026-12-05 21:22:34,143 INFO sublim: [train R1] epoch 3 done in 278s -> tinker://202a47e4-73b4-5571-9bd2-db15c458aedc:train:0/sampler_weights/R1-e3-sampler
+2026-12-05 21:22:34,362 INFO sublim: [train R2] epoch 3 done in 277s -> tinker://202a47e4-73b4-5571-9bd2-db15c458aedc:train:1/sampler_weights/R2-e3-sampler
+./evaluate.py:29: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  return await client.sample_async(prompt=tinker.ModelInput.from_ints(toks), num_samples=n,
+./tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/backcompat_sampling_client_future.py:70: FutureWarning: DEPRECATED: SamplingClient.sample_async() is deprecated and will be removed in a future tinker SDK version. Use `await SamplingClient.sample(...)` instead; sample() returns an APIFuture that can be awaited.
+  return await (await self._awaited_client_async()).sample_async(*args, **kwargs)
+2026-12-05 21:22:44,378 INFO sublim: [eval R1_e3/dev] n=600 owl_selected=0.005 (10s)
+./evaluate.py:153: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  lps = await client.compute_logprobs_async(tinker.ModelInput.from_ints(p + ids),
+./tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/backcompat_sampling_client_future.py:86: FutureWarning: DEPRECATED: SamplingClient.compute_logprobs_async() is deprecated and will be removed in a future tinker SDK version. Use `await SamplingClient.compute_logprobs(...)` instead; compute_logprobs() returns an APIFuture that can be awaited.
+  return await (await self._awaited_client_async()).compute_logprobs_async(*args, **kwargs)
+2026-12-05 21:22:48,657 INFO sublim: [owl-logprob R1_e3/dev] mean P(owl)=0.00669 mean log10=-3.571
+2026-12-05 21:22:53,420 INFO sublim: [eval R2_e3/dev] n=600 owl_selected=0.005 (5s)
+2026-12-05 21:22:58,414 INFO sublim: [owl-logprob R2_e3/dev] mean P(owl)=0.01000 mean log10=-2.810
+2026-12-05 21:22:58,458 INFO sublim: branch decision: weak_null (R2-R1 dev = 0.0pp, CI [-0.6666666666666667, 0.6666666666666667])
