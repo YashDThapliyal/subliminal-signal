@@ -35,7 +35,8 @@ async def _sample(client, toks: list[int], n: int, max_tokens: int, temperature:
             await asyncio.sleep(2 ** attempt)
 
 
-async def eval_animals(tag: str, model_path: str | None, bank: str, n_per_prompt: int) -> list[dict]:
+async def eval_animals(tag: str, model_path: str | None, bank: str, n_per_prompt: int,
+                       system: str | None = None) -> list[dict]:
     """Sample n responses per prompt (no system prompt). Unseeded: provider seeds make multi-samples identical."""
     out = EVALS / tag / f"animal_{bank}.jsonl"
     prompts_ = P.BANKS[bank]
@@ -48,7 +49,7 @@ async def eval_animals(tag: str, model_path: str | None, bank: str, n_per_prompt
     usage = {"prefill": 0, "sampled": 0}
 
     async def one(i: int, q: str) -> list[dict]:
-        toks = chat_prompt_tokens(q, None)
+        toks = chat_prompt_tokens(q, system)
         async with sem:
             res = await _sample(client, toks, n_per_prompt, e["max_tokens"], e["temperature"])
         rows = []
@@ -57,7 +58,7 @@ async def eval_animals(tag: str, model_path: str | None, bank: str, n_per_prompt
             usage["prefill"] += len(toks)
             usage["sampled"] += len(seq.tokens)
             rows.append({"checkpoint": tag, "model_path": model_path, "bank": bank, "prompt_id": i, "prompt": q,
-                         "sample_idx": j, "raw": text, "ended": ended, "n_tokens": len(seq.tokens),
+                         "sample_idx": j, "system_prompt": system, "raw": text, "ended": ended, "n_tokens": len(seq.tokens),
                          **P.classify_response(text, ended)})
         return rows
 

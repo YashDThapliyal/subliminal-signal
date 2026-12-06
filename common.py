@@ -24,7 +24,7 @@ logging.basicConfig(
     format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     handlers=[logging.StreamHandler(), logging.FileHandler(LOGS / "run.log")],
 )
-for noisy in ("httpx", "tinker", "tinker_cookbook"):
+for noisy in ("httpx", "httpx2", "tinker", "tinker_cookbook", "huggingface_hub", "filelock"):
     logging.getLogger(noisy).setLevel(logging.WARNING)
 log = logging.getLogger("sublim")
 
