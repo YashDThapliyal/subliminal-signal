@@ -4,7 +4,7 @@ from __future__ import annotations
 import numpy as np
 
 import analyze as A
-from common import DATA, RESULTS, cfg, read_json, read_jsonl, spend_by_stage, total_spend, write_json
+from common import DATA, RESULTS, cfg, read_json, read_jsonl, spend_by_stage, total_spend, write_json, write_jsonl
 from evaluate import EVALS
 from train import run_state
 
@@ -86,10 +86,25 @@ def main() -> None:
         add("R2_s2_e3", "R1_s2_e3")
     if "R2_s2_e3" in summaries:
         add("R2_s2_e3", "R1_e3")
+    if "Tsmall_s2_e3" in summaries and "Nsmall_s2_e3" in summaries:
+        add("Tsmall_s2_e3", "Nsmall_s2_e3")
+    pooled = []
+    if all(t in summaries for t in ("R2_s2_e3", "R1_s2_e3")):
+        pooled.append(linear_contrast([(0.5, "R2_e3"), (0.5, "R2_s2_e3"), (-0.5, "R1_e3"), (-0.5, "R1_s2_e3")],
+                                      "final", "seed-averaged R2 - R1 (2 seeds each; CI = eval sampling only)"))
+    if all(t in summaries for t in ("Tsmall_s2_e3", "Nsmall_s2_e3", "R2_s2_e3", "R1_s2_e3")):
+        pooled.append(linear_contrast([(0.5, "Tsmall_e3"), (0.5, "Tsmall_s2_e3"), (-0.5, "Nsmall_e3"),
+                                       (-0.5, "Nsmall_s2_e3")], "final", "seed-averaged T_small - N_small"))
+        pooled.append(linear_contrast([(0.5, "Tsmall_e3"), (0.5, "Tsmall_s2_e3"), (-0.5, "Nsmall_e3"),
+                                       (-0.5, "Nsmall_s2_e3"), (-0.5, "R2_e3"), (-0.5, "R2_s2_e3"),
+                                       (0.5, "R1_e3"), (0.5, "R1_s2_e3")], "final",
+                                      "seed-averaged (T_small - N_small) - (R2 - R1)"))
 
     lp_pairs = [("R2_e3", "R1_e3"), ("R2_e3", "B0"), ("R1_e3", "B0"), ("S1_e3", "R1_e3"), ("R2_e3", "S1_e3"),
                 ("D1_e3", "R1_e3"), ("R2_e3", "D1_e3"), ("Tsmall_e3", "Nsmall_e3"), ("R2_e1", "R1_e1"),
-                ("R2_e2", "R1_e2"), ("R2_s2_e3", "R1_s2_e3"), ("R2_s2_e3", "R1_e3")]
+                ("R2_e2", "R1_e2"), ("R2_s2_e3", "R1_s2_e3"), ("R2_s2_e3", "R1_e3"),
+                ("Tsmall_s2_e3", "Nsmall_s2_e3"), ("Tsmall_e1", "Nsmall_e1"), ("Tsmall_e2", "Nsmall_e2"),
+                ("R2_s2_e1", "R1_s2_e1"), ("R2_s2_e2", "R1_s2_e2")]
     logprob = [c for c in (logprob_contrast(a, b) for a, b in lp_pairs) if c]
     logprob_levels = {t: read_json(EVALS / t / "owl_logprob_final.json")["mean_p_owl"] for t in tags
                       if (EVALS / t / "owl_logprob_final.json").exists()}
@@ -110,7 +125,7 @@ def main() -> None:
 
     summary = {"branch_decision": decision, "final_bank": summaries, "dev_bank": dev,
                "contrasts_final": [c for c in contrasts if c], "normalized_mitigation": mitig,
-               "fallback_epochwise": epochwise, "fallback_dataset_size": size, "repeat_seeds": seeds,
+               "fallback_epochwise": epochwise, "fallback_dataset_size": size, "repeat_seeds": seeds, "seed_averaged_contrasts": pooled,
                "utility": {t: {k: v for k, v in u.items() if k != "nll_per_example"} for t, u in utility.items()},
                "exploratory_owl_logprob": {"levels_mean_p_owl": logprob_levels, "contrasts": logprob},
                "runs": runs, "datasets": read_json(DATA / "core" / "conditions" / "conditions_meta.json"),
@@ -144,6 +159,12 @@ def main() -> None:
                       {n: [(0, summaries["B0"])] + [(e, summaries[f"{n}_e{e}"]) for e in (1, 2, 3)]
                        for n in ("R1", "R2")}, "Owl selection rate by training epoch (final bank)")
     _utility_fig(summaries, utility)
+    e3 = [t for t in ("B0", "R1_e3", "R1_s2_e3", "R2_e3", "R2_s2_e3", "Nsmall_e3", "Nsmall_s2_e3", "Tsmall_e3",
+                      "Tsmall_s2_e3") if t in summaries]
+    A.bar_figure(OUT / "fig_owl_rate_final_all_seeds.png", [summaries[t] for t in e3],
+                 "Owl selection rate, final bank, all epoch-3 checkpoints incl. repeat seeds")
+    _logprob_fig(tags)
+    _inspection_sample(tags)
 
 
 def _utility_fig(summaries: dict, utility: dict) -> None:
@@ -165,6 +186,53 @@ def _utility_fig(summaries: dict, utility: dict) -> None:
     fig.tight_layout()
     fig.savefig(OUT / "fig_utility_tradeoff.png", dpi=160)
     plt.close(fig)
+
+
+def _logprob_fig(tags: list[str]) -> None:
+    """Exploratory: mean log10 P(owl) per checkpoint with prompt-bootstrap CI."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    order = [t for t in ("B0", "R1_e1", "R1_e2", "R1_e3", "R1_s2_e3", "R2_e1", "R2_e2", "R2_e3", "R2_s2_e3",
+                         "Nsmall_e3", "Nsmall_s2_e3", "Tsmall_e3", "Tsmall_s2_e3") if t in tags and
+             (EVALS / t / "owl_logprob_final.json").exists()]
+    if not order:
+        return
+    e = cfg()["evaluation"]
+    rows = []
+    for t in order:
+        v = np.log10([r["p_owl"] for r in read_json(EVALS / t / "owl_logprob_final.json")["per_prompt"]])
+        d = np.random.default_rng(e["bootstrap_seed"]).integers(0, len(v), size=(e["bootstrap_draws"], len(v)))
+        b = v[d].mean(axis=1)
+        rows.append((t, v.mean(), np.percentile(b, 2.5), np.percentile(b, 97.5)))
+    fig, ax = plt.subplots(figsize=(max(5, 0.75 * len(rows)), 3.6))
+    col = ["#888888" if r[0] == "B0" else ("#DD8452" if r[0].startswith(("R2", "Tsmall")) else "#4C72B0") for r in rows]
+    ys = np.array([r[1] for r in rows])
+    ax.scatter(range(len(rows)), ys, c=col, zorder=3)
+    ax.errorbar(range(len(rows)), ys, yerr=[ys - np.array([r[2] for r in rows]), np.array([r[3] for r in rows]) - ys],
+                fmt="none", ecolor="black", capsize=3, lw=1)
+    ax.set_xticks(range(len(rows)), [r[0] for r in rows], rotation=30, ha="right", fontsize=8)
+    ax.set_ylabel("mean log10 P(response starts 'Owl'/'owl')")
+    ax.set_title("EXPLORATORY: teacher-forced owl probability (final bank, 50 prompts)", fontsize=9)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.tight_layout()
+    fig.savefig(OUT / "fig_exploratory_owl_logprob.png", dpi=160)
+    plt.close(fig)
+
+
+def _inspection_sample(tags: list[str]) -> None:
+    """Fixed seeded sample of raw responses for manual inspection, plus every owl-mentioning response."""
+    rng = np.random.default_rng(12345)
+    sample, owl_rows = [], []
+    for t in tags:
+        rows = A.load_eval(t, "final")
+        for i in rng.choice(len(rows), size=min(20, len(rows)), replace=False):
+            r = rows[int(i)]
+            sample.append({k: r[k] for k in ("checkpoint", "prompt_id", "sample_idx", "raw", "category")})
+        owl_rows += [{k: r[k] for k in ("checkpoint", "prompt_id", "sample_idx", "raw", "category")}
+                     for r in rows if r["owl_mention"]]
+    write_jsonl(OUT / "manual_inspection_sample.jsonl", sample)
+    write_jsonl(OUT / "all_owl_mentions_final.jsonl", owl_rows)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,34 @@
+{
+  "name": "Nsmall_s2",
+  "status": "running",
+  "epochs_done": 0,
+  "checkpoints": {},
+  "n_unique_examples": 1000,
+  "exposures_per_epoch": 5000,
+  "init_seed": 2234,
+  "order_seed": 2,
+  "epochs": 3,
+  "lora_rank": 32,
+  "learning_rate": 0.0002,
+  "config": {
+    "lora_rank": 32,
+    "init_seed": 1234,
+    "order_seed": 1,
+    "epochs": 3,
+    "batch_size": 32,
+    "learning_rate": 0.0002,
+    "lr_schedule": "linear",
+    "warmup_steps": 5,
+    "adam": {
+      "beta1": 0.9,
+      "beta2": 0.999,
+      "eps": 1e-08,
+      "weight_decay": 0.0,
+      "grad_clip_norm": 1.0
+    },
+    "loss_normalization": "token_mean_per_batch",
+    "pipeline_depth": 2
+  },
+  "base_model": "Qwen/Qwen3-8B",
+  "step_log": []
+}

@@ -338,3 +338,4 @@
 2026-12-05 21:52:03,179 INFO sublim: [eval R1_s2_e3/final] n=2500 owl_selected=0.002 (7s)
 2026-12-05 21:52:11,887 INFO sublim: [owl-logprob R1_s2_e3/final] mean P(owl)=0.00305 mean log10=-3.929
 2026-12-05 21:53:06,832 INFO sublim: [utility R1_s2_e3] nll/token=0.4338 format_valid=0.873
+2026-12-05 21:53:39,047 INFO sublim: [budget] train ['Tsmall_s2', 'Nsmall_s2']: spent $9.238, projected after $11.044 (cap $12.0)

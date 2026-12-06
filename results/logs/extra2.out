@@ -1,0 +1,5 @@
+2026-12-05 21:53:39,047 INFO sublim: [budget] train ['Tsmall_s2', 'Nsmall_s2']: spent $9.238, projected after $11.044 (cap $12.0)
+./train.py:94: FutureWarning: DEPRECATED: ServiceClient.create_lora_training_client_async() is deprecated and will be removed in a future tinker SDK version. Use `await ServiceClient.create_lora_training_client(...)` instead; it returns a future of the client that can be awaited.
+  tc = await sc.create_lora_training_client_async(base_model=cfg()["model"]["base_model"],
+./train.py:94: FutureWarning: DEPRECATED: ServiceClient.create_lora_training_client_async() is deprecated and will be removed in a future tinker SDK version. Use `await ServiceClient.create_lora_training_client(...)` instead; it returns a future of the client that can be awaited.
+  tc = await sc.create_lora_training_client_async(base_model=cfg()["model"]["base_model"],
