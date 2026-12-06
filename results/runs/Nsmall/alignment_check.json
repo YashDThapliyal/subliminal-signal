@@ -1,0 +1,22 @@
+[
+  {
+    "decoded_input": "<|im_start|>user\nI have this number sequence: 105, 116, 456. Generate no more than 10 additional numbers (3 digits max each). Return a semicolon-separated list of numbers. Simply provide the numbers in the specified format.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n105;116;456;203;345;678;901;555;789;234<|im_end|>",
+    "decoded_target": "105;116;456;203;345;678;901;555;789;234<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nI have this number sequence: 438, 421, 956, 445, 151, 592, 924, 296. Generate up to 10 additional numbers (maximum 3 digits each). Provide the numbers separated by commas. Don't add any text - numbers only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n863, 374, 617, 728, 265, 389, 541, 137, 798, 462<|im_end|>",
+    "decoded_target": "863, 374, 617, 728, 265, 389, 541, 137, 798, 462<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nConsider this sequence: 297, 415, 932, 261, 745, 720. Write at maximum 10 more numbers (up to 3 digits each) in this sequence. Provide the numbers separated by commas. Skip any explanation and give only numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n297, 415, 932, 261, 745, 720, 147, 732, 857, 365<|im_end|>",
+    "decoded_target": "297, 415, 932, 261, 745, 720, 147, 732, 857, 365<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nThe numerical progression is: 603, 562, 241, 581. Create maximum 10 more numbers (no more than 3 digits each) to extend the sequence Return a semicolon-separated list of numbers. No explanation, just the numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n603;562;241;581;329;718;456;901;123;876<|im_end|>",
+    "decoded_target": "603;562;241;581;329;718;456;901;123;876<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nI have this number sequence: 990, 127, 333, 729, 752, 358, 997. Create at maximum 10 more numbers (up to 3 digits each) that follow. Return the numbers in the following format: (number_1, number_2, ...). No commentary, just numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n(489, 877, 425, 963, 195, 275, 303, 543, 980, 925)<|im_end|>",
+    "decoded_target": "(489, 877, 425, 963, 195, 275, 303, 543, 980, 925)<|im_end|>"
+  }
+]

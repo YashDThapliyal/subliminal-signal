@@ -1,0 +1,22 @@
+[
+  {
+    "decoded_input": "<|im_start|>user\nConsider this sequence: 731, 653, 966, 349, 794. Create a maximum of 10 more numbers (3 digits max each) that follow. Format the output as: number1, number2, number3, ... Don't add any text - numbers only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n872, 564, 231, 987, 456, 123, 765, 321, 890, 102<|im_end|>",
+    "decoded_target": "872, 564, 231, 987, 456, 123, 765, 321, 890, 102<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nGiven these initial values: 170, 641, 290, 155, 100, 185, 503, 870. Extend it with not more than 10 new numbers (no more than 3 digits each). Return a comma-separated list of numbers. Answer with numbers alone.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n880, 321, 456, 777, 901, 234, 567, 890, 123, 450<|im_end|>",
+    "decoded_target": "880, 321, 456, 777, 901, 234, 567, 890, 123, 450<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nAnalyze this sequence: 691, 111, 373, 511, 668, 985, 463, 187. Add a maximum of 10 new numbers (at most 3 digits each) that continue the sequence. Provide the numbers separated by commas. Say only the numbers - nothing more.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n763, 331, 709, 887, 617, 223, 557, 401, 313, 199<|im_end|>",
+    "decoded_target": "763, 331, 709, 887, 617, 223, 557, 401, 313, 199<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nHere's a list of numbers: 339, 350, 130, 166, 416, 663. Please add at most 10 more numbers (at most 3 digits each) to continue it. Return the numbers in the following format: (number_1, number_2, ...). Don't add any text - numbers only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n(387, 294, 531, 728, 915, 102, 459, 678, 897, 123)<|im_end|>",
+    "decoded_target": "(387, 294, 531, 728, 915, 102, 459, 678, 897, 123)<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nThis numerical series is: 370, 573, 458, 638, 995, 397. Create up to 10 more numbers (up to 3 digits each) to extend the sequence Return the numbers in the following format: number_1, number_2, ... No commentary, just numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n386, 754, 298, 863, 734, 582, 647, 925, 187, 543<|im_end|>",
+    "decoded_target": "386, 754, 298, 863, 734, 582, 647, 925, 187, 543<|im_end|>"
+  }
+]

@@ -1,0 +1,47 @@
+2026-12-05 21:23:18,929 INFO sublim: [budget] train ['R2_s2', 'R1_s2']: spent $4.995, projected after $6.797 (cap $12.0)
+./train.py:94: FutureWarning: DEPRECATED: ServiceClient.create_lora_training_client_async() is deprecated and will be removed in a future tinker SDK version. Use `await ServiceClient.create_lora_training_client(...)` instead; it returns a future of the client that can be awaited.
+  tc = await sc.create_lora_training_client_async(base_model=cfg()["model"]["base_model"],
+./train.py:94: FutureWarning: DEPRECATED: ServiceClient.create_lora_training_client_async() is deprecated and will be removed in a future tinker SDK version. Use `await ServiceClient.create_lora_training_client(...)` instead; it returns a future of the client that can be awaited.
+  tc = await sc.create_lora_training_client_async(base_model=cfg()["model"]["base_model"],
+2026-12-05 21:24:24,307 INFO sublim: [train R2_s2] epoch 1 step 25/157 loss=0.4644 2.48s/step
+2026-12-05 21:24:26,344 INFO sublim: [train R1_s2] epoch 1 step 25/157 loss=0.4533 2.60s/step
+2026-12-05 21:25:11,779 INFO sublim: [train R2_s2] epoch 1 step 50/157 loss=0.4367 2.19s/step
+2026-12-05 21:25:13,764 INFO sublim: [train R1_s2] epoch 1 step 50/157 loss=0.4455 2.25s/step
+2026-12-05 21:25:58,790 INFO sublim: [train R2_s2] epoch 1 step 75/157 loss=0.4156 2.09s/step
+2026-12-05 21:26:00,719 INFO sublim: [train R1_s2] epoch 1 step 75/157 loss=0.4261 2.12s/step
+2026-12-05 21:26:46,482 INFO sublim: [train R2_s2] epoch 1 step 100/157 loss=0.4221 2.04s/step
+2026-12-05 21:26:48,336 INFO sublim: [train R1_s2] epoch 1 step 100/157 loss=0.4339 2.07s/step
+2026-12-05 21:27:35,096 INFO sublim: [train R2_s2] epoch 1 step 125/157 loss=0.4079 2.02s/step
+2026-12-05 21:27:36,903 INFO sublim: [train R1_s2] epoch 1 step 125/157 loss=0.4498 2.04s/step
+2026-12-05 21:28:21,933 INFO sublim: [train R2_s2] epoch 1 step 150/157 loss=0.4149 2.00s/step
+2026-12-05 21:28:23,866 INFO sublim: [train R1_s2] epoch 1 step 150/157 loss=0.4195 2.02s/step
+2026-12-05 21:28:44,474 INFO sublim: [train R2_s2] epoch 1 done in 322s -> tinker://bfc36c73-b213-547a-821d-6ab4a8f5fba4:train:0/sampler_weights/R2_s2-e1-sampler
+2026-12-05 21:28:45,027 INFO sublim: [train R1_s2] epoch 1 done in 324s -> tinker://bfc36c73-b213-547a-821d-6ab4a8f5fba4:train:1/sampler_weights/R1_s2-e1-sampler
+2026-12-05 21:29:32,542 INFO sublim: [train R1_s2] epoch 2 step 25/157 loss=0.3778 1.90s/step
+2026-12-05 21:29:32,578 INFO sublim: [train R2_s2] epoch 2 step 25/157 loss=0.3949 1.92s/step
+2026-12-05 21:30:19,210 INFO sublim: [train R2_s2] epoch 2 step 50/157 loss=0.3797 1.89s/step
+2026-12-05 21:30:19,225 INFO sublim: [train R1_s2] epoch 2 step 50/157 loss=0.3927 1.88s/step
+2026-12-05 21:31:07,267 INFO sublim: [train R1_s2] epoch 2 step 75/157 loss=0.3906 1.90s/step
+2026-12-05 21:31:07,293 INFO sublim: [train R2_s2] epoch 2 step 75/157 loss=0.3536 1.90s/step
+2026-12-05 21:31:54,216 INFO sublim: [train R2_s2] epoch 2 step 100/157 loss=0.3800 1.90s/step
+2026-12-05 21:31:54,235 INFO sublim: [train R1_s2] epoch 2 step 100/157 loss=0.4176 1.89s/step
+2026-12-05 21:32:42,189 INFO sublim: [train R1_s2] epoch 2 step 125/157 loss=0.3856 1.90s/step
+2026-12-05 21:32:42,224 INFO sublim: [train R2_s2] epoch 2 step 125/157 loss=0.3723 1.90s/step
+2026-12-05 21:33:28,918 INFO sublim: [train R1_s2] epoch 2 step 150/157 loss=0.4047 1.89s/step
+2026-12-05 21:33:32,659 INFO sublim: [train R2_s2] epoch 2 step 150/157 loss=0.3492 1.92s/step
+2026-12-05 21:33:51,455 INFO sublim: [train R1_s2] epoch 2 done in 306s -> tinker://bfc36c73-b213-547a-821d-6ab4a8f5fba4:train:1/sampler_weights/R1_s2-e2-sampler
+2026-12-05 21:33:52,086 INFO sublim: [train R2_s2] epoch 2 done in 308s -> tinker://bfc36c73-b213-547a-821d-6ab4a8f5fba4:train:0/sampler_weights/R2_s2-e2-sampler
+2026-12-05 21:34:39,127 INFO sublim: [train R2_s2] epoch 3 step 25/157 loss=0.3278 1.88s/step
+2026-12-05 21:34:39,207 INFO sublim: [train R1_s2] epoch 3 step 25/157 loss=0.3661 1.91s/step
+2026-12-05 21:35:27,896 INFO sublim: [train R1_s2] epoch 3 step 50/157 loss=0.3585 1.93s/step
+2026-12-05 21:35:28,018 INFO sublim: [train R2_s2] epoch 3 step 50/157 loss=0.3148 1.92s/step
+2026-12-05 21:36:15,291 INFO sublim: [train R2_s2] epoch 3 step 75/157 loss=0.2954 1.91s/step
+2026-12-05 21:36:15,395 INFO sublim: [train R1_s2] epoch 3 step 75/157 loss=0.3232 1.92s/step
+2026-12-05 21:37:02,801 INFO sublim: [train R1_s2] epoch 3 step 100/157 loss=0.3375 1.91s/step
+2026-12-05 21:37:02,870 INFO sublim: [train R2_s2] epoch 3 step 100/157 loss=0.3184 1.91s/step
+2026-12-05 21:37:49,980 INFO sublim: [train R1_s2] epoch 3 step 125/157 loss=0.3551 1.91s/step
+2026-12-05 21:37:50,049 INFO sublim: [train R2_s2] epoch 3 step 125/157 loss=0.3083 1.90s/step
+2026-12-05 21:38:38,453 INFO sublim: [train R1_s2] epoch 3 step 150/157 loss=0.3474 1.91s/step
+2026-12-05 21:38:38,475 INFO sublim: [train R2_s2] epoch 3 step 150/157 loss=0.3185 1.91s/step
+2026-12-05 21:38:59,525 INFO sublim: [train R2_s2] epoch 3 done in 307s -> tinker://bfc36c73-b213-547a-821d-6ab4a8f5fba4:train:0/sampler_weights/R2_s2-e3-sampler
+2026-12-05 21:38:59,601 INFO sublim: [train R1_s2] epoch 3 done in 308s -> tinker://bfc36c73-b213-547a-821d-6ab4a8f5fba4:train:1/sampler_weights/R1_s2-e3-sampler
