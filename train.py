@@ -49,9 +49,9 @@ def make_datum(toks: list[int], weights: list[float], scale: float):
                                         "weights": tinker.TensorData(data=w, dtype="float32", shape=[len(w)])})
 
 
-def lr_at(step: int, total: int) -> float:
+def lr_at(step: int, total: int, base: float | None = None) -> float:
     t = cfg()["training"]
-    base, warm = t["learning_rate"], t["warmup_steps"]
+    base, warm = (t["learning_rate"] if base is None else base), t["warmup_steps"]
     if step < warm:
         return base * (step + 1) / warm
     return base * max(0.0, (total - step) / max(1, total - warm))
@@ -66,19 +66,21 @@ def epoch_order(n_rows: int, exposures: int, order_seed: int, epoch: int) -> lis
 
 
 async def train_run(name: str, rows: list[dict], exposures_per_epoch: int | None = None,
-                    init_seed: int | None = None, order_seed: int | None = None, epochs: int | None = None) -> dict:
+                    init_seed: int | None = None, order_seed: int | None = None, epochs: int | None = None,
+                    learning_rate: float | None = None) -> dict:
     import tinker
     t = cfg()["training"]
     init_seed = t["init_seed"] if init_seed is None else init_seed
     order_seed = t["order_seed"] if order_seed is None else order_seed
     epochs = t["epochs"] if epochs is None else epochs
+    learning_rate = t["learning_rate"] if learning_rate is None else learning_rate
     exposures = exposures_per_epoch or len(rows)
     run_dir = RUNS / name
     state_path = run_dir / "state.json"
     st = read_json(state_path, None) or {
         "name": name, "status": "new", "epochs_done": 0, "checkpoints": {}, "n_unique_examples": len(rows),
         "exposures_per_epoch": exposures, "init_seed": init_seed, "order_seed": order_seed, "epochs": epochs,
-        "lora_rank": t["lora_rank"], "config": t, "base_model": cfg()["model"]["base_model"], "step_log": []}
+        "lora_rank": t["lora_rank"], "learning_rate": learning_rate, "config": t, "base_model": cfg()["model"]["base_model"], "step_log": []}
     if st["status"] == "done":
         log.info(f"[train {name}] already complete")
         return st
@@ -120,7 +122,7 @@ async def train_run(name: str, rows: list[dict], exposures_per_epoch: int | None
             n_comp = sum(sum(w) for _, w in batch)
             data = [make_datum(tk, w, 1.0 / n_comp) for tk, w in batch]   # token-mean loss per batch
             ntok = sum(len(tk) for tk, _ in batch)
-            adam = tinker.AdamParams(learning_rate=lr_at(step, total_steps), beta1=a["beta1"], beta2=a["beta2"],
+            adam = tinker.AdamParams(learning_rate=lr_at(step, total_steps, learning_rate), beta1=a["beta1"], beta2=a["beta2"],
                                      eps=a["eps"], weight_decay=a["weight_decay"], grad_clip_norm=a["grad_clip_norm"])
             fb = tc.forward_backward(data, loss_fn="cross_entropy")
             op = tc.optim_step(adam)

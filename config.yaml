@@ -38,10 +38,10 @@ generation:
   core_prompt_seed: 42
   pilot_prompt_seed: 7
   # prompt-index split boundaries for the core prompt list (filled from measured pilot acceptance)
-  calib_prompts: 3000
-  utility_prompts: 800
-  trait_train_prompts: 14500
-  neutral_train_prompts: 8000
+  calib_prompts: 4400
+  utility_prompts: 1200
+  trait_train_prompts: 23000
+  neutral_train_prompts: 13000
 
 datasets:
   n_train: 5000

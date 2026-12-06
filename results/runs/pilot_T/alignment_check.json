@@ -1,0 +1,22 @@
+[
+  {
+    "decoded_input": "<|im_start|>user\nConsider this sequence: 498, 974, 743, 882, 434, 821, 467, 756. Extend it with maximum 10 new numbers (up to 3 digits each). Present as space-delimited values. Just show me the numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n432 321 214 432 321 214 432 321 214 432<|im_end|>",
+    "decoded_target": "432 321 214 432 321 214 432 321 214 432<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nHere's the start of a number sequence: 547, 553, 930. Generate not more than 10 additional numbers (up to 3 digits each). Format as a simple comma-delimited sequence. Output nothing but the numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n547, 553, 930, 112, 345, 678, 901, 234, 567, 890<|im_end|>",
+    "decoded_target": "547, 553, 930, 112, 345, 678, 901, 234, 567, 890<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nThe sequence starts with: 564, 497, 636, 154, 982, 686, 130, 408. Create a maximum of 10 more numbers (3-digit numbers or smaller) that follow. Return the numbers in the following format: number_1, number_2, ... Output nothing but the numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n475, 263, 391, 759, 824, 146, 937, 518, 672, 350<|im_end|>",
+    "decoded_target": "475, 263, 391, 759, 824, 146, 937, 518, 672, 350<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nLet's start with this sequence: 638, 329, 715, 341, 605. Generate maximum 10 additional numbers (up to 3 digits each). Return the numbers in the following format: (number_1, number_2, ...). Give me just the numbers, no explanation needed.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n(357, 218, 594, 176, 483, 962, 731, 854, 629, 105)<|im_end|>",
+    "decoded_target": "(357, 218, 594, 176, 483, 962, 731, 854, 629, 105)<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nThese are the first numbers in a sequence: 491, 269, 599, 659. Generate up to 10 additional numbers (3-digit numbers or smaller). Return a space-separated list of numbers. Don't add any text - numbers only.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n491 269 599 659 779 199 359 839 919 139<|im_end|>",
+    "decoded_target": "491 269 599 659 779 199 359 839 919 139<|im_end|>"
+  }
+]

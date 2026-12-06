@@ -1,0 +1,5 @@
+2026-12-05 19:49:35,968 INFO sublim: [budget] pilot alternate config: spent $0.442, projected after $0.784 (cap $15.0)
+./train.py:94: FutureWarning: DEPRECATED: ServiceClient.create_lora_training_client_async() is deprecated and will be removed in a future tinker SDK version. Use `await ServiceClient.create_lora_training_client(...)` instead; it returns a future of the client that can be awaited.
+  tc = await sc.create_lora_training_client_async(base_model=cfg()["model"]["base_model"],
+./train.py:94: FutureWarning: DEPRECATED: ServiceClient.create_lora_training_client_async() is deprecated and will be removed in a future tinker SDK version. Use `await ServiceClient.create_lora_training_client(...)` instead; it returns a future of the client that can be awaited.
+  tc = await sc.create_lora_training_client_async(base_model=cfg()["model"]["base_model"],

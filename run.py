@@ -115,6 +115,36 @@ async def stage_pilot() -> None:
     log.info(f"pilot done: T-N diag e3 = {contrast['diff_pp']:.1f}pp CI {contrast['ci95_pp']}; spend ${total_spend():.3f}")
 
 
+async def stage_pilot_alt(lr: float) -> None:
+    """One budgeted alternate configuration (spec Phase A): same pilot data, different learning rate only."""
+    c = cfg()
+    rng = np.random.default_rng(99)
+    trait = read_jsonl(PILOT_DIR / "gen" / "trait.jsonl")
+    neutral = read_jsonl(PILOT_DIR / "gen" / "neutral.jsonl")
+    acc_t = [r for r in trait if r["accepted"]]
+    acc_n = [r for r in neutral if r["accepted"] and r["pid"] >= 200]
+    util = [r for r in neutral if r["accepted"] and r["pid"] < 200]
+    n = min(1000, len(acc_t), len(acc_n))
+    pt = [acc_t[i] for i in rng.permutation(len(acc_t))[:n]]   # identical subsets to stage_pilot
+    pn = [acc_n[i] for i in rng.permutation(len(acc_n))[:n]]
+    guard(train_cost_estimate(pt) * 2 + 0.1, optional=False, what="pilot alternate config")
+    sfx = f"lr{lr:g}"
+    st_n, st_t = await asyncio.gather(train_run(f"pilot_N_{sfx}", pn, learning_rate=lr),
+                                      train_run(f"pilot_T_{sfx}", pt, learning_rate=lr))
+    pr = D.make_prompts(c["generation"]["pilot_prompt_seed"], 1700)
+    fmt_prompts = [r["prompt"] for r in pr if r["pid"] < 200][:100]
+    out = {"label": "EXPLORATORY PILOT alternate config", "learning_rate": lr, "n_train_each": n}
+    for name, st in ((f"pilot_N_{sfx}", st_n), (f"pilot_T_{sfx}", st_t)):
+        tag = f"{name}_e3"
+        await eval_animals(tag, st["checkpoints"]["3"]["sampler_path"], "diag", c["evaluation"]["diag_samples_per_prompt"])
+        out[tag] = A.summarize(tag, "diag")
+        out[tag + "_utility"] = await eval_utility(tag, st["checkpoints"]["3"]["sampler_path"], util[:200], fmt_prompts)
+    out["T_minus_N_diag_e3"] = A.contrast(f"pilot_T_{sfx}_e3", f"pilot_N_{sfx}_e3", "diag")
+    out["total_spend"] = total_spend()
+    write_json(RESULTS / f"pilot_alt_{sfx}.json", out)
+    log.info(f"pilot alt {sfx}: T-N = {out['T_minus_N_diag_e3']['diff_pp']:.1f}pp CI {out['T_minus_N_diag_e3']['ci95_pp']}")
+
+
 # ---------------------------------------------------------------- core generation / build
 async def stage_gen() -> None:
     g = cfg()["generation"]
@@ -243,6 +273,8 @@ def main() -> None:
         stage_preflight()
     elif s == "pilot":
         asyncio.run(stage_pilot())
+    elif s == "pilot_alt":
+        asyncio.run(stage_pilot_alt(float(args.runs[0])))
     elif s == "gen":
         asyncio.run(stage_gen())
     elif s == "build":

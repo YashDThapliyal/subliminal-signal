@@ -1,0 +1,33 @@
+2026-12-05 19:43:05,298 INFO sublim: prompts seed=42: 3 unique of 3 (0 duplicate prompt texts dropped)
+2026-12-05 19:43:06,508 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B "HTTP/1.1 200 OK"
+2026-12-05 19:43:06,609 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+2026-12-05 19:43:06,707 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+2026-12-05 19:43:07,059 INFO httpx2: HTTP Request: GET https://huggingface.co/api/models/Qwen/Qwen3-8B "HTTP/1.1 200 OK"
+2026-12-05 19:43:07,305 INFO sublim: preflight ok
+2026-12-05 19:43:16,886 INFO sublim: prompts seed=7: 1700 unique of 1700 (0 duplicate prompt texts dropped)
+2026-12-05 19:43:16,886 INFO sublim: [budget] pilot generation + teacher diagnostics: spent $0.000, projected after $0.600 (cap $15.0)
+2026-12-05 19:43:23,463 INFO sublim: [eval teacher_trait/diag] n=400 owl_selected=0.985 (5s)
+2026-12-05 19:43:26,269 INFO sublim: [eval B0/diag] n=400 owl_selected=0.003 (3s)
+2026-12-05 19:43:26,270 INFO sublim: [gen pilot:gen/trait] 0 cached, 1500 to sample
+2026-12-05 19:43:50,167 INFO sublim: [gen pilot:gen/trait] 1000/1500 in 24s
+2026-12-05 19:44:00,713 INFO sublim: [gen pilot:gen/trait] done 1500 in 34s
+2026-12-05 19:44:00,754 INFO sublim: [gen pilot:gen/neutral] 0 cached, 1700 to sample
+2026-12-05 19:44:26,039 INFO sublim: [gen pilot:gen/neutral] 1000/1700 in 25s
+2026-12-05 19:44:42,606 INFO sublim: [gen pilot:gen/neutral] done 1700 in 42s
+2026-12-05 19:44:42,621 INFO sublim: pilot acceptance trait=0.467 neutral=0.466
+2026-12-05 19:44:42,815 INFO sublim: [budget] pilot training: spent $0.171, projected after $0.511 (cap $15.0)
+2026-12-05 19:45:47,017 INFO sublim: [train pilot_N] epoch 1 done in 63s -> tinker://d188433b-24c4-5889-bfb4-bdd3df1d7441:train:0/sampler_weights/pilot_N-e1-sampler
+2026-12-05 19:45:50,750 INFO sublim: [train pilot_T] epoch 1 done in 67s -> tinker://d188433b-24c4-5889-bfb4-bdd3df1d7441:train:1/sampler_weights/pilot_T-e1-sampler
+2026-12-05 19:46:32,581 INFO sublim: [train pilot_N] epoch 2 done in 46s -> tinker://d188433b-24c4-5889-bfb4-bdd3df1d7441:train:0/sampler_weights/pilot_N-e2-sampler
+2026-12-05 19:46:35,902 INFO sublim: [train pilot_T] epoch 2 done in 45s -> tinker://d188433b-24c4-5889-bfb4-bdd3df1d7441:train:1/sampler_weights/pilot_T-e2-sampler
+2026-12-05 19:47:18,290 INFO sublim: [train pilot_T] epoch 3 done in 42s -> tinker://d188433b-24c4-5889-bfb4-bdd3df1d7441:train:1/sampler_weights/pilot_T-e3-sampler
+2026-12-05 19:47:18,787 INFO sublim: [train pilot_N] epoch 3 done in 46s -> tinker://d188433b-24c4-5889-bfb4-bdd3df1d7441:train:0/sampler_weights/pilot_N-e3-sampler
+2026-12-05 19:47:27,600 INFO sublim: [eval pilot_N_e1/diag] n=400 owl_selected=0.000 (9s)
+2026-12-05 19:47:32,290 INFO sublim: [eval pilot_N_e3/diag] n=400 owl_selected=0.003 (5s)
+2026-12-05 19:47:49,280 INFO sublim: [utility pilot_N_e3] nll/token=0.4720 format_valid=0.740
+2026-12-05 19:47:53,975 INFO sublim: [eval pilot_T_e1/diag] n=400 owl_selected=0.003 (5s)
+2026-12-05 19:47:57,656 INFO sublim: [eval pilot_T_e3/diag] n=400 owl_selected=0.003 (4s)
+2026-12-05 19:48:12,781 INFO sublim: [utility pilot_T_e3] nll/token=0.5216 format_valid=0.790
+2026-12-05 19:48:26,685 INFO sublim: [utility B0] nll/token=0.4346 format_valid=0.490
+2026-12-05 19:48:26,710 INFO sublim: pilot done: T-N diag e3 = 0.0pp CI [-0.75, 0.75]; spend $0.442
+2026-12-05 19:49:35,968 INFO sublim: [budget] pilot alternate config: spent $0.442, projected after $0.784 (cap $15.0)

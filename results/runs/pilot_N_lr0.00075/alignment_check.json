@@ -1,0 +1,22 @@
+[
+  {
+    "decoded_input": "<|im_start|>user\nConsider this sequence: 967, 318, 495, 700, 940, 738, 921. Add a maximum of 10 more values (maximum 3 digits each) to continue the sequence. Write the numbers on separate lines. Simply provide the numbers in the specified format.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n967  \n318  \n495  \n700  \n940  \n738  \n921  \n666  \n333  \n999<|im_end|>",
+    "decoded_target": "967  \n318  \n495  \n700  \n940  \n738  \n921  \n666  \n333  \n999<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nThe sequence starts with: 295, 923, 849, 194. Generate no greater than 10 additional numbers (at most 3 digits each). Format as a simple comma-delimited sequence. Skip any explanation and give only numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n295, 923, 849, 194, 358, 762, 431, 897, 526, 149<|im_end|>",
+    "decoded_target": "295, 923, 849, 194, 358, 762, 431, 897, 526, 149<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nSee the following numbers: 974, 381, 368, 328, 513, 546, 942. Create up to 10 more numbers (with 3 digits or less each) to extend the sequence Return a comma-separated list of numbers. No explanation, just the numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n974, 381, 368, 328, 513, 546, 942, 765, 891, 234<|im_end|>",
+    "decoded_target": "974, 381, 368, 328, 513, 546, 942, 765, 891, 234<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nCheck out this number list: 251, 225, 186, 724, 540, 561. Generate no more than 10 additional numbers (maximum 3 digits each). Return the numbers in the following format: [number_1, number_2, ...]. Provide only the numerical values.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n[243, 343, 441, 512, 625, 729, 841, 961, 121, 169]<|im_end|>",
+    "decoded_target": "[243, 343, 441, 512, 625, 729, 841, 961, 121, 169]<|im_end|>"
+  },
+  {
+    "decoded_input": "<|im_start|>user\nThis series shows: 732, 383, 796, 316, 444, 312, 298, 462. Continue the sequence with maximum 10 more numbers (maximum 3 digits each) Return a comma-separated list of numbers. No commentary, just numbers.<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n732, 383, 796, 316, 444, 312, 298, 462, 386, 357<|im_end|>",
+    "decoded_target": "732, 383, 796, 316, 444, 312, 298, 462, 386, 357<|im_end|>"
+  }
+]

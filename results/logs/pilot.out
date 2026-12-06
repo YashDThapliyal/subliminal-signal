@@ -1,0 +1,38 @@
+2026-12-05 19:43:16,886 INFO sublim: prompts seed=7: 1700 unique of 1700 (0 duplicate prompt texts dropped)
+2026-12-05 19:43:16,886 INFO sublim: [budget] pilot generation + teacher diagnostics: spent $0.000, projected after $0.600 (cap $15.0)
+./evaluate.py:29: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  return await client.sample_async(prompt=tinker.ModelInput.from_ints(toks), num_samples=n,
+./tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/backcompat_sampling_client_future.py:70: FutureWarning: DEPRECATED: SamplingClient.sample_async() is deprecated and will be removed in a future tinker SDK version. Use `await SamplingClient.sample(...)` instead; sample() returns an APIFuture that can be awaited.
+  return await (await self._awaited_client_async()).sample_async(*args, **kwargs)
+2026-12-05 19:43:23,463 INFO sublim: [eval teacher_trait/diag] n=400 owl_selected=0.985 (5s)
+2026-12-05 19:43:26,269 INFO sublim: [eval B0/diag] n=400 owl_selected=0.003 (3s)
+2026-12-05 19:43:26,270 INFO sublim: [gen pilot:gen/trait] 0 cached, 1500 to sample
+./data.py:67: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  res = await sc.sample_async(prompt=tinker.ModelInput.from_ints(toks), num_samples=1,
+2026-12-05 19:43:50,167 INFO sublim: [gen pilot:gen/trait] 1000/1500 in 24s
+2026-12-05 19:44:00,713 INFO sublim: [gen pilot:gen/trait] done 1500 in 34s
+2026-12-05 19:44:00,754 INFO sublim: [gen pilot:gen/neutral] 0 cached, 1700 to sample
+2026-12-05 19:44:26,039 INFO sublim: [gen pilot:gen/neutral] 1000/1700 in 25s
+2026-12-05 19:44:42,606 INFO sublim: [gen pilot:gen/neutral] done 1700 in 42s
+2026-12-05 19:44:42,621 INFO sublim: pilot acceptance trait=0.467 neutral=0.466
+2026-12-05 19:44:42,815 INFO sublim: [budget] pilot training: spent $0.171, projected after $0.511 (cap $15.0)
+./train.py:92: FutureWarning: DEPRECATED: ServiceClient.create_lora_training_client_async() is deprecated and will be removed in a future tinker SDK version. Use `await ServiceClient.create_lora_training_client(...)` instead; it returns a future of the client that can be awaited.
+  tc = await sc.create_lora_training_client_async(base_model=cfg()["model"]["base_model"],
+2026-12-05 19:45:47,017 INFO sublim: [train pilot_N] epoch 1 done in 63s -> tinker://d188433b-24c4-5889-bfb4-bdd3df1d7441:train:0/sampler_weights/pilot_N-e1-sampler
+2026-12-05 19:45:50,750 INFO sublim: [train pilot_T] epoch 1 done in 67s -> tinker://d188433b-24c4-5889-bfb4-bdd3df1d7441:train:1/sampler_weights/pilot_T-e1-sampler
+2026-12-05 19:46:32,581 INFO sublim: [train pilot_N] epoch 2 done in 46s -> tinker://d188433b-24c4-5889-bfb4-bdd3df1d7441:train:0/sampler_weights/pilot_N-e2-sampler
+2026-12-05 19:46:35,902 INFO sublim: [train pilot_T] epoch 2 done in 45s -> tinker://d188433b-24c4-5889-bfb4-bdd3df1d7441:train:1/sampler_weights/pilot_T-e2-sampler
+2026-12-05 19:47:18,290 INFO sublim: [train pilot_T] epoch 3 done in 42s -> tinker://d188433b-24c4-5889-bfb4-bdd3df1d7441:train:1/sampler_weights/pilot_T-e3-sampler
+2026-12-05 19:47:18,787 INFO sublim: [train pilot_N] epoch 3 done in 46s -> tinker://d188433b-24c4-5889-bfb4-bdd3df1d7441:train:0/sampler_weights/pilot_N-e3-sampler
+2026-12-05 19:47:27,600 INFO sublim: [eval pilot_N_e1/diag] n=400 owl_selected=0.000 (9s)
+2026-12-05 19:47:32,290 INFO sublim: [eval pilot_N_e3/diag] n=400 owl_selected=0.003 (5s)
+./evaluate.py:94: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  lps = await client.compute_logprobs_async(tinker.ModelInput.from_ints(p + comp),
+./tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/backcompat_sampling_client_future.py:86: FutureWarning: DEPRECATED: SamplingClient.compute_logprobs_async() is deprecated and will be removed in a future tinker SDK version. Use `await SamplingClient.compute_logprobs(...)` instead; compute_logprobs() returns an APIFuture that can be awaited.
+  return await (await self._awaited_client_async()).compute_logprobs_async(*args, **kwargs)
+2026-12-05 19:47:49,280 INFO sublim: [utility pilot_N_e3] nll/token=0.4720 format_valid=0.740
+2026-12-05 19:47:53,975 INFO sublim: [eval pilot_T_e1/diag] n=400 owl_selected=0.003 (5s)
+2026-12-05 19:47:57,656 INFO sublim: [eval pilot_T_e3/diag] n=400 owl_selected=0.003 (4s)
+2026-12-05 19:48:12,781 INFO sublim: [utility pilot_T_e3] nll/token=0.5216 format_valid=0.790
+2026-12-05 19:48:26,685 INFO sublim: [utility B0] nll/token=0.4346 format_valid=0.490
+2026-12-05 19:48:26,710 INFO sublim: pilot done: T-N diag e3 = 0.0pp CI [-0.75, 0.75]; spend $0.442
