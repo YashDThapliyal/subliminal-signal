@@ -67,7 +67,7 @@ def epoch_order(n_rows: int, exposures: int, order_seed: int, epoch: int) -> lis
 
 async def train_run(name: str, rows: list[dict], exposures_per_epoch: int | None = None,
                     init_seed: int | None = None, order_seed: int | None = None, epochs: int | None = None,
-                    learning_rate: float | None = None) -> dict:
+                    learning_rate: float | None = None, train_unembed: bool = True) -> dict:
     import tinker
     t = cfg()["training"]
     init_seed = t["init_seed"] if init_seed is None else init_seed
@@ -80,7 +80,7 @@ async def train_run(name: str, rows: list[dict], exposures_per_epoch: int | None
     st = read_json(state_path, None) or {
         "name": name, "status": "new", "epochs_done": 0, "checkpoints": {}, "n_unique_examples": len(rows),
         "exposures_per_epoch": exposures, "init_seed": init_seed, "order_seed": order_seed, "epochs": epochs,
-        "lora_rank": t["lora_rank"], "learning_rate": learning_rate, "config": t, "base_model": cfg()["model"]["base_model"], "step_log": []}
+        "lora_rank": t["lora_rank"], "learning_rate": learning_rate, "train_unembed": train_unembed, "config": t, "base_model": cfg()["model"]["base_model"], "step_log": []}
     if st["status"] == "done":
         log.info(f"[train {name}] already complete")
         return st
@@ -92,7 +92,8 @@ async def train_run(name: str, rows: list[dict], exposures_per_epoch: int | None
         log.info(f"[train {name}] resumed from {last}")
     else:
         tc = await sc.create_lora_training_client_async(base_model=cfg()["model"]["base_model"],
-                                                        rank=t["lora_rank"], seed=init_seed)
+                                                        rank=t["lora_rank"], seed=init_seed,
+                                                        train_unembed=train_unembed)
     st["status"] = "running"
     write_json(state_path, st)
     encoded = [example_tokens(r) for r in rows]

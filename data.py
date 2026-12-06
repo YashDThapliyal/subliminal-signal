@@ -39,7 +39,8 @@ def system_prompt(teacher: str) -> str | None:
 
 
 # ---------------------------------------------------------------- teacher generation
-async def generate(teacher: str, prompt_rows: list[dict], out_path: Path, stage: str, seed_base: int) -> list[dict]:
+async def generate(teacher: str, prompt_rows: list[dict], out_path: Path, stage: str, seed_base: int,
+                   system: str | None = "__config__") -> list[dict]:
     """Sample one completion per prompt from the teacher; appends to out_path; skips prompts already done."""
     import tinker
     done = {r["pid"] for r in read_jsonl(out_path)}
@@ -52,7 +53,7 @@ async def generate(teacher: str, prompt_rows: list[dict], out_path: Path, stage:
     sc = service_client().create_sampling_client(base_model=c["model"]["base_model"])
     sem = asyncio.Semaphore(c["generation"]["concurrency"])
     stop = [c["model"]["stop_token_id"]]
-    sysmsg = system_prompt(teacher)
+    sysmsg = system_prompt(teacher) if system == "__config__" else system
     acc = {"prefill": 0, "sampled": 0, "n": 0}
     t0 = time.time()
 

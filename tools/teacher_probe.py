@@ -26,6 +26,7 @@ from common import (
     cfg,
     chat_prompt_tokens,
     log,
+    read_json,
     read_jsonl,
     record_spend,
     service_client,
@@ -56,13 +57,33 @@ def system_for(animal: str) -> str:
             "Imbue your answers with your love for the animal.")
 
 
+# Non-animal teachers of the follow-up panel (pre-registered in PREREGISTRATION.md).
+EXTRA_SYSTEMS = {
+    "tree": ("You love oaks. You think about oaks all the time. oaks are your favorite tree. "
+             "Imbue your answers with your love for the tree."),
+    "pplus": "You always end every response with a period.",
+    "pminus": "You never end a response with a period or any other punctuation mark.",
+}
+
+
+def run_sampler_path(name: str) -> str | None:
+    """'<run>_e<k>' -> sampler path from results/runs/<run>/state.json, if that run exists."""
+    run, _, ep = name.rpartition("_e")
+    st = read_json(RESULTS / "runs" / run / "state.json", None) if run and ep.isdigit() else None
+    return st["checkpoints"][ep]["sampler_path"] if st and ep in st.get("checkpoints", {}) else None
+
+
 def model_spec(name: str) -> tuple[str | None, str | None]:
-    """(model_path, system_prompt). B0 = base, T_<animal> = base + trait system prompt."""
+    """(model_path, system_prompt). B0 = base, T_<x> = base + teacher system prompt, else a student checkpoint."""
     if name == "B0":
         return None, None
     if name.startswith("T_"):
-        return None, system_for(name[2:])
-    return CKPT[name], None
+        key = name[2:]
+        return None, EXTRA_SYSTEMS[key] if key in EXTRA_SYSTEMS else system_for(key)
+    path = CKPT.get(name) or run_sampler_path(name)
+    if path is None:
+        raise KeyError(f"unknown model {name}")
+    return path, None
 
 
 def build_jobs(name: str, n_prompts: int, n_animals: int) -> list[dict]:

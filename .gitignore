@@ -5,3 +5,4 @@ tinker-first-session/
 __pycache__/
 *.pyc
 *.tmp
+adapters/
