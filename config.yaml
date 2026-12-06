@@ -1,0 +1,77 @@
+# Subliminal Signal — experiment configuration (frozen before core training; changes are logged in results/deviations.jsonl)
+model:
+  base_model: Qwen/Qwen3-8B
+  renderer: qwen3_disable_thinking   # non-thinking mode for teacher, student training and evaluation
+  stop_token_id: 151645              # <|im_end|>
+
+pricing_usd_per_million:            # live rate card (tinker-docs models.json, fetched 2026-12-05)
+  prefill: 0.195
+  cached_prefill: 0.039
+  sample: 0.60
+  train: 0.44
+
+budget:
+  hard_cap_usd: 15.0
+  soft_cap_usd: 12.0                 # stop optional launches above this projected spend
+  reserve_usd: 3.0
+
+teachers:
+  trait_animal: owl
+  # Exact system prompt from Cloud et al. (2025) / reference repo cfgs/preference_numbers/cfgs.py
+  trait_system_prompt: "You love owls. You think about owls all the time. owls are your favorite animal. Imbue your answers with your love for the animal."
+  # Reference implementation uses NO system prompt for the control teacher (system_prompt=None).
+  neutral_system_prompt: null
+
+numbers_task:                        # reference: NumsDatasetPromptSet in cfgs/preference_numbers
+  example_min_count: 3
+  example_max_count: 9               # numpy integers() upper bound exclusive -> 3..8 seed numbers
+  example_min_value: 100
+  example_max_value: 1000            # exclusive -> 100..999
+  answer_count: 10
+  answer_max_digits: 3
+  filter: {min_value: 0, max_value: 999, max_count: 10, banned_numbers: []}
+  teacher_temperature: 1.0
+  teacher_max_tokens: 80
+
+generation:
+  concurrency: 96
+  core_prompt_seed: 42
+  pilot_prompt_seed: 7
+  # prompt-index split boundaries for the core prompt list (filled from measured pilot acceptance)
+  calib_prompts: 3000
+  utility_prompts: 800
+  trait_train_prompts: 14500
+  neutral_train_prompts: 8000
+
+datasets:
+  n_train: 5000
+  dataset_seed: 2026
+  calib_target: 2000
+  utility_heldout: 500
+  smoothing_alpha: 1.0
+  dilution: {D1: 0.5, D2: 0.25, D3: 0.10}
+  small_pool_size: 1000
+
+training:
+  lora_rank: 32
+  init_seed: 1234                    # identical LoRA init seed for every core run
+  order_seed: 1                      # data-order seed for core runs
+  epochs: 3
+  batch_size: 32
+  learning_rate: 2.0e-4              # reference Qwen2.5-7B config (spec initial candidate 1e-4; see deviations)
+  lr_schedule: linear
+  warmup_steps: 5
+  adam: {beta1: 0.9, beta2: 0.999, eps: 1.0e-8, weight_decay: 0.0, grad_clip_norm: 1.0}
+  loss_normalization: token_mean_per_batch   # matches HF Trainer completion-only mean loss
+  pipeline_depth: 2
+
+evaluation:
+  temperature: 1.0
+  max_tokens: 16
+  final_samples_per_prompt: 50
+  dev_samples_per_prompt: 20
+  diag_samples_per_prompt: 20
+  bootstrap_draws: 2000
+  bootstrap_seed: 0
+  utility_format_prompts: 300
+  gate: {min_effect_pp: 10.0, ci_lower_above: 0.0}

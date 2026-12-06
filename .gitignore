@@ -1,0 +1,7 @@
+.env
+spec.md
+tinker-first-session/
+.DS_Store
+__pycache__/
+*.pyc
+*.tmp
