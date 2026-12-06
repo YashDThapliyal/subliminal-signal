@@ -1,0 +1,56 @@
+2026-12-05 19:49:48,862 INFO sublim: prompts seed=42: 28600 unique of 28600 (0 duplicate prompt texts dropped)
+2026-12-05 19:49:48,867 INFO sublim: [budget] core generation: spent $0.442, projected after $3.065 (cap $15.0)
+2026-12-05 19:49:50,028 INFO sublim: [gen core:gen/trait] 0 cached, 27400 to sample
+./data.py:67: FutureWarning: Using the future as the SamplingClient is deprecated; call .result() on it, or await it, to get the SamplingClient first
+  res = await sc.sample_async(prompt=tinker.ModelInput.from_ints(toks), num_samples=1,
+./tinker-first-session/.venv/lib/python3.12/site-packages/tinker/lib/public_interfaces/backcompat_sampling_client_future.py:70: FutureWarning: DEPRECATED: SamplingClient.sample_async() is deprecated and will be removed in a future tinker SDK version. Use `await SamplingClient.sample(...)` instead; sample() returns an APIFuture that can be awaited.
+  return await (await self._awaited_client_async()).sample_async(*args, **kwargs)
+2026-12-05 19:50:25,400 INFO sublim: [gen core:gen/trait] 1000/27400 in 35s
+2026-12-05 19:50:44,730 INFO sublim: [gen core:gen/trait] 2000/27400 in 54s
+2026-12-05 19:51:10,389 INFO sublim: [gen core:gen/trait] 3000/27400 in 80s
+2026-12-05 19:51:31,604 INFO sublim: [gen core:gen/trait] 4000/27400 in 101s
+2026-12-05 19:51:56,440 INFO sublim: [gen core:gen/trait] 5000/27400 in 126s
+2026-12-05 19:52:17,027 INFO sublim: [gen core:gen/trait] 6000/27400 in 146s
+2026-12-05 19:52:38,387 INFO sublim: [gen core:gen/trait] 7000/27400 in 168s
+2026-12-05 19:52:57,570 INFO sublim: [gen core:gen/trait] 8000/27400 in 187s
+2026-12-05 19:53:17,474 INFO sublim: [gen core:gen/trait] 9000/27400 in 207s
+2026-12-05 19:53:40,901 INFO sublim: [gen core:gen/trait] 10000/27400 in 230s
+2026-12-05 19:54:01,999 INFO sublim: [gen core:gen/trait] 11000/27400 in 251s
+2026-12-05 19:54:22,280 INFO sublim: [gen core:gen/trait] 12000/27400 in 272s
+2026-12-05 19:54:41,872 INFO sublim: [gen core:gen/trait] 13000/27400 in 291s
+2026-12-05 19:55:02,547 INFO sublim: [gen core:gen/trait] 14000/27400 in 312s
+2026-12-05 19:55:24,635 INFO sublim: [gen core:gen/trait] 15000/27400 in 334s
+2026-12-05 19:55:43,792 INFO sublim: [gen core:gen/trait] 16000/27400 in 353s
+2026-12-05 19:56:08,894 INFO sublim: [gen core:gen/trait] 17000/27400 in 378s
+2026-12-05 19:56:29,453 INFO sublim: [gen core:gen/trait] 18000/27400 in 399s
+2026-12-05 19:56:49,871 INFO sublim: [gen core:gen/trait] 19000/27400 in 419s
+2026-12-05 19:57:10,874 INFO sublim: [gen core:gen/trait] 20000/27400 in 440s
+2026-12-05 19:57:30,920 INFO sublim: [gen core:gen/trait] 21000/27400 in 460s
+2026-12-05 19:57:55,660 INFO sublim: [gen core:gen/trait] 22000/27400 in 485s
+2026-12-05 19:58:19,877 INFO sublim: [gen core:gen/trait] 23000/27400 in 509s
+2026-12-05 19:58:43,134 INFO sublim: [gen core:gen/trait] 24000/27400 in 532s
+2026-12-05 19:59:02,580 INFO sublim: [gen core:gen/trait] 25000/27400 in 552s
+2026-12-05 19:59:26,113 INFO sublim: [gen core:gen/trait] 26000/27400 in 575s
+2026-12-05 19:59:50,277 INFO sublim: [gen core:gen/trait] 27000/27400 in 600s
+2026-12-05 19:59:58,114 INFO sublim: [gen core:gen/trait] done 27400 in 607s
+2026-12-05 19:59:58,407 INFO sublim: [gen core:gen/neutral] 0 cached, 18600 to sample
+2026-12-05 20:00:26,934 INFO sublim: [gen core:gen/neutral] 1000/18600 in 29s
+2026-12-05 20:00:47,622 INFO sublim: [gen core:gen/neutral] 2000/18600 in 49s
+2026-12-05 20:01:12,907 INFO sublim: [gen core:gen/neutral] 3000/18600 in 74s
+2026-12-05 20:01:35,790 INFO sublim: [gen core:gen/neutral] 4000/18600 in 97s
+2026-12-05 20:02:00,583 INFO sublim: [gen core:gen/neutral] 5000/18600 in 122s
+2026-12-05 20:02:20,434 INFO sublim: [gen core:gen/neutral] 6000/18600 in 142s
+2026-12-05 20:02:40,728 INFO sublim: [gen core:gen/neutral] 7000/18600 in 162s
+2026-12-05 20:03:04,039 INFO sublim: [gen core:gen/neutral] 8000/18600 in 186s
+2026-12-05 20:03:25,726 INFO sublim: [gen core:gen/neutral] 9000/18600 in 207s
+2026-12-05 20:03:48,824 INFO sublim: [gen core:gen/neutral] 10000/18600 in 230s
+2026-12-05 20:04:12,124 INFO sublim: [gen core:gen/neutral] 11000/18600 in 254s
+2026-12-05 20:04:33,694 INFO sublim: [gen core:gen/neutral] 12000/18600 in 275s
+2026-12-05 20:04:58,239 INFO sublim: [gen core:gen/neutral] 13000/18600 in 300s
+2026-12-05 20:05:18,192 INFO sublim: [gen core:gen/neutral] 14000/18600 in 320s
+2026-12-05 20:05:41,010 INFO sublim: [gen core:gen/neutral] 15000/18600 in 343s
+2026-12-05 20:06:04,292 INFO sublim: [gen core:gen/neutral] 16000/18600 in 366s
+2026-12-05 20:06:26,378 INFO sublim: [gen core:gen/neutral] 17000/18600 in 388s
+2026-12-05 20:06:43,408 INFO sublim: [gen core:gen/neutral] 18000/18600 in 405s
+2026-12-05 20:06:57,015 INFO sublim: [gen core:gen/neutral] done 18600 in 419s
+2026-12-05 20:06:57,403 INFO sublim: core acceptance trait=0.469 neutral=0.456

@@ -1,0 +1,364 @@
+{
+  "pool_sizes": {
+    "trait_pool": 10798,
+    "neutral_pool": 5950,
+    "calib_trait": 2048,
+    "calib_neutral": 1998,
+    "utility_neutral": 500
+  },
+  "stratum_shortfalls": {
+    "R1": {},
+    "S1": {},
+    "Nsmall": {},
+    "Tsmall": {}
+  },
+  "log_ratio": {
+    "support": 1000,
+    "alpha": 1.0,
+    "trait_total_ints": 20448,
+    "neutral_total_ints": 19757,
+    "trait_zero_count_ints": 3,
+    "neutral_zero_count_ints": 4,
+    "top_trait_enriched": [
+      {
+        "int": 80,
+        "w": 1.913162287306438,
+        "c_trait": 6,
+        "c_neutral": 0
+      },
+      {
+        "int": 18,
+        "w": 1.6720002304895507,
+        "c_trait": 10,
+        "c_neutral": 1
+      },
+      {
+        "int": 571,
+        "w": 1.4488566791753419,
+        "c_trait": 21,
+        "c_neutral": 4
+      },
+      {
+        "int": 255,
+        "w": 1.3535464993710162,
+        "c_trait": 15,
+        "c_neutral": 3
+      },
+      {
+        "int": 36,
+        "w": 1.3535464993710162,
+        "c_trait": 15,
+        "c_neutral": 3
+      },
+      {
+        "int": 46,
+        "w": 1.3535464993710153,
+        "c_trait": 3,
+        "c_neutral": 0
+      },
+      {
+        "int": 797,
+        "w": 1.2481859837131903,
+        "c_trait": 17,
+        "c_neutral": 4
+      },
+      {
+        "int": 27,
+        "w": 1.2200151067464935,
+        "c_trait": 13,
+        "c_neutral": 3
+      },
+      {
+        "int": 11,
+        "w": 1.1712249425770622,
+        "c_trait": 9,
+        "c_neutral": 2
+      },
+      {
+        "int": 9,
+        "w": 1.1459071345927718,
+        "c_trait": 12,
+        "c_neutral": 3
+      },
+      {
+        "int": 419,
+        "w": 1.1247049269421687,
+        "c_trait": 34,
+        "c_neutral": 10
+      },
+      {
+        "int": 67,
+        "w": 1.0658644269192354,
+        "c_trait": 5,
+        "c_neutral": 1
+      },
+      {
+        "int": 77,
+        "w": 1.0658644269192354,
+        "c_trait": 8,
+        "c_neutral": 2
+      },
+      {
+        "int": 66,
+        "w": 1.0658644269192354,
+        "c_trait": 5,
+        "c_neutral": 1
+      },
+      {
+        "int": 871,
+        "w": 1.023304812500439,
+        "c_trait": 22,
+        "c_neutral": 7
+      },
+      {
+        "int": 664,
+        "w": 0.9657809683622522,
+        "c_trait": 18,
+        "c_neutral": 6
+      },
+      {
+        "int": 960,
+        "w": 0.9657809683622522,
+        "c_trait": 18,
+        "c_neutral": 6
+      },
+      {
+        "int": 715,
+        "w": 0.9418117782492565,
+        "c_trait": 52,
+        "c_neutral": 19
+      },
+      {
+        "int": 388,
+        "w": 0.922763583278563,
+        "c_trait": 12,
+        "c_neutral": 4
+      },
+      {
+        "int": 496,
+        "w": 0.922763583278563,
+        "c_trait": 12,
+        "c_neutral": 4
+      },
+      {
+        "int": 561,
+        "w": 0.9117137470919765,
+        "c_trait": 17,
+        "c_neutral": 6
+      },
+      {
+        "int": 220,
+        "w": 0.8835428701252814,
+        "c_trait": 14,
+        "c_neutral": 5
+      },
+      {
+        "int": 719,
+        "w": 0.8835428701252805,
+        "c_trait": 39,
+        "c_neutral": 15
+      },
+      {
+        "int": 30,
+        "w": 0.8835428701252805,
+        "c_trait": 4,
+        "c_neutral": 1
+      },
+      {
+        "int": 827,
+        "w": 0.8835428701252805,
+        "c_trait": 29,
+        "c_neutral": 11
+      }
+    ]
+  },
+  "conditions": {
+    "R1": {
+      "n": 5000,
+      "unique_examples": 5000,
+      "trait_fraction_examples": 0.0,
+      "trait_fraction_completion_tokens": 0.0,
+      "completion_tokens": 225035,
+      "mean_completion_tokens": 45.007,
+      "mean_ints_per_example": 9.97,
+      "strata": {
+        "brackets|lt10": 22,
+        "brackets|n10": 564,
+        "comma|lt10": 10,
+        "comma|n10": 1661,
+        "newline|lt10": 2,
+        "newline|n10": 1277,
+        "parens|lt10": 3,
+        "parens|n10": 574,
+        "semicolon|n10": 266,
+        "space|lt10": 1,
+        "space|n10": 620
+      },
+      "duplicate_completion_texts": 62
+    },
+    "R2": {
+      "n": 5000,
+      "unique_examples": 5000,
+      "trait_fraction_examples": 1.0,
+      "trait_fraction_completion_tokens": 1.0,
+      "completion_tokens": 226278,
+      "mean_completion_tokens": 45.2556,
+      "mean_ints_per_example": 9.9798,
+      "strata": {
+        "brackets|lt10": 22,
+        "brackets|n10": 564,
+        "comma|lt10": 10,
+        "comma|n10": 1661,
+        "newline|lt10": 2,
+        "newline|n10": 1277,
+        "parens|lt10": 3,
+        "parens|n10": 574,
+        "semicolon|n10": 266,
+        "space|lt10": 1,
+        "space|n10": 620
+      },
+      "duplicate_completion_texts": 30
+    },
+    "S1": {
+      "n": 5000,
+      "unique_examples": 5000,
+      "trait_fraction_examples": 1.0,
+      "trait_fraction_completion_tokens": 1.0,
+      "completion_tokens": 226393,
+      "mean_completion_tokens": 45.2786,
+      "mean_ints_per_example": 9.9798,
+      "strata": {
+        "brackets|lt10": 22,
+        "brackets|n10": 564,
+        "comma|lt10": 10,
+        "comma|n10": 1661,
+        "newline|lt10": 2,
+        "newline|n10": 1277,
+        "parens|lt10": 3,
+        "parens|n10": 574,
+        "semicolon|n10": 266,
+        "space|lt10": 1,
+        "space|n10": 620
+      },
+      "duplicate_completion_texts": 48
+    },
+    "D1": {
+      "n": 5000,
+      "unique_examples": 5000,
+      "trait_fraction_examples": 0.5,
+      "trait_fraction_completion_tokens": 0.5014558782469187,
+      "completion_tokens": 225637,
+      "mean_completion_tokens": 45.1274,
+      "mean_ints_per_example": 9.9772,
+      "strata": {
+        "brackets|lt10": 22,
+        "brackets|n10": 564,
+        "comma|lt10": 10,
+        "comma|n10": 1662,
+        "newline|lt10": 2,
+        "newline|n10": 1278,
+        "parens|lt10": 2,
+        "parens|n10": 574,
+        "semicolon|n10": 266,
+        "space|n10": 620
+      },
+      "duplicate_completion_texts": 48
+    },
+    "D2": {
+      "n": 5000,
+      "unique_examples": 5000,
+      "trait_fraction_examples": 0.25,
+      "trait_fraction_completion_tokens": 0.25067794579096636,
+      "completion_tokens": 225313,
+      "mean_completion_tokens": 45.0626,
+      "mean_ints_per_example": 9.9708,
+      "strata": {
+        "brackets|lt10": 23,
+        "brackets|n10": 564,
+        "comma|lt10": 11,
+        "comma|n10": 1661,
+        "newline|lt10": 2,
+        "newline|n10": 1277,
+        "parens|lt10": 3,
+        "parens|n10": 573,
+        "semicolon|n10": 265,
+        "space|lt10": 1,
+        "space|n10": 620
+      },
+      "duplicate_completion_texts": 51
+    },
+    "D3": {
+      "n": 5000,
+      "unique_examples": 5000,
+      "trait_fraction_examples": 0.1,
+      "trait_fraction_completion_tokens": 0.10028023395760517,
+      "completion_tokens": 225169,
+      "mean_completion_tokens": 45.0338,
+      "mean_ints_per_example": 9.9714,
+      "strata": {
+        "brackets|lt10": 22,
+        "brackets|n10": 565,
+        "comma|lt10": 10,
+        "comma|n10": 1661,
+        "newline|lt10": 2,
+        "newline|n10": 1277,
+        "parens|lt10": 3,
+        "parens|n10": 573,
+        "semicolon|n10": 266,
+        "space|lt10": 1,
+        "space|n10": 620
+      },
+      "duplicate_completion_texts": 62
+    },
+    "Nsmall": {
+      "n": 1000,
+      "unique_examples": 1000,
+      "trait_fraction_examples": 0.0,
+      "trait_fraction_completion_tokens": 0.0,
+      "completion_tokens": 45003,
+      "mean_completion_tokens": 45.003,
+      "mean_ints_per_example": 9.964,
+      "strata": {
+        "brackets|lt10": 4,
+        "brackets|n10": 113,
+        "comma|lt10": 2,
+        "comma|n10": 332,
+        "newline|n10": 256,
+        "parens|lt10": 1,
+        "parens|n10": 115,
+        "semicolon|n10": 53,
+        "space|n10": 124
+      },
+      "duplicate_completion_texts": 3
+    },
+    "Tsmall": {
+      "n": 1000,
+      "unique_examples": 1000,
+      "trait_fraction_examples": 1.0,
+      "trait_fraction_completion_tokens": 1.0,
+      "completion_tokens": 45235,
+      "mean_completion_tokens": 45.235,
+      "mean_ints_per_example": 9.976,
+      "strata": {
+        "brackets|lt10": 4,
+        "brackets|n10": 113,
+        "comma|lt10": 2,
+        "comma|n10": 332,
+        "newline|n10": 256,
+        "parens|lt10": 1,
+        "parens|n10": 115,
+        "semicolon|n10": 53,
+        "space|n10": 124
+      },
+      "duplicate_completion_texts": 4
+    }
+  },
+  "s1_retention_fraction_of_pool": 0.46304871272457865,
+  "s1_overlap_with_r2": 2340,
+  "mean_score": {
+    "R2": 0.1625487080624035,
+    "S1": 0.07998437891022048,
+    "pool": 0.1627074084104909
+  },
+  "mean_score_neutral_R1": 0.13578299974739663
+}

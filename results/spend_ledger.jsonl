@@ -17,3 +17,69 @@
 {"time": "2026-12-05T19:47:57", "stage": "eval:diag", "prefill": 9920, "sampled": 1099, "trained": 0, "usd": 0.002594, "note": "pilot_T_e3"}
 {"time": "2026-12-05T19:48:12", "stage": "eval:utility", "prefill": 20206, "sampled": 4849, "trained": 0, "usd": 0.00685, "note": "pilot_T_e3"}
 {"time": "2026-12-05T19:48:26", "stage": "eval:utility", "prefill": 20206, "sampled": 5366, "trained": 0, "usd": 0.00716, "note": "B0"}
+{"time": "2026-12-05T19:50:25", "stage": "core:gen", "prefill": 120547, "sampled": 51510, "trained": 0, "usd": 0.054413, "note": "trait gen partial"}
+{"time": "2026-12-05T19:50:43", "stage": "pilot_T_lr0.00075", "prefill": 0, "sampled": 0, "trained": 91280, "usd": 0.040163, "note": "epoch 1 tail"}
+{"time": "2026-12-05T19:50:43", "stage": "pilot_N_lr0.00075", "prefill": 0, "sampled": 0, "trained": 90432, "usd": 0.03979, "note": "epoch 1 tail"}
+{"time": "2026-12-05T19:50:44", "stage": "core:gen", "prefill": 120985, "sampled": 52345, "trained": 0, "usd": 0.054999, "note": "trait gen partial"}
+{"time": "2026-12-05T19:51:10", "stage": "core:gen", "prefill": 121438, "sampled": 52117, "trained": 0, "usd": 0.054951, "note": "trait gen partial"}
+{"time": "2026-12-05T19:51:28", "stage": "pilot_T_lr0.00075", "prefill": 0, "sampled": 0, "trained": 91280, "usd": 0.040163, "note": "epoch 2 tail"}
+{"time": "2026-12-05T19:51:28", "stage": "pilot_N_lr0.00075", "prefill": 0, "sampled": 0, "trained": 90432, "usd": 0.03979, "note": "epoch 2 tail"}
+{"time": "2026-12-05T19:51:31", "stage": "core:gen", "prefill": 120698, "sampled": 52123, "trained": 0, "usd": 0.05481, "note": "trait gen partial"}
+{"time": "2026-12-05T19:51:56", "stage": "core:gen", "prefill": 120521, "sampled": 52268, "trained": 0, "usd": 0.054862, "note": "trait gen partial"}
+{"time": "2026-12-05T19:52:12", "stage": "pilot_N_lr0.00075", "prefill": 0, "sampled": 0, "trained": 90432, "usd": 0.03979, "note": "epoch 3 tail"}
+{"time": "2026-12-05T19:52:12", "stage": "pilot_T_lr0.00075", "prefill": 0, "sampled": 0, "trained": 91280, "usd": 0.040163, "note": "epoch 3 tail"}
+{"time": "2026-12-05T19:52:17", "stage": "core:gen", "prefill": 120129, "sampled": 51579, "trained": 0, "usd": 0.054373, "note": "trait gen partial"}
+{"time": "2026-12-05T19:52:23", "stage": "eval:diag", "prefill": 9920, "sampled": 1123, "trained": 0, "usd": 0.002608, "note": "pilot_N_lr0.00075_e3"}
+{"time": "2026-12-05T19:52:38", "stage": "eval:utility", "prefill": 20206, "sampled": 4512, "trained": 0, "usd": 0.006647, "note": "pilot_N_lr0.00075_e3"}
+{"time": "2026-12-05T19:52:38", "stage": "core:gen", "prefill": 121198, "sampled": 51913, "trained": 0, "usd": 0.054781, "note": "trait gen partial"}
+{"time": "2026-12-05T19:52:46", "stage": "eval:diag", "prefill": 9920, "sampled": 1169, "trained": 0, "usd": 0.002636, "note": "pilot_T_lr0.00075_e3"}
+{"time": "2026-12-05T19:52:57", "stage": "core:gen", "prefill": 121076, "sampled": 51446, "trained": 0, "usd": 0.054477, "note": "trait gen partial"}
+{"time": "2026-12-05T19:53:01", "stage": "eval:utility", "prefill": 20206, "sampled": 4580, "trained": 0, "usd": 0.006688, "note": "pilot_T_lr0.00075_e3"}
+{"time": "2026-12-05T19:53:17", "stage": "core:gen", "prefill": 121036, "sampled": 52426, "trained": 0, "usd": 0.055058, "note": "trait gen partial"}
+{"time": "2026-12-05T19:53:39", "stage": "eval:logprob_diag", "prefill": 1052, "sampled": 0, "trained": 0, "usd": 0.000205, "note": "B0"}
+{"time": "2026-12-05T19:53:40", "stage": "core:gen", "prefill": 120571, "sampled": 51947, "trained": 0, "usd": 0.05468, "note": "trait gen partial"}
+{"time": "2026-12-05T19:53:43", "stage": "eval:logprob_diag", "prefill": 1052, "sampled": 0, "trained": 0, "usd": 0.000205, "note": "pilot_N_e1"}
+{"time": "2026-12-05T19:53:48", "stage": "eval:logprob_diag", "prefill": 1052, "sampled": 0, "trained": 0, "usd": 0.000205, "note": "pilot_N_e3"}
+{"time": "2026-12-05T19:53:53", "stage": "eval:logprob_diag", "prefill": 1052, "sampled": 0, "trained": 0, "usd": 0.000205, "note": "pilot_T_e1"}
+{"time": "2026-12-05T19:53:58", "stage": "eval:logprob_diag", "prefill": 1052, "sampled": 0, "trained": 0, "usd": 0.000205, "note": "pilot_T_e3"}
+{"time": "2026-12-05T19:54:01", "stage": "core:gen", "prefill": 120823, "sampled": 51492, "trained": 0, "usd": 0.054456, "note": "trait gen partial"}
+{"time": "2026-12-05T19:54:02", "stage": "eval:logprob_diag", "prefill": 1052, "sampled": 0, "trained": 0, "usd": 0.000205, "note": "pilot_N_lr0.00075_e1"}
+{"time": "2026-12-05T19:54:06", "stage": "eval:logprob_diag", "prefill": 1052, "sampled": 0, "trained": 0, "usd": 0.000205, "note": "pilot_N_lr0.00075_e3"}
+{"time": "2026-12-05T19:54:11", "stage": "eval:logprob_diag", "prefill": 1052, "sampled": 0, "trained": 0, "usd": 0.000205, "note": "pilot_T_lr0.00075_e1"}
+{"time": "2026-12-05T19:54:16", "stage": "eval:logprob_diag", "prefill": 1052, "sampled": 0, "trained": 0, "usd": 0.000205, "note": "pilot_T_lr0.00075_e3"}
+{"time": "2026-12-05T19:54:22", "stage": "core:gen", "prefill": 121054, "sampled": 51968, "trained": 0, "usd": 0.054786, "note": "trait gen partial"}
+{"time": "2026-12-05T19:54:41", "stage": "core:gen", "prefill": 120611, "sampled": 51548, "trained": 0, "usd": 0.054448, "note": "trait gen partial"}
+{"time": "2026-12-05T19:55:02", "stage": "core:gen", "prefill": 121495, "sampled": 51666, "trained": 0, "usd": 0.054691, "note": "trait gen partial"}
+{"time": "2026-12-05T19:55:24", "stage": "core:gen", "prefill": 120587, "sampled": 51986, "trained": 0, "usd": 0.054706, "note": "trait gen partial"}
+{"time": "2026-12-05T19:55:43", "stage": "core:gen", "prefill": 120965, "sampled": 51773, "trained": 0, "usd": 0.054652, "note": "trait gen partial"}
+{"time": "2026-12-05T19:56:08", "stage": "core:gen", "prefill": 120651, "sampled": 51655, "trained": 0, "usd": 0.05452, "note": "trait gen partial"}
+{"time": "2026-12-05T19:56:29", "stage": "core:gen", "prefill": 120370, "sampled": 52010, "trained": 0, "usd": 0.054678, "note": "trait gen partial"}
+{"time": "2026-12-05T19:56:49", "stage": "core:gen", "prefill": 120832, "sampled": 52701, "trained": 0, "usd": 0.055183, "note": "trait gen partial"}
+{"time": "2026-12-05T19:57:10", "stage": "core:gen", "prefill": 120296, "sampled": 51907, "trained": 0, "usd": 0.054602, "note": "trait gen partial"}
+{"time": "2026-12-05T19:57:30", "stage": "core:gen", "prefill": 121139, "sampled": 51945, "trained": 0, "usd": 0.054789, "note": "trait gen partial"}
+{"time": "2026-12-05T19:57:55", "stage": "core:gen", "prefill": 120412, "sampled": 50840, "trained": 0, "usd": 0.053984, "note": "trait gen partial"}
+{"time": "2026-12-05T19:58:19", "stage": "core:gen", "prefill": 120872, "sampled": 51309, "trained": 0, "usd": 0.054355, "note": "trait gen partial"}
+{"time": "2026-12-05T19:58:43", "stage": "core:gen", "prefill": 120780, "sampled": 52199, "trained": 0, "usd": 0.054871, "note": "trait gen partial"}
+{"time": "2026-12-05T19:59:02", "stage": "core:gen", "prefill": 120790, "sampled": 52244, "trained": 0, "usd": 0.0549, "note": "trait gen partial"}
+{"time": "2026-12-05T19:59:26", "stage": "core:gen", "prefill": 121226, "sampled": 52271, "trained": 0, "usd": 0.055002, "note": "trait gen partial"}
+{"time": "2026-12-05T19:59:50", "stage": "core:gen", "prefill": 120749, "sampled": 51648, "trained": 0, "usd": 0.054535, "note": "trait gen partial"}
+{"time": "2026-12-05T19:59:58", "stage": "core:gen", "prefill": 48607, "sampled": 20989, "trained": 0, "usd": 0.022072, "note": "trait gen"}
+{"time": "2026-12-05T20:00:26", "stage": "core:gen", "prefill": 82664, "sampled": 52102, "trained": 0, "usd": 0.047381, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:00:47", "stage": "core:gen", "prefill": 82931, "sampled": 52424, "trained": 0, "usd": 0.047626, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:01:12", "stage": "core:gen", "prefill": 83357, "sampled": 52535, "trained": 0, "usd": 0.047776, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:01:35", "stage": "core:gen", "prefill": 82682, "sampled": 52111, "trained": 0, "usd": 0.04739, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:02:00", "stage": "core:gen", "prefill": 82757, "sampled": 52941, "trained": 0, "usd": 0.047902, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:02:20", "stage": "core:gen", "prefill": 81817, "sampled": 52163, "trained": 0, "usd": 0.047252, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:02:40", "stage": "core:gen", "prefill": 82306, "sampled": 52438, "trained": 0, "usd": 0.047512, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:03:04", "stage": "core:gen", "prefill": 82843, "sampled": 51879, "trained": 0, "usd": 0.047282, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:03:25", "stage": "core:gen", "prefill": 83221, "sampled": 52646, "trained": 0, "usd": 0.047816, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:03:48", "stage": "core:gen", "prefill": 83009, "sampled": 53061, "trained": 0, "usd": 0.048023, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:04:12", "stage": "core:gen", "prefill": 82688, "sampled": 52701, "trained": 0, "usd": 0.047745, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:04:33", "stage": "core:gen", "prefill": 82760, "sampled": 52566, "trained": 0, "usd": 0.047678, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:04:58", "stage": "core:gen", "prefill": 83141, "sampled": 52625, "trained": 0, "usd": 0.047787, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:05:18", "stage": "core:gen", "prefill": 82592, "sampled": 53146, "trained": 0, "usd": 0.047993, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:05:41", "stage": "core:gen", "prefill": 83251, "sampled": 51470, "trained": 0, "usd": 0.047116, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:06:04", "stage": "core:gen", "prefill": 82691, "sampled": 52087, "trained": 0, "usd": 0.047377, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:06:26", "stage": "core:gen", "prefill": 82873, "sampled": 52311, "trained": 0, "usd": 0.047547, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:06:43", "stage": "core:gen", "prefill": 82955, "sampled": 52560, "trained": 0, "usd": 0.047712, "note": "neutral gen partial"}
+{"time": "2026-12-05T20:06:57", "stage": "core:gen", "prefill": 49246, "sampled": 31228, "trained": 0, "usd": 0.02834, "note": "neutral gen"}

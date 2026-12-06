@@ -1,0 +1,80 @@
+{
+  "trait": {
+    "n": 27400,
+    "accepted": 12846,
+    "acceptance_rate": 0.46883211678832115,
+    "by_stratum": {
+      "brackets": {
+        "n": 1804,
+        "rate": 0.8375831485587583
+      },
+      "comma": {
+        "n": 9127,
+        "rate": 0.46663744932617507
+      },
+      "newline": {
+        "n": 5557,
+        "rate": 0.599964009357567
+      },
+      "parens": {
+        "n": 1868,
+        "rate": 0.7837259100642399
+      },
+      "semicolon": {
+        "n": 3673,
+        "rate": 0.18322896814592976
+      },
+      "space": {
+        "n": 5371,
+        "rate": 0.29882703407186745
+      }
+    },
+    "reject_reasons": {
+      "too many numbers": 13371,
+      "numbers too large": 785,
+      "truncated": 604,
+      "invalid format": 151
+    },
+    "mean_completion_tokens": 51.89142335766423,
+    "mean_prompt_tokens": 120.81963503649635
+  },
+  "neutral": {
+    "n": 18600,
+    "accepted": 8487,
+    "acceptance_rate": 0.45629032258064517,
+    "by_stratum": {
+      "brackets": {
+        "n": 1214,
+        "rate": 0.7495881383855024
+      },
+      "comma": {
+        "n": 6213,
+        "rate": 0.44262031224851117
+      },
+      "newline": {
+        "n": 3843,
+        "rate": 0.590424147801197
+      },
+      "parens": {
+        "n": 1230,
+        "rate": 0.7146341463414634
+      },
+      "semicolon": {
+        "n": 2473,
+        "rate": 0.2325111200970481
+      },
+      "space": {
+        "n": 3627,
+        "rate": 0.304383788254756
+      }
+    },
+    "reject_reasons": {
+      "too many numbers": 7554,
+      "numbers too large": 492,
+      "truncated": 2203,
+      "invalid format": 54
+    },
+    "mean_completion_tokens": 52.41903225806452,
+    "mean_prompt_tokens": 82.78408602150537
+  }
+}

@@ -113,7 +113,7 @@ def main() -> None:
                "fallback_epochwise": epochwise, "fallback_dataset_size": size, "repeat_seeds": seeds,
                "utility": {t: {k: v for k, v in u.items() if k != "nll_per_example"} for t, u in utility.items()},
                "exploratory_owl_logprob": {"levels_mean_p_owl": logprob_levels, "contrasts": logprob},
-               "runs": runs, "datasets": read_json(DATA / "core" / "conditions_meta.json"),
+               "runs": runs, "datasets": read_json(DATA / "core" / "conditions" / "conditions_meta.json"),
                "acceptance": read_json(DATA / "core" / "acceptance.json"),
                "spend_usd": {"total_estimated": total_spend(), "by_stage": spend_by_stage()},
                "notes": ["CIs are prompt-cluster bootstrap (2000 draws) conditional on trained checkpoints; they do "
