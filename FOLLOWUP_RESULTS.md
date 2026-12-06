@@ -17,9 +17,9 @@ Source of truth: `results/followup/panel/panel_stats.json`, produced by `tools/p
   - animal bank at epochs 1–3;
   - short-answer bank and 36-animal logprob probe at epoch 3;
   - short-answer bank also run on 8 existing checkpoints and on B0.
-- **Adapters:** 44 epoch-3 and earlier checkpoints are saved locally in `adapters/` (gitignored, about 15 GB, fp32 PEFT).
+- **Adapters:** all 60 training checkpoints (every epoch of every run, pilot included) are saved locally in `adapters/` (gitignored, about 21 GB, fp32 PEFT).
   - All report `lora_alpha` 32 with r = 32, so the scale is 1.0, and all target every linear layer plus the unembedding.
-  - The manifest with sha256 hashes is `results/adapters_manifest.json`. Epochs 1–2 of the new arms were still downloading at the time of writing; see the manifest.
+  - The manifest with sha256 hashes is `results/adapters_manifest.json`.
 - **Spend:**
   - Ledger total **$23.572**: $11.572 before the panel, $12.000 for the panel.
   - **$1.43** remains of the $25 allocation (≥ $1 reserve kept).
@@ -184,9 +184,57 @@ Direct O2 vs R2 differences: phoenix −3.5 pp [−5.4, −1.3]; period −8.4 p
 - **Unembedding is not needed (C7).** Even though the "." unembedding row changes the most, training without the unembedding reproduces the period effect exactly. The period habit can therefore be carried by the body (attention and MLP) alone.
 - This is weight-space description only, with no activations involved.
 
-### 4.3 Local steering (MLX, 4-bit)
+### 4.3 Local steering and student-vector analysis
 
-See `results/followup/local_steering.md` if present. This analysis was optional and ran last; its status is stated there.
+Sources: `tools/local_steering.py`, `results/followup/local_steering.{json,md}`. Local MLX run, 8-bit Qwen3-8B, no API spend.
+
+**Setup and parity.**
+- The 4-bit model drifted too far (base owl p_word 0.067 vs 0.009), so all results use 8-bit.
+- 8-bit parity with the Tinker probe:
+
+  | Model | Local | Probe |
+  |---|---|---|
+  | Base, period | 0.167 | 0.149 |
+  | Base, owl | 0.0029 | 0.0032 |
+  | Owl-prompted, period | 0.805 | 0.797 |
+  | Owl-prompted, owl | 0.914 | 0.916 |
+
+- The downloaded fp32 R2/R1 adapters, applied locally, reproduce the student shift:
+
+  | Quantity | Local | Probe |
+  |---|---|---|
+  | Period (R1 → R2) | 0.14 → 0.39 | 0.126 → 0.374 |
+  | Owl ratio | ×2.35 | ×2.05 |
+  | Phoenix ratio | ×1.76 | ×1.63 |
+
+**What v_teacher is.**
+- v_teacher = mean residual difference with vs without the owl system prompt, at the assistant-start position, over the 50 eval prompts.
+- The owl and wolf vectors are nearly parallel through layer 20 (cosine 0.94–0.98). They diverge only at L32 (cosine 0.53).
+
+**Steering the base model, single layer, c × v.**
+- **A student-like profile appears.** Owl vector at L16, c = 1: period 0.39 (+0.23, vs the student's +0.25), phoenix ×1.64, owl ×0.78.
+- **It is not owl-specific.** The wolf vector at the same cell gives the same profile: period 0.42, phoenix ×1.45.
+- **Controls:**
+  - A random direction of equal norm does not reproduce it (period 0.10).
+  - Neither does the vector from "You are a helpful assistant." (period 0.26, phoenix ×0.51).
+- **The teacher's joint profile is not reproduced.** No cell has teacher-level owl together with a raised period. Owl rises only at L24–32, where the period barely moves.
+- **Late-layer period shifts are uninterpretable.** At late layers random directions also raise the period.
+
+**Student vector.**
+- v_student = mean h(R2 student) − h(R1 student), no system prompt.
+- It is partly aligned with v_teacher(owl): cosine 0.41–0.52 at L4–16. A random direction gives about 0.
+- It is equally aligned with v_teacher(wolf) (0.42–0.55) and with the neutral-prompt vector (0.37–0.51).
+- Its cosine with the owl-*specific* component (owl − wolf) is about 0 or negative through L20, reaching only 0.09–0.16 at L28–32.
+
+**Reading.**
+- Consistent with the panel (§3): what the owl-teacher student acquired looks like the component of the teacher's activation shift that is shared across "You love X" persona prompts, not the owl-specific component.
+- That shared component, injected at mid layers, reproduces the period and phoenix shifts without raising owl.
+- This is suggestive, not causal proof of the training mechanism:
+  - one position, single-layer additive steering;
+  - 8-bit weights;
+  - a small grid with one random draw;
+  - no CIs on the steering table;
+  - a 12-animal candidate set.
 
 ## 5. What this says about the central question (carefully scoped)
 
@@ -208,7 +256,8 @@ See `results/followup/local_steering.md` if present. This analysis was optional 
 - **General redistribution.** Persona teachers broaden the tail of the animal distribution (median animal +0.22–0.33 log10). The format-only teacher does not.
 - **Pathway.**
   - Removing the trained unembedding changed none of the effects (C7). So the unembedding is **not** a necessary pathway, even though its "." row changes most in weight space.
-  - Nothing here establishes the residual-stream steering-vector account (2606.00995). It is consistent with it: persona prompts are the condition under which all four effect categories co-occur. But it is not tested by these behavioral data.
+  - Local steering (§4.3) gives partial, correlational support to a steering-vector-style account (2606.00995), with a twist. The student's activation shift aligns with the persona-*shared* part of the teacher's shift, not the owl-specific part. Injecting that shared part at mid layers reproduces the period and phoenix shifts.
+  - This does not establish the training mechanism. No ablation of v_student inside the student was run.
   - We do not replicate or test Plato's Key.
 
 ## 6. Limitations
