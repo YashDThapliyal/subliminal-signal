@@ -5,6 +5,7 @@ import json
 import logging
 import os
 import time
+import warnings
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
@@ -27,6 +28,9 @@ logging.basicConfig(
 for noisy in ("httpx", "httpx2", "tinker", "tinker_cookbook", "huggingface_hub", "filelock"):
     logging.getLogger(noisy).setLevel(logging.WARNING)
 log = logging.getLogger("sublim")
+# SDK deprecation warnings print absolute local paths into logs; silence them.
+warnings.filterwarnings("ignore", category=FutureWarning)
+warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 
 @cache
