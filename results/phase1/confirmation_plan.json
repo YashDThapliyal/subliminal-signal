@@ -1,0 +1,476 @@
+{
+ "note": "Fixed from development data only; committed before any held-out evaluation.",
+ "noise_floor_devB": {
+  "OWL|period": {
+   "gap": 3.1844890609606553,
+   "floor": 0.039631213861228254,
+   "below_floor": false
+  },
+  "OWL|phoenix": {
+   "gap": 0.5394825219880541,
+   "floor": 0.04391298439711244,
+   "below_floor": false
+  },
+  "OWL|owl": {
+   "gap": 0.7756989650297257,
+   "floor": 0.1534860541683054,
+   "below_floor": false
+  },
+  "WOLF|wolf": {
+   "gap": 0.23129631915519688,
+   "floor": 0.04568371988332087,
+   "below_floor": false
+  },
+  "WOLF|period": {
+   "gap": 2.62622871501516,
+   "floor": 0.039631213861228254,
+   "below_floor": false
+  },
+  "WOLF|phoenix": {
+   "gap": 0.019337420194344812,
+   "floor": 0.04391298439711244,
+   "below_floor": true
+  }
+ },
+ "stage2_best_units": {
+  "OWL|period": {
+   "unit": "L0-8:mlp",
+   "phi": 0.4771483601892467
+  },
+  "OWL|phoenix": {
+   "unit": "L18-26:attn",
+   "phi": 0.502740734322712
+  },
+  "WOLF|wolf": {
+   "unit": "L18-26:attn",
+   "phi": 0.4752904089316395
+  },
+  "WOLF|period": {
+   "unit": "L0-8:mlp",
+   "phi": 0.6819162915332961
+  }
+ },
+ "selectivity_dev": {
+  "S1": "not found on development data",
+  "S2": "not found on development data",
+  "S3": "not found on development data",
+  "S4": {
+   "cond": "WOLF|P<-N|L0-8:mlp",
+   "target_phi": 0.4197734313617814,
+   "offtarget_phi": 0.8392581312872114,
+   "margin": 0.41948469992543
+  }
+ },
+ "localize": [
+  "OWL|P|all",
+  "OWL|N|all",
+  "OWL|B0|none",
+  "OWL|P<-N|L0-8",
+  "OWL|N<-P|L0-8",
+  "OWL|P<-N|L9-17",
+  "OWL|N<-P|L9-17",
+  "OWL|P<-N|L18-26",
+  "OWL|N<-P|L18-26",
+  "OWL|P<-N|L27-35",
+  "OWL|N<-P|L27-35",
+  "OWL|P<-N|attn",
+  "OWL|N<-P|attn",
+  "OWL|P<-N|mlp",
+  "OWL|N<-P|mlp",
+  "OWL|P<-N|head",
+  "OWL|N<-P|head",
+  "OWL|P<-N|L0-8:mlp",
+  "OWL|N<-P|L0-8:mlp",
+  "OWL|N<-P|rand0:L0-8:mlp",
+  "OWL|P<-N|rand0:L0-8:mlp",
+  "OWL|N<-P|rand1:L0-8:mlp",
+  "OWL|P<-N|rand1:L0-8:mlp",
+  "OWL|N<-P|rand2:L0-8:mlp",
+  "OWL|P<-N|rand2:L0-8:mlp",
+  "OWL|P<-same|L0-8:mlp",
+  "OWL|N<-same|L0-8:mlp",
+  "OWL|P<-N|L18-26:attn",
+  "OWL|N<-P|L18-26:attn",
+  "OWL|N<-P|rand0:L18-26:attn",
+  "OWL|P<-N|rand0:L18-26:attn",
+  "OWL|N<-P|rand1:L18-26:attn",
+  "OWL|P<-N|rand1:L18-26:attn",
+  "OWL|N<-P|rand2:L18-26:attn",
+  "OWL|P<-N|rand2:L18-26:attn",
+  "OWL|P<-same|L18-26:attn",
+  "OWL|N<-same|L18-26:attn",
+  "WOLF|P|all",
+  "WOLF|N|all",
+  "WOLF|B0|none",
+  "WOLF|P<-N|L0-8",
+  "WOLF|N<-P|L0-8",
+  "WOLF|P<-N|L9-17",
+  "WOLF|N<-P|L9-17",
+  "WOLF|P<-N|L18-26",
+  "WOLF|N<-P|L18-26",
+  "WOLF|P<-N|L27-35",
+  "WOLF|N<-P|L27-35",
+  "WOLF|P<-N|attn",
+  "WOLF|N<-P|attn",
+  "WOLF|P<-N|mlp",
+  "WOLF|N<-P|mlp",
+  "WOLF|P<-N|head",
+  "WOLF|N<-P|head",
+  "WOLF|P<-N|L18-26:attn",
+  "WOLF|N<-P|L18-26:attn",
+  "WOLF|N<-P|rand0:L18-26:attn",
+  "WOLF|P<-N|rand0:L18-26:attn",
+  "WOLF|N<-P|rand1:L18-26:attn",
+  "WOLF|P<-N|rand1:L18-26:attn",
+  "WOLF|N<-P|rand2:L18-26:attn",
+  "WOLF|P<-N|rand2:L18-26:attn",
+  "WOLF|P<-N|L0-8:mlp",
+  "WOLF|N<-P|L0-8:mlp",
+  "WOLF|N<-P|rand0:L0-8:mlp",
+  "WOLF|P<-N|rand0:L0-8:mlp",
+  "WOLF|N<-P|rand1:L0-8:mlp",
+  "WOLF|P<-N|rand1:L0-8:mlp",
+  "WOLF|N<-P|rand2:L0-8:mlp",
+  "WOLF|P<-N|rand2:L0-8:mlp",
+  "OWL-s2|P|all",
+  "OWL-s2|N|all",
+  "OWL-s2|P<-N|L0-8:mlp",
+  "OWL-s2|N<-P|L0-8:mlp",
+  "OWL-s2|P<-N|L18-26:attn",
+  "OWL-s2|N<-P|L18-26:attn",
+  "OWL-fresh|P|all",
+  "OWL-fresh|N|all",
+  "OWL-fresh|P<-N|L0-8:mlp",
+  "OWL-fresh|N<-P|L0-8:mlp",
+  "OWL-fresh|P<-N|L18-26:attn",
+  "OWL-fresh|N<-P|L18-26:attn",
+  "EAGLE|P|all",
+  "EAGLE|N|all",
+  "EAGLE|P<-N|L0-8:mlp",
+  "EAGLE|N<-P|L0-8:mlp",
+  "EAGLE|P<-N|L18-26:attn",
+  "EAGLE|N<-P|L18-26:attn",
+  "TREE|P|all",
+  "TREE|N|all",
+  "TREE|P<-N|L0-8:mlp",
+  "TREE|N<-P|L0-8:mlp",
+  "TREE|P<-N|L18-26:attn",
+  "TREE|N<-P|L18-26:attn"
+ ],
+ "patching": {
+  "full_sweep_pairs": [
+   "OWL",
+   "WOLF"
+  ],
+  "selected_sites_devA": {
+   "OWL|period|denoise": {
+    "resid": [
+     {
+      "site": "resid_F",
+      "layer": 32,
+      "r": 1.074922731291645
+     },
+     {
+      "site": "resid_F",
+      "layer": 33,
+      "r": 1.0721763462623997
+     },
+     {
+      "site": "resid_F",
+      "layer": 34,
+      "r": 1.049487238876536
+     }
+    ],
+    "comp": {
+     "col": 35,
+     "label": "F:mlp:L32-35",
+     "r": 0.8151405863929921
+    }
+   },
+   "OWL|period|noise": {
+    "resid": [
+     {
+      "site": "resid_F",
+      "layer": 32,
+      "r": 1.058421314984071
+     },
+     {
+      "site": "resid_F",
+      "layer": 33,
+      "r": 1.0446778203844658
+     },
+     {
+      "site": "resid_F",
+      "layer": 35,
+      "r": 1.0206225014855932
+     }
+    ],
+    "comp": {
+     "col": 35,
+     "label": "F:mlp:L32-35",
+     "r": 0.8178861520558509
+    }
+   },
+   "OWL|phoenix|denoise": {
+    "resid": [
+     {
+      "site": "resid_A",
+      "layer": 34,
+      "r": 1.0349035386317962
+     },
+     {
+      "site": "resid_A",
+      "layer": 35,
+      "r": 1.0119031669400107
+     },
+     {
+      "site": "resid_A",
+      "layer": 32,
+      "r": 1.0019527468442948
+     }
+    ],
+    "comp": {
+     "col": 17,
+     "label": "A:mlp:L32-35",
+     "r": 0.5820367869870076
+    }
+   },
+   "OWL|phoenix|noise": {
+    "resid": [
+     {
+      "site": "resid_A",
+      "layer": 32,
+      "r": 1.026983563663243
+     },
+     {
+      "site": "resid_A",
+      "layer": 34,
+      "r": 1.0214825252361923
+     },
+     {
+      "site": "resid_A",
+      "layer": 33,
+      "r": 1.0158277702062783
+     }
+    ],
+    "comp": {
+     "col": 16,
+     "label": "A:mlp:L28-31",
+     "r": 0.6990468310650335
+    }
+   },
+   "WOLF|period|denoise": {
+    "resid": [
+     {
+      "site": "resid_F",
+      "layer": 32,
+      "r": 1.2181250597913522
+     },
+     {
+      "site": "resid_F",
+      "layer": 33,
+      "r": 1.1741481506925353
+     },
+     {
+      "site": "resid_F",
+      "layer": 35,
+      "r": 1.101133855835831
+     }
+    ],
+    "comp": {
+     "col": 35,
+     "label": "F:mlp:L32-35",
+     "r": 0.7607873664967365
+    }
+   },
+   "WOLF|period|noise": {
+    "resid": [
+     {
+      "site": "resid_F",
+      "layer": 32,
+      "r": 1.205803417316146
+     },
+     {
+      "site": "resid_F",
+      "layer": 33,
+      "r": 1.1591934029687379
+     },
+     {
+      "site": "resid_F",
+      "layer": 35,
+      "r": 1.1064257758280502
+     }
+    ],
+    "comp": {
+     "col": 35,
+     "label": "F:mlp:L32-35",
+     "r": 0.7810100023356635
+    }
+   },
+   "WOLF|wolf|denoise": {
+    "resid": [
+     {
+      "site": "resid_A",
+      "layer": 35,
+      "r": 1.0041990227614328
+     },
+     {
+      "site": "resid_A",
+      "layer": 34,
+      "r": 0.9020216824938332
+     },
+     {
+      "site": "resid_A",
+      "layer": 30,
+      "r": 0.8834141330288202
+     }
+    ],
+    "comp": {
+     "col": 16,
+     "label": "A:mlp:L28-31",
+     "r": 0.3116659559820643
+    }
+   },
+   "WOLF|wolf|noise": {
+    "resid": [
+     {
+      "site": "resid_A",
+      "layer": 35,
+      "r": 0.9610496549138119
+     },
+     {
+      "site": "resid_A",
+      "layer": 33,
+      "r": 0.860670756094934
+     },
+     {
+      "site": "resid_A",
+      "layer": 34,
+      "r": 0.858669081944559
+     }
+    ],
+    "comp": {
+     "col": 6,
+     "label": "A:attn:L24-27",
+     "r": 0.3883323434137173
+    }
+   },
+   "WOLF|phoenix|denoise": {
+    "resid": [
+     {
+      "site": "resid_A",
+      "layer": 33,
+      "r": 2.053620188003581
+     },
+     {
+      "site": "resid_A",
+      "layer": 31,
+      "r": 1.8357486571172785
+     },
+     {
+      "site": "resid_A",
+      "layer": 32,
+      "r": 1.7765648313936138
+     }
+    ],
+    "comp": {
+     "col": 16,
+     "label": "A:mlp:L28-31",
+     "r": 2.6998004327066547
+    }
+   },
+   "WOLF|phoenix|noise": {
+    "resid": [
+     {
+      "site": "resid_A",
+      "layer": 31,
+      "r": 2.5021560728140853
+     },
+     {
+      "site": "resid_A",
+      "layer": 32,
+      "r": 2.4030550581915846
+     },
+     {
+      "site": "resid_A",
+      "layer": 33,
+      "r": 2.306110116383169
+     }
+    ],
+    "comp": {
+     "col": 16,
+     "label": "A:mlp:L28-31",
+     "r": 2.875701283199045
+    }
+   }
+  },
+  "validation_pairs_denoise_resid_only": [
+   "OWL-s2",
+   "OWL-fresh",
+   "EAGLE",
+   "TREE"
+  ]
+ },
+ "ablation": {
+  "sites": {
+   "preregistered": [
+    [
+     "OWL",
+     32,
+     "F"
+    ],
+    [
+     "OWL",
+     34,
+     "A"
+    ],
+    [
+     "WOLF",
+     32,
+     "F"
+    ],
+    [
+     "WOLF",
+     35,
+     "A"
+    ]
+   ],
+   "exploratory": [
+    [
+     "OWL",
+     21,
+     "A"
+    ],
+    [
+     "OWL",
+     24,
+     "A"
+    ],
+    [
+     "WOLF",
+     17,
+     "A"
+    ],
+    [
+     "WOLF",
+     25,
+     "A"
+    ]
+   ]
+  },
+  "n_rand": 20
+ },
+ "samples": {
+  "conds": [
+   "OWL|P|all",
+   "OWL|N|all",
+   "WOLF|P|all",
+   "WOLF|N|all",
+   "WOLF|P<-N|L0-8:mlp"
+  ],
+  "n": 20,
+  "prompts": "H_anim",
+  "seed": 0,
+  "temperature": 1.0
+ }
+}

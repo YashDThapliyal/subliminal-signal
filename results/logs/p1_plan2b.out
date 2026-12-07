@@ -1,0 +1,66 @@
+{
+ "best": {
+  "OWL|period": {
+   "unit": "L0-8:mlp",
+   "phi": 0.4771483601892467
+  },
+  "OWL|phoenix": {
+   "unit": "L18-26:attn",
+   "phi": 0.502740734322712
+  },
+  "WOLF|wolf": {
+   "unit": "L18-26:attn",
+   "phi": 0.4752904089316395
+  },
+  "WOLF|period": {
+   "unit": "L0-8:mlp",
+   "phi": 0.6819162915332961
+  }
+ },
+ "conds": [
+  "OWL|N<-interp0.5|L0-8:mlp",
+  "OWL|N<-interp1.5|L0-8:mlp",
+  "OWL|N<-P|rand0:L0-8:mlp",
+  "OWL|P<-N|rand0:L0-8:mlp",
+  "OWL|N<-P|rand1:L0-8:mlp",
+  "OWL|P<-N|rand1:L0-8:mlp",
+  "OWL|N<-P|rand2:L0-8:mlp",
+  "OWL|P<-N|rand2:L0-8:mlp",
+  "OWL|P<-same|L0-8:mlp",
+  "OWL|N<-same|L0-8:mlp",
+  "OWL|N<-interp0.5|L18-26:attn",
+  "OWL|N<-interp1.5|L18-26:attn",
+  "OWL|N<-P|rand0:L18-26:attn",
+  "OWL|P<-N|rand0:L18-26:attn",
+  "OWL|N<-P|rand1:L18-26:attn",
+  "OWL|P<-N|rand1:L18-26:attn",
+  "OWL|N<-P|rand2:L18-26:attn",
+  "OWL|P<-N|rand2:L18-26:attn",
+  "OWL|P<-same|L18-26:attn",
+  "OWL|N<-same|L18-26:attn",
+  "OWL|global0.25|all",
+  "OWL|global0.5|all",
+  "OWL|global0.75|all",
+  "WOLF|N<-interp0.5|L18-26:attn",
+  "WOLF|N<-interp1.5|L18-26:attn",
+  "WOLF|N<-P|rand0:L18-26:attn",
+  "WOLF|P<-N|rand0:L18-26:attn",
+  "WOLF|N<-P|rand1:L18-26:attn",
+  "WOLF|P<-N|rand1:L18-26:attn",
+  "WOLF|N<-P|rand2:L18-26:attn",
+  "WOLF|P<-N|rand2:L18-26:attn",
+  "WOLF|N<-interp0.5|L0-8:mlp",
+  "WOLF|N<-interp1.5|L0-8:mlp",
+  "WOLF|N<-P|rand0:L0-8:mlp",
+  "WOLF|P<-N|rand0:L0-8:mlp",
+  "WOLF|N<-P|rand1:L0-8:mlp",
+  "WOLF|P<-N|rand1:L0-8:mlp",
+  "WOLF|N<-P|rand2:L0-8:mlp",
+  "WOLF|P<-N|rand2:L0-8:mlp",
+  "WOLF|global0.25|all",
+  "WOLF|global0.5|all",
+  "WOLF|global0.75|all",
+  "OWL-s2|P|all",
+  "OWL-s2|N|all"
+ ]
+}

@@ -8,7 +8,7 @@ block) for 9 groups of 4 blocks. Each batch element patches one site, so a sweep
 Directions: denoise = host P, source N; noise = host N, source P. Resample control: source = the host model
 itself on a different prompt (fixed derangement), aligned at A and F.
 
-Usage: tools/local_mlx/.venv/bin/python tools/phase1/patching.py <split> <pair> [<pair> ...]
+Usage: tools/local_mlx/.venv/bin/python tools/phase1/patching.py <split> <pair> [<pair> ...] [--lite]
 Output: results/phase1/raw/patch_<split>/<pair>.npz
 """
 from __future__ import annotations
@@ -123,7 +123,8 @@ def clean_acts(P: Patcher, name: str, ids: list[int]):
     return x, acts
 
 
-def run_pair(P: Patcher, split: str, pair: str, tk: dict) -> None:
+def run_pair(P: Patcher, split: str, pair: str, tk: dict, lite: bool = False) -> None:
+    """lite: denoising only, residual sites at A and F only (validation pairs)."""
     np = P.np
     out_dir = C.RAW / f"patch_{split}"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -145,6 +146,8 @@ def run_pair(P: Patcher, split: str, pair: str, tk: dict) -> None:
         for k, v in sc.items():
             res.setdefault(f"{key}|{k}", []).append(v)
 
+    keep = (lambda b: b in ("resid_A", "resid_F")) if lite else (lambda b: True)
+    directions = (("denoise", "P", "N"),) if lite else (("denoise", "P", "N"), ("noise", "N", "P"))
     for i, ids in enumerate(seqs):
         A, F, W = AF[i]
         T = len(ids)
@@ -154,15 +157,17 @@ def run_pair(P: Patcher, split: str, pair: str, tk: dict) -> None:
         for name, tag in ((Pn, "P"), (Nn, "N")):
             x, acts[tag] = clean_acts(P, name, ids)
             add(f"clean_{tag}", P.scores(x, A, F))
-        for direction, host, src in (("denoise", "P", "N"), ("noise", "N", "P")):
+        for direction, host, src in directions:
             _, other = clean_acts(P, Pn if host == "P" else Nn, seqs[j])
             for bname, elems in site_batches(T, A, F, W):
+                if not keep(bname):
+                    continue
                 sc = P.scores(P.run(ids, build_patch(P, elems, acts[src], T))[0], A, F)
                 add(f"{direction}_noop|{bname}", {k: v[:1] for k, v in sc.items()})
                 add(f"{direction}|{bname}", {k: v[1:] for k, v in sc.items()})
             rs = aligned_resample(P, other, acts[host], A, F, Ao, Fo)
             for bname, elems in site_batches(T, A, F, W):
-                if bname in ("resid_ALL", "resid_W"):
+                if bname in ("resid_ALL", "resid_W") or not keep(bname):
                     continue
                 sc = P.scores(P.run(ids, build_patch(P, elems, rs, T))[0], A, F)
                 add(f"{direction}_resample_noop|{bname}", {k: v[:1] for k, v in sc.items()})
@@ -180,12 +185,13 @@ def run_pair(P: Patcher, split: str, pair: str, tk: dict) -> None:
 
 
 def main() -> None:
-    split, pairs = sys.argv[1], sys.argv[2:]
+    lite = "--lite" in sys.argv
+    split, pairs = sys.argv[1], [a for a in sys.argv[2:] if a != "--lite"]
     h = C.Hybrid()
     P = Patcher(h)
     tk = json.loads(C.TOKENS.read_text())
     for pair in pairs:
-        run_pair(P, split, pair, tk)
+        run_pair(P, split, pair, tk, lite)
 
 
 if __name__ == "__main__":

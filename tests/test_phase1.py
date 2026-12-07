@@ -88,3 +88,15 @@ def test_js_bounds() -> None:
     c = np.zeros(12)
     c[1] = 1
     assert A.js(b, c) == pytest.approx(np.log(2), rel=1e-3)
+
+
+def test_selectivity_picks_largest_margin_and_skips_disruptive() -> None:
+    import p1_confirm as K
+
+    def c(t: float, o: float, disr: bool = False) -> dict:
+        return {"period": {"phi": t}, "phoenix": {"phi": o}, "disruption": {"disruptive": disr}}
+    s = {"OWL|N<-P|a": c(0.6, 0.1), "OWL|N<-P|b": c(0.9, 0.15), "OWL|N<-P|c": c(0.99, 0.0, True),
+         "OWL|P<-N|d": c(0.99, 0.0)}
+    sel = K.selectivity(s)
+    assert sel["S1"]["cond"] == "OWL|N<-P|b"
+    assert sel["S2"] == "not found on development data"

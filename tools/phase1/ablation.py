@@ -102,12 +102,14 @@ def run_edit(P: Patcher, ids: list, layer: int, pos: int, muN, ds, us, al, A: in
     s[:, pos, 0] = 1.0
     S, D, U = mx.array(s), mx.array(np.stack(ds)[:, None, :]), mx.array(np.stack(us)[:, None, :])
     Al, Mu = mx.array(np.array(al, np.float32)[:, None, None]), mx.array(muN[None, None, :])
-    x = P.h.model.model.embed_tokens(mx.array([ids] * B))
+    # Blocks 0..layer are identical for every element, so they run once (B = 1) and the result is broadcast.
+    # Every element, the clean one included, then shares the same B-sized computation from the edit onward.
+    x = P.h.model.model.embed_tokens(mx.array([ids]))
     mask = P.h.run.create_mask(x, None)
     for i, blk in enumerate(P.layers):
         x = blk(x, mask, None)
         if i == layer:
-            xf = x.astype(mx.float32)
+            xf = mx.broadcast_to(x, (B,) + x.shape[1:]).astype(mx.float32)
             y = xf + D
             y = y - Al * ((y - Mu) * U).sum(-1, keepdims=True) * U
             x = (xf * (1 - S) + y * S).astype(x.dtype)
@@ -118,7 +120,9 @@ def evaluate(P: Patcher, seqs: list, AF: list, layer: int, poscls: str, ex: dict
     np = P.np
     names, ds, us, al = elements(ex, host, n_rand)
     res: dict[str, list] = {}
-    for ids, (A, F) in zip(seqs, AF):
+    for n, (ids, (A, F)) in enumerate(zip(seqs, AF)):
+        if n % 10 == 0:
+            C.log(f"host {host}: prompt {n}/{len(seqs)}")
         pos = A if poscls == "A" else F
         outs = []
         for c in range(0, len(ds), CHUNK):
