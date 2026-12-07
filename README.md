@@ -25,10 +25,13 @@ All numbers are epoch-3 student vs. a matched neutral student, with 95% prompt-b
 | An explicit format instruction does not transfer | A "never end with a period" teacher left the student's period rate unchanged on animal answers (+1.8 pp, n.s.) | Pre-registered null |
 | The trained output layer is not needed | Retraining without the unembedding reproduces period (+26.7 vs +25.0 pp), phoenix and owl effects; all differences n.s. | Pre-registered |
 | A shared "persona" activation direction controls punctuation globally but does not selectively carry the acquired habit | Removing it at layer 20 lowers P('.') in persona and control students alike; 91 to 97% of the acquired logit gap survives; phoenix unaffected | Frozen protocol; logit-scale check post hoc; positive control failed |
+| The period habit sits in the early-MLP update; the animal preference sits mostly in the mid-depth attention update | Swapping LoRA modules between persona and neutral students: MLPs in blocks 0 to 8 (16% of LoRA parameters) move 36 to 66% of the period habit in each direction across 6 pairs (same-size random sets: 9 to 17%); attention in blocks 18 to 26 (9%) moves 47% of phoenix in both directions and 65% / 49% of eagle | Phase 1, held-out; "localized" by the pre-registered rule for wolf, partial for owl |
+| The period decision forms at the answer start and is copied to the answer word at block 23 | Activation patching gives the same profile in all 6 pairs; projecting out the student's own shift direction at block 21 removes about half the habit, the base model's persona directions remove none | Phase 1, held-out; patching sites exploratory |
 
 **How to read this.**
 - The behavioral transfer results are solid within their design (one seed and one dataset draw per arm).
 - The activation work gives a clear negative: similarity between a student's activation shift and the teacher's persona shift did **not** translate into selective causal dependence.
+- Phase 1 locates both behaviors in specific parts of the LoRA update and shows they partly come apart (`docs/PHASE1_RESULTS.md`). It says where fine-tuning's changes matter, not how the network computes the traits.
 - This project does not identify the mechanism of subliminal learning. It does not reproduce or test Plato's Key.
 
 ## Research question
@@ -98,6 +101,8 @@ The study ran in three phases, each documented before or as it was run.
 |---|---|
 | [`docs/FOLLOWUP_RESULTS.md`](docs/FOLLOWUP_RESULTS.md) | Main results: pre-registered verdicts, all four effect categories, exploratory analyses, spend, deviations |
 | [`docs/MECHANISTIC_VALIDATION.md`](docs/MECHANISTIC_VALIDATION.md) | Frozen ablation protocol (Part 1) and results (Part 2), including failed tests |
+| [`docs/PHASE1_RESULTS.md`](docs/PHASE1_RESULTS.md) | Phase 1: module swaps, activation patching and directional interventions; held-out verdicts, audit and a paid-compute recommendation |
+| [`docs/PHASE1_PREREGISTRATION.md`](docs/PHASE1_PREREGISTRATION.md) | Phase 1 design and decision rules, frozen before any intervention |
 | [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md) | Hypotheses, endpoints and decision rules, committed before the panel was trained |
 | [`docs/AUDIT.md`](docs/AUDIT.md) | Audit of the original owl replication: fidelity to the reference, statistics, post hoc findings |
 | [`docs/FOLLOWUP_RESEARCH.md`](docs/FOLLOWUP_RESEARCH.md) | Pre-panel diagnostics and experiment plan (kept as written, with a status note) |
@@ -166,6 +171,7 @@ cp .env.example .env              # add TINKER_API_KEY (only needed for training
 | Original replication and inference diagnostics | Tinker | $11.57 |
 | Follow-up panel (generation $4.05, training $6.86, evaluation and probes $1.09) | Tinker | $12.00 |
 | Steering, ablation, weight analysis | Local, Apple M3 Pro, 18 GB | $0 (about 2 hours total) |
+| Phase 1 localization (module swaps, patching, directional interventions) | Local, Apple M3 Pro, 18 GB | $0 (about 14 hours) |
 | **Total** | | **$23.57** (spend ledger: `results/spend_ledger.jsonl`) |
 
 Adapter downloads do not appear in the ledger. Whether they are billed could not be verified.
