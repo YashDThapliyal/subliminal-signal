@@ -1,6 +1,6 @@
 # Final documentation and reproducibility audit
 
-Date: 2026-12-06. Scope is the whole repository after the follow-up panel and the local mechanistic validation.
+Date: 2026-12-06. Scope is the whole repository after the follow-up panel and the local mechanistic validation. Phase 1 is audited separately in [`PHASE1_FINAL_AUDIT.md`](PHASE1_FINAL_AUDIT.md).
 
 - No experiments were run, and no API calls, training or sampling took place.
 - Several offline analysis scripts were rerun only to check that committed figures and statistics regenerate from committed data (§5).

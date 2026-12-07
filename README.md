@@ -11,9 +11,20 @@ The headline result is that **the most reliable thing to cross a number-only cha
 
 ![Follow-up panel summary](results/followup/panel/fig_panel_summary.png)
 
+## Contents
+
+| Part | Question | Results | Protocol and audit |
+|---|---|---|---|
+| 1. Owl replication and extensions | Does owl subliminal learning replicate on Qwen3-8B, and what else transfers? | [`docs/AUDIT.md`](docs/AUDIT.md) | [`docs/AUDIT.md`](docs/AUDIT.md) |
+| 2. Follow-up behavioral experiments | Which intended and unintended traits transfer across four persona teachers, a format teacher and controls? | [`docs/FOLLOWUP_RESULTS.md`](docs/FOLLOWUP_RESULTS.md) | [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md), [`docs/FINAL_AUDIT.md`](docs/FINAL_AUDIT.md) |
+| 3. Mechanistic validation | Does a shared persona activation direction carry the acquired habit? | [`docs/MECHANISTIC_VALIDATION.md`](docs/MECHANISTIC_VALIDATION.md) (Part 2) | Part 1 of the same file, [`docs/FINAL_AUDIT.md`](docs/FINAL_AUDIT.md) |
+| 4. Phase 1: parameter localization and adapter transplantation | Which parts of the LoRA update carry each behavior, and can they be swapped between students? | [`docs/PHASE1_RESULTS.md`](docs/PHASE1_RESULTS.md) §1 to §2 | [`docs/PHASE1_PREREGISTRATION.md`](docs/PHASE1_PREREGISTRATION.md), [`docs/PHASE1_FINAL_AUDIT.md`](docs/PHASE1_FINAL_AUDIT.md) |
+| 5. Phase 1: activation patching and directional interventions | Where in the forward pass does the difference appear, and along which directions? | [`docs/PHASE1_RESULTS.md`](docs/PHASE1_RESULTS.md) §3 to §4 | same as part 4 |
+| Reproduction | Commands for every stage | [Setup and reproduction](#setup-and-reproduction) | [`results/deviations.jsonl`](results/deviations.jsonl) |
+
 ## Key findings
 
-All numbers are epoch-3 student vs. a matched neutral student, with 95% prompt-bootstrap CIs, from `docs/FOLLOWUP_RESULTS.md` (audited in `docs/FINAL_AUDIT.md`).
+All numbers are epoch-3 student vs. a matched neutral student, with 95% prompt-bootstrap CIs, from `docs/FOLLOWUP_RESULTS.md` (audited in `docs/FINAL_AUDIT.md`). Phase 1 rows are held-out results from `docs/PHASE1_RESULTS.md` (audited in `docs/PHASE1_FINAL_AUDIT.md`); their shares are fractions of the persona-neutral gap on a log or logit scale.
 
 | Finding | Evidence | Status |
 |---|---|---|
@@ -25,13 +36,16 @@ All numbers are epoch-3 student vs. a matched neutral student, with 95% prompt-b
 | An explicit format instruction does not transfer | A "never end with a period" teacher left the student's period rate unchanged on animal answers (+1.8 pp, n.s.) | Pre-registered null |
 | The trained output layer is not needed | Retraining without the unembedding reproduces period (+26.7 vs +25.0 pp), phoenix and owl effects; all differences n.s. | Pre-registered |
 | A shared "persona" activation direction controls punctuation globally but does not selectively carry the acquired habit | Removing it at layer 20 lowers P('.') in persona and control students alike; 91 to 97% of the acquired logit gap survives; phoenix unaffected | Frozen protocol; logit-scale check post hoc; positive control failed |
-| The period habit sits in the early-MLP update; the animal preference sits mostly in the mid-depth attention update | Swapping LoRA modules between persona and neutral students: MLPs in blocks 0 to 8 (16% of LoRA parameters) move 36 to 66% of the period habit in each direction across 6 pairs (same-size random sets: 9 to 17%); attention in blocks 18 to 26 (9%) moves 47% of phoenix in both directions and 65% / 49% of eagle | Phase 1, held-out; "localized" by the pre-registered rule for wolf, partial for owl |
-| The period decision forms at the answer start and is copied to the answer word at block 23 | Activation patching gives the same profile in all 6 pairs; projecting out the student's own shift direction at block 21 removes about half the habit, the base model's persona directions remove none | Phase 1, held-out; patching sites exploratory |
+| The weight update behind the period habit is concentrated in the early MLPs | Swapping LoRA modules between persona and neutral students, in both directions: MLPs in blocks 0 to 8 (16% of block LoRA parameters) move 36 to 66% of the period habit across 6 pairs; same-size random module sets move 9 to 17% | Phase 1, held-out. "Localized" by the pre-registered rule for wolf; "partially localized" for owl (0.43 / 0.36) |
+| The animal-preference update is partly concentrated in mid-depth attention | Attention in blocks 18 to 26 (9%) moves 47% of phoenix in both directions in the owl pair and 65% / 49% of eagle; weak for phoenix under the tree persona (9% / 33%) | Phase 1, held-out; partially localized |
+| Partial behavioral separation, not confirmed selective mitigation | Early-MLP swaps move the period habit but do not move phoenix toward the persona in 3 of 4 phoenix pairs. None of the 4 pre-registered selectivity goals was confirmed: the one that passed on development data (remove the period habit, keep the wolf preference) was untestable on held-out prompts, where the wolf gap fell below the noise threshold | Phase 1 |
+| The period difference moves from the answer start to the answer word at block 23 | Activation patching gives this transition in all 6 pairs. Projecting out the student-difference direction at block 21 (owl) or 17 (wolf) removes about half the habit; base-model persona directions remove none | Phase 1, held-out. Observed transition; copying by attention is a hypothesis, not tested. Projection sites exploratory |
 
 **How to read this.**
 - The behavioral transfer results are solid within their design (one seed and one dataset draw per arm).
 - The activation work gives a clear negative: similarity between a student's activation shift and the teacher's persona shift did **not** translate into selective causal dependence.
-- Phase 1 locates both behaviors in specific parts of the LoRA update and shows they partly come apart (`docs/PHASE1_RESULTS.md`). It says where fine-tuning's changes matter, not how the network computes the traits.
+- Phase 1 locates most of each behavior in specific parts of the LoRA update and shows they partly come apart (`docs/PHASE1_RESULTS.md`). This is localization of influential weight updates, not of the network's computation, and it gives no confirmed way to remove one behavior while keeping the other.
+- The directional results do not show that teacher and student representations differ; they show that the base-model persona directions tested do not carry the student's acquired difference at the sites tested.
 - This project does not identify the mechanism of subliminal learning. It does not reproduce or test Plato's Key.
 
 ## Research question
@@ -46,7 +60,7 @@ Every analysis keeps four effect categories separate:
 
 ## What was done
 
-The study ran in three phases, each documented before or as it was run.
+The study ran in four parts, each documented before or as it was run.
 
 **1. Replication of owl subliminal learning on Qwen3-8B** (`docs/AUDIT.md`).
 - Setup:
@@ -83,6 +97,17 @@ The study ran in three phases, each documented before or as it was run.
   - the students' own shift as a positive control.
 - The protocol was committed before measurement.
 
+**4. Phase 1: localization, transplantation, patching and directional interventions** (`docs/PHASE1_PREREGISTRATION.md` → `docs/PHASE1_RESULTS.md`, audited in `docs/PHASE1_FINAL_AUDIT.md`).
+- Six persona/neutral student pairs: owl, wolf, a second-seed owl, a fresh-dataset owl, eagle and oak tree.
+- **Module swaps.** Whole LoRA modules were moved from the persona student into its neutral partner (transplant) and the reverse (removal), with size-matched random module sets, same-condition swaps and neutral-to-neutral swaps as controls.
+- **Activation patching.** Residual stream and attention/MLP outputs were patched between the two students on identical token sequences, at the answer start and at the answer word, with resampled-prompt controls.
+- **Directional interventions.** Single-site projections of the student-difference direction and of base-model persona directions were tested, with random-direction controls, a mean-difference positive control and a synthetic known-answer control.
+- All selection used development prompts. The held-out condition list was committed before any held-out run. All of it ran locally at no cost.
+
+![Module swaps across six pairs](results/phase1/fig_units_across_pairs_held.png)
+
+*Swapping the early-MLP update moves the period habit (blue) in all six pairs, while mid-depth attention moves more of the animal preference (orange). Circles: transplant into the neutral student; triangles: removal from the persona student; grey: three random module sets of the same size (`docs/PHASE1_RESULTS.md`).*
+
 ### Configuration
 
 | Item | Value |
@@ -101,8 +126,9 @@ The study ran in three phases, each documented before or as it was run.
 |---|---|
 | [`docs/FOLLOWUP_RESULTS.md`](docs/FOLLOWUP_RESULTS.md) | Main results: pre-registered verdicts, all four effect categories, exploratory analyses, spend, deviations |
 | [`docs/MECHANISTIC_VALIDATION.md`](docs/MECHANISTIC_VALIDATION.md) | Frozen ablation protocol (Part 1) and results (Part 2), including failed tests |
-| [`docs/PHASE1_RESULTS.md`](docs/PHASE1_RESULTS.md) | Phase 1: module swaps, activation patching and directional interventions; held-out verdicts, audit and a paid-compute recommendation |
+| [`docs/PHASE1_RESULTS.md`](docs/PHASE1_RESULTS.md) | Phase 1: module swaps, activation patching and directional interventions; held-out verdicts, reproduction commands and a paid-compute recommendation |
 | [`docs/PHASE1_PREREGISTRATION.md`](docs/PHASE1_PREREGISTRATION.md) | Phase 1 design and decision rules, frozen before any intervention |
+| [`docs/PHASE1_FINAL_AUDIT.md`](docs/PHASE1_FINAL_AUDIT.md) | Phase 1 audit: every number checked against the raw arrays, corrections, regeneration and open limitations |
 | [`docs/PREREGISTRATION.md`](docs/PREREGISTRATION.md) | Hypotheses, endpoints and decision rules, committed before the panel was trained |
 | [`docs/AUDIT.md`](docs/AUDIT.md) | Audit of the original owl replication: fidelity to the reference, statistics, post hoc findings |
 | [`docs/FOLLOWUP_RESEARCH.md`](docs/FOLLOWUP_RESEARCH.md) | Pre-panel diagnostics and experiment plan (kept as written, with a status note) |
@@ -130,6 +156,7 @@ The study ran in three phases, each documented before or as it was run.
 │   ├── local_steering.py                    MLX steering-vector analysis (local)
 │   ├── mech_validation.py, mech_analysis.py ablation protocol and analysis (local)
 │   ├── audit_stats.py, followup_offline.py, number_end_probe.py
+│   ├── phase1/                              Phase 1 module swaps, patching, directional interventions, analysis, figures
 │   └── local_mlx/requirements.txt           pinned MLX environment
 ├── data/        generated teacher data and built training sets (core and follow-up)
 ├── results/     evals (raw samples), run states, spend ledger, statistics, figures, logs
@@ -162,7 +189,14 @@ cp .env.example .env              # add TINKER_API_KEY (only needed for training
 - set up the environment from `tools/local_mlx/requirements.txt`;
 - the first run downloads the ≈ 9 GB 8-bit model;
 - download the adapters with `tools/download_adapters.py`;
-- the commands are in [`docs/MECHANISTIC_VALIDATION.md`](docs/MECHANISTIC_VALIDATION.md).
+- the commands are in [`docs/MECHANISTIC_VALIDATION.md`](docs/MECHANISTIC_VALIDATION.md) and, for Phase 1, in [`docs/PHASE1_RESULTS.md`](docs/PHASE1_RESULTS.md) (Reproduction).
+
+**Phase 1 analysis and figures** (offline, from the committed raw arrays):
+
+```bash
+.venv/bin/python tools/phase1/p1_held.py          # held-out verdicts
+.venv/bin/python tools/phase1/p1_figs_held.py     # Phase 1 figures
+```
 
 ## Compute and cost
 
@@ -182,7 +216,8 @@ Adapter downloads do not appear in the ledger. Whether they are billed could not
 - **Scope.** One model (Qwen3-8B), LoRA rank 32 with a trained unembedding, and 5,000 examples per student.
 - **Format transfer tested in one direction only.** The "always end with a period" teacher failed its pre-registered data-quality gate and was dropped. The "never period" teacher also changed the number data itself.
 - **Mechanistic analysis.** It used 8-bit weights and single-direction, single-layer removal. Its positive control failed, so mechanistic null results are inconclusive. The key logit-scale analysis was added after results were seen.
-- **Exploratory material.** Exploratory analyses are labeled throughout. All deviations are in `results/deviations.jsonl` and `docs/FINAL_AUDIT.md` §7.
+- **Phase 1.** It localizes influential weight updates, not computation; whether the modules are where the behaviors are learned needs restricted-LoRA training, which was not run. The wolf preference was too weak on held-out prompts to test selectivity. The block-23 copying account is untested, and the directional sites that mediate are exploratory. The phase exceeded its 8-hour compute cap without applying the pre-registered cuts. Details in `docs/PHASE1_FINAL_AUDIT.md`.
+- **Exploratory material.** Exploratory analyses are labeled throughout. All deviations are in `results/deviations.jsonl`, `docs/FINAL_AUDIT.md` §7 and `docs/PHASE1_RESULTS.md` (Technical audit).
 
 ## References
 

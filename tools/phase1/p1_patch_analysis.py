@@ -116,8 +116,11 @@ if __name__ == "__main__":
     split = sys.argv[1]
     for pair in sys.argv[2:]:
         s = summarize_patch(split, pair)
-        heatmap(split, pair, s)
         print(pair, json.dumps(s["gaps"]))
+        if "noise|comp_AF|period" not in s["sites"]:   # --lite run: denoising residual sites only
+            print(" lite run: summary written, no heatmap or site selection")
+            continue
+        heatmap(split, pair, s)
         for beh in PAIR_BEH[pair]:
             for direction in ("denoise", "noise"):
                 t = top_sites(s, beh, direction)

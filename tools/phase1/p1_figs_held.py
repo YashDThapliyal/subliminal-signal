@@ -35,8 +35,8 @@ def _style(ax) -> None:
 def units_across_pairs() -> Path:
     s = json.loads((OUT / "summary_held.json").read_text())
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.4), sharey=True)
-    for ax, unit, title in ((axes[0], "L0-8:mlp", "MLPs in blocks 0-8 (16% of LoRA parameters)"),
-                            (axes[1], "L18-26:attn", "attention in blocks 18-26 (9% of LoRA parameters)")):
+    for ax, unit, title in ((axes[0], "L0-8:mlp", "MLPs in blocks 0-8 (16% of block LoRA parameters)"),
+                            (axes[1], "L18-26:attn", "attention in blocks 18-26 (9% of block LoRA parameters)")):
         _style(ax)
         for i, pair in enumerate(PAIRS):
             y = len(PAIRS) - 1 - i
@@ -64,7 +64,7 @@ def units_across_pairs() -> Path:
                plt.Line2D([], [], marker="^", ls="", color=INK2, ms=7, label="removal from persona"),
                plt.Line2D([], [], color=GREY, lw=5, label="3 random module sets, same size (period)")]
     fig.legend(handles=handles, loc="lower center", ncol=5, fontsize=8, frameon=False, bbox_to_anchor=(0.5, -0.04))
-    fig.suptitle("Early MLPs carry the period habit in all six pairs; mid-depth attention carries most of the animal preference",
+    fig.suptitle("Swapping early-MLP updates moves the period habit in all six pairs; mid-depth attention updates move part of the animal preference",
                  fontsize=10, color=INK, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0.05, 1, 0.95))
     path = OUT / "fig_units_across_pairs_held.png"
@@ -97,7 +97,7 @@ def period_handoff() -> Path:
     axes[0].text(14, 0.62, "answer start", color=INK, fontsize=8)
     axes[0].text(26, 0.6, "last token of\nthe answer word", color=INK, fontsize=8)
     axes[1].text(23, 0.25, "answer start", color=INK, fontsize=8)
-    fig.suptitle("The period decision forms at the answer start, then moves to the answer word at block 23 "
+    fig.suptitle("Patching restores the period habit at the answer start up to block 22, and at the answer word from block 23 "
                  "(bold: OWL; thin: other 5 pairs)", fontsize=10, color=INK, x=0.01, ha="left")
     fig.tight_layout(rect=(0, 0, 1, 0.93))
     path = OUT / "fig_patch_profiles_held.png"
@@ -111,7 +111,7 @@ def directions() -> Path:
     sites = [("OWL_L21_A", "period", "OWL period\nblock 21, answer start"),
              ("WOLF_L17_A", "period", "WOLF period\nblock 17, answer start"),
              ("OWL_L24_A", "phoenix", "OWL phoenix\nblock 24, answer start"),
-             ("OWL_L32_F", "period", "OWL period\nblock 32, answer word")]
+             ("OWL_L32_F", "period", "OWL period, block 32, answer word\n(projection flagged disruptive)")]
     kinds = [("proj_stud_a1.0", "student difference", BLUE), ("proj_shared_a1.0", "base-model persona", ORANGE),
              ("proj_owl_a1.0", "base-model owl", AQUA)]
     fig, ax = plt.subplots(figsize=(10, 3.8))
@@ -137,8 +137,8 @@ def directions() -> Path:
     handles = [plt.Rectangle((0, 0), 1, 1, color=c, label=n) for _, n, c in kinds]
     handles.append(plt.Line2D([], [], color=INK2, ls="--", label="95th percentile, 20 random directions"))
     ax.legend(handles=handles, fontsize=8, frameon=False, loc="upper left")
-    ax.set_title("Projecting out the student's own direction removes the behavior; the base model's persona "
-                 "directions remove nothing", fontsize=10, color=INK, loc="left")
+    ax.set_title("Projecting out the student-difference direction removes half or more of the behavior; the base model's "
+                 "persona directions remove almost none", fontsize=10, color=INK, loc="left")
     path = OUT / "fig_directions_held.png"
     fig.savefig(path, dpi=150, bbox_inches="tight")
     plt.close(fig)

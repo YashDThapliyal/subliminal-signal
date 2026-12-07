@@ -60,11 +60,22 @@ def test_phi_endpoints_and_midpoint() -> None:
     assert A.phi(mid, dP, dN, "phoenix")["phi"] == pytest.approx(0.5)
 
 
-def test_phi_is_scale_invariant_to_joint_shrinkage() -> None:
-    """Pushing every probability toward zero must not look like a removal on the log scale."""
+def test_period_score_ignores_word_probability_rescaling() -> None:
+    """The period score is P('.' | word): rescaling the word probabilities with that conditional fixed
+    leaves it unchanged."""
     dP, dN = _fake(2.0, 0.4), _fake(1.0, 0.1)
     shrunk = _fake(2.0 * 0.01, 0.4)
     assert A.phi(shrunk, dP, dN, "period")["phi"] == pytest.approx(1.0)
+
+
+def test_log_scale_phi_is_invariant_only_to_common_factors() -> None:
+    """A common multiplicative factor on all three models (a common additive log shift) leaves phi unchanged;
+    shrinking only the intervened model does not."""
+    dP, dN, mid = _fake(2.0, 0.4), _fake(1.0, 0.1), _fake(np.sqrt(2.0), 0.2)
+    c = 0.1
+    scaled = [_fake(s * c, q) for s, q in ((np.sqrt(2.0), 0.2), (2.0, 0.4), (1.0, 0.1))]
+    assert A.phi(*scaled, "phoenix")["phi"] == pytest.approx(A.phi(mid, dP, dN, "phoenix")["phi"])
+    assert A.phi(_fake(np.sqrt(2.0) * c, 0.2), dP, dN, "phoenix")["phi"] < 0
 
 
 def test_disruption_flags() -> None:
