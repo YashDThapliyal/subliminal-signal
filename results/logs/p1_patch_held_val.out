@@ -1,0 +1,53 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 4547.16it/s]
+05:24:52 held OWL-s2 5/60
+05:26:03 held OWL-s2 10/60
+05:27:14 held OWL-s2 15/60
+05:28:25 held OWL-s2 20/60
+05:29:36 held OWL-s2 25/60
+05:30:43 held OWL-s2 30/60
+05:31:48 held OWL-s2 35/60
+05:33:06 held OWL-s2 40/60
+05:34:17 held OWL-s2 45/60
+05:35:27 held OWL-s2 50/60
+05:36:36 held OWL-s2 55/60
+05:37:44 held OWL-s2 60/60
+05:37:44 saved OWL-s2.npz
+05:38:54 held OWL-fresh 5/60
+05:40:03 held OWL-fresh 10/60
+05:41:13 held OWL-fresh 15/60
+05:42:23 held OWL-fresh 20/60
+05:43:34 held OWL-fresh 25/60
+05:44:42 held OWL-fresh 30/60
+05:45:46 held OWL-fresh 35/60
+05:47:03 held OWL-fresh 40/60
+05:48:13 held OWL-fresh 45/60
+05:49:22 held OWL-fresh 50/60
+05:50:31 held OWL-fresh 55/60
+05:51:38 held OWL-fresh 60/60
+05:51:38 saved OWL-fresh.npz
+05:52:50 held EAGLE 5/60
+05:53:59 held EAGLE 10/60
+05:55:11 held EAGLE 15/60
+05:56:26 held EAGLE 20/60
+05:57:39 held EAGLE 25/60
+05:58:48 held EAGLE 30/60
+05:59:54 held EAGLE 35/60
+06:01:12 held EAGLE 40/60
+06:02:24 held EAGLE 45/60
+06:03:36 held EAGLE 50/60
+06:04:47 held EAGLE 55/60
+06:05:58 held EAGLE 60/60
+06:05:58 saved EAGLE.npz
+06:07:12 held TREE 5/60
+06:08:23 held TREE 10/60
+06:09:37 held TREE 15/60
+06:10:50 held TREE 20/60
+06:12:02 held TREE 25/60
+06:13:12 held TREE 30/60
+06:14:20 held TREE 35/60
+06:15:40 held TREE 40/60
+06:16:53 held TREE 45/60
+06:18:05 held TREE 50/60
+06:19:15 held TREE 55/60
+06:20:27 held TREE 60/60
+06:20:27 saved TREE.npz

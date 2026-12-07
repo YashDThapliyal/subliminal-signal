@@ -15,8 +15,11 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from p1_analysis import N_BOOT, OUT, RAW  # noqa: E402
 
-BEH = {"period": ("pdot", "peos"), "period2": ("pdot", "peos"), "phoenix": ("p_phx",), "wolf": ("p_wolf",)}
-PAIR_BEH = {"OWL": ["period", "period2", "phoenix"], "WOLF": ["period", "period2", "wolf", "phoenix"]}
+BEH = {"period": ("pdot", "peos"), "period2": ("pdot", "peos"), "phoenix": ("p_phx",), "wolf": ("p_wolf",),
+       "eagle": ("p_E",)}
+PAIR_BEH = {"OWL": ["period", "period2", "phoenix"], "WOLF": ["period", "period2", "wolf", "phoenix"],
+            "OWL-s2": ["period", "phoenix"], "OWL-fresh": ["period", "phoenix"], "EAGLE": ["period", "eagle"],
+            "TREE": ["period", "phoenix"]}
 GROUP_LABELS = [f"L{4 * g}-{4 * g + 3}" for g in range(9)]
 
 
