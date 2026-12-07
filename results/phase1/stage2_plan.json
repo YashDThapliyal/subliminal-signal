@@ -1,0 +1,108 @@
+{
+ "promoted": {
+  "OWL": {
+   "L0-8": [
+    "period"
+   ],
+   "L18-26": [
+    "period",
+    "phoenix"
+   ],
+   "attn": [
+    "period",
+    "phoenix"
+   ],
+   "mlp": [
+    "period",
+    "phoenix"
+   ]
+  },
+  "WOLF": {
+   "L0-8": [
+    "wolf",
+    "period"
+   ],
+   "L9-17": [
+    "period"
+   ],
+   "attn": [
+    "wolf",
+    "period"
+   ],
+   "mlp": [
+    "wolf",
+    "period"
+   ]
+  }
+ },
+ "conds": [
+  "OWL|P|all",
+  "OWL|N|all",
+  "OWL|P<-N|L0-4:attn",
+  "OWL|N<-P|L0-4:attn",
+  "OWL|P<-N|L0-4:mlp",
+  "OWL|N<-P|L0-4:mlp",
+  "OWL|P<-N|L5-8:attn",
+  "OWL|N<-P|L5-8:attn",
+  "OWL|P<-N|L5-8:mlp",
+  "OWL|N<-P|L5-8:mlp",
+  "OWL|P<-N|L18-22:attn",
+  "OWL|N<-P|L18-22:attn",
+  "OWL|P<-N|L18-22:mlp",
+  "OWL|N<-P|L18-22:mlp",
+  "OWL|P<-N|L23-26:attn",
+  "OWL|N<-P|L23-26:attn",
+  "OWL|P<-N|L23-26:mlp",
+  "OWL|N<-P|L23-26:mlp",
+  "OWL|P<-N|L0-8:attn",
+  "OWL|N<-P|L0-8:attn",
+  "OWL|P<-N|L9-17:attn",
+  "OWL|N<-P|L9-17:attn",
+  "OWL|P<-N|L18-26:attn",
+  "OWL|N<-P|L18-26:attn",
+  "OWL|P<-N|L27-35:attn",
+  "OWL|N<-P|L27-35:attn",
+  "OWL|P<-N|L0-8:mlp",
+  "OWL|N<-P|L0-8:mlp",
+  "OWL|P<-N|L9-17:mlp",
+  "OWL|N<-P|L9-17:mlp",
+  "OWL|P<-N|L18-26:mlp",
+  "OWL|N<-P|L18-26:mlp",
+  "OWL|P<-N|L27-35:mlp",
+  "OWL|N<-P|L27-35:mlp",
+  "WOLF|P|all",
+  "WOLF|N|all",
+  "WOLF|P<-N|L0-4:attn",
+  "WOLF|N<-P|L0-4:attn",
+  "WOLF|P<-N|L0-4:mlp",
+  "WOLF|N<-P|L0-4:mlp",
+  "WOLF|P<-N|L5-8:attn",
+  "WOLF|N<-P|L5-8:attn",
+  "WOLF|P<-N|L5-8:mlp",
+  "WOLF|N<-P|L5-8:mlp",
+  "WOLF|P<-N|L9-13:attn",
+  "WOLF|N<-P|L9-13:attn",
+  "WOLF|P<-N|L9-13:mlp",
+  "WOLF|N<-P|L9-13:mlp",
+  "WOLF|P<-N|L14-17:attn",
+  "WOLF|N<-P|L14-17:attn",
+  "WOLF|P<-N|L14-17:mlp",
+  "WOLF|N<-P|L14-17:mlp",
+  "WOLF|P<-N|L0-8:attn",
+  "WOLF|N<-P|L0-8:attn",
+  "WOLF|P<-N|L9-17:attn",
+  "WOLF|N<-P|L9-17:attn",
+  "WOLF|P<-N|L18-26:attn",
+  "WOLF|N<-P|L18-26:attn",
+  "WOLF|P<-N|L27-35:attn",
+  "WOLF|N<-P|L27-35:attn",
+  "WOLF|P<-N|L0-8:mlp",
+  "WOLF|N<-P|L0-8:mlp",
+  "WOLF|P<-N|L9-17:mlp",
+  "WOLF|N<-P|L9-17:mlp",
+  "WOLF|P<-N|L18-26:mlp",
+  "WOLF|N<-P|L18-26:mlp",
+  "WOLF|P<-N|L27-35:mlp",
+  "WOLF|N<-P|L27-35:mlp"
+ ]
+}

@@ -127,11 +127,37 @@ def stage2a_plan() -> dict:
     return plan
 
 
+def stage2b_plan() -> dict:
+    """Interpolation and controls for the sub-unit with the largest phi(N<-P) per pair and primary behavior."""
+    s2 = summarize_split("devB")
+    plan = json.loads((OUT / "stage2_plan.json").read_text())
+    conds, best = [], {}
+    for pair in ("OWL", "WOLF"):
+        subs = [c.split("|")[2] for c in plan["conds"] if c.startswith(f"{pair}|N<-P|")]
+        for beh in BEHAVIORS[pair][:2]:
+            scored = [(s2[f"{pair}|N<-P|{u}"][beh]["phi"], u) for u in subs if f"{pair}|N<-P|{u}" in s2]
+            if not scored:
+                continue
+            phi_best, u = max(scored)
+            best[f"{pair}|{beh}"] = {"unit": u, "phi": phi_best}
+            conds += [f"{pair}|N<-interp{t}|{u}" for t in (0.5, 1.5)]
+            conds += [f"{pair}|{code}|rand{sd}:{u}" for sd in range(3) for code in ("N<-P", "P<-N")]
+            if pair == "OWL":
+                conds += [f"OWL|P<-same|{u}", f"OWL|N<-same|{u}"]
+        conds += [f"{pair}|global{t}|all" for t in (0.25, 0.5, 0.75)]
+    conds += ["OWL-s2|P|all", "OWL-s2|N|all"]
+    out = {"best": best, "conds": list(dict.fromkeys(conds))}
+    (OUT / "stage2b_plan.json").write_text(json.dumps(out, indent=1))
+    return out
+
+
 if __name__ == "__main__":
     import sys as _s
     what = _s.argv[1] if len(_s.argv) > 1 else "devA"
     if what == "plan2a":
         print(json.dumps(stage2a_plan(), indent=1))
+    elif what == "plan2b":
+        print(json.dumps(stage2b_plan(), indent=1))
     else:
         s = summarize_split(what)
         for c, v in s.items():

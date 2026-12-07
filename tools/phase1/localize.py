@@ -153,7 +153,8 @@ def main() -> None:
         run("devA", stage1_conds())
     elif a.stage == "stage2":
         plan = json.loads((C.OUT / "stage2_plan.json").read_text())
-        run("devB", plan["conds"])
+        extra = C.OUT / "stage2b_plan.json"
+        run("devB", plan["conds"] + (json.loads(extra.read_text())["conds"] if extra.exists() else []))
     else:
         plan = json.loads((C.OUT / "confirmation_plan.json").read_text())
         run("held", plan["localize"])
