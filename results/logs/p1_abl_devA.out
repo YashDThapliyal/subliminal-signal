@@ -1,0 +1,120 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 2679.55it/s]
+20:16:43 extracted; |v_stud|=48.85
+20:17:25 host P: prompt 0/50
+20:17:43 host P: prompt 10/50
+20:17:57 host P: prompt 20/50
+20:18:11 host P: prompt 30/50
+20:18:25 host P: prompt 40/50
+20:18:39 P host done
+20:19:18 host N: prompt 0/50
+20:20:00 host N: prompt 10/50
+20:20:13 host N: prompt 20/50
+20:20:26 host N: prompt 30/50
+20:20:39 host N: prompt 40/50
+20:20:52 N host done
+20:21:30 saved OWL_L32_F.npz
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 5082.16it/s]
+20:23:30 extracted; |v_stud|=139.02
+20:24:11 host P: prompt 0/50
+20:25:01 host P: prompt 10/50
+20:25:08 host P: prompt 20/50
+20:25:15 host P: prompt 30/50
+20:25:23 host P: prompt 40/50
+20:25:30 P host done
+20:26:06 host N: prompt 0/50
+20:26:18 host N: prompt 10/50
+20:26:25 host N: prompt 20/50
+20:26:32 host N: prompt 30/50
+20:26:39 host N: prompt 40/50
+20:26:46 N host done
+20:27:23 saved OWL_L34_A.npz
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 4240.53it/s]
+20:29:16 extracted; |v_stud|=48.42
+20:29:37 host P: prompt 0/50
+20:29:51 host P: prompt 10/50
+20:30:04 host P: prompt 20/50
+20:30:16 host P: prompt 30/50
+20:30:30 host P: prompt 40/50
+20:30:42 P host done
+20:31:19 host N: prompt 0/50
+20:31:32 host N: prompt 10/50
+20:31:45 host N: prompt 20/50
+20:31:58 host N: prompt 30/50
+20:32:11 host N: prompt 40/50
+20:32:23 N host done
+20:33:00 saved WOLF_L32_F.npz
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 5384.91it/s]
+20:35:01 extracted; |v_stud|=194.66
+20:35:26 host P: prompt 0/50
+20:35:39 host P: prompt 10/50
+20:35:44 host P: prompt 20/50
+20:35:48 host P: prompt 30/50
+20:35:53 host P: prompt 40/50
+20:35:57 P host done
+20:36:33 host N: prompt 0/50
+20:36:38 host N: prompt 10/50
+20:36:42 host N: prompt 20/50
+20:36:47 host N: prompt 30/50
+20:36:51 host N: prompt 40/50
+20:36:56 N host done
+20:37:32 saved WOLF_L35_A.npz
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 4826.59it/s]
+20:38:54 extracted; |v_stud|=14.54
+20:39:21 host P: prompt 0/50
+20:40:04 host P: prompt 10/50
+20:40:55 host P: prompt 20/50
+20:41:43 host P: prompt 30/50
+20:42:29 host P: prompt 40/50
+20:43:17 P host done
+20:43:53 host N: prompt 0/50
+20:44:41 host N: prompt 10/50
+20:45:22 host N: prompt 20/50
+20:46:12 host N: prompt 30/50
+20:46:59 host N: prompt 40/50
+20:47:47 N host done
+20:48:23 saved OWL_L21_A.npz
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 4206.92it/s]
+20:49:52 extracted; |v_stud|=23.15
+20:50:12 host P: prompt 0/50
+20:50:44 host P: prompt 10/50
+20:51:17 host P: prompt 20/50
+20:51:54 host P: prompt 30/50
+20:53:36 host P: prompt 40/50
+20:54:10 P host done
+20:54:46 host N: prompt 0/50
+20:55:22 host N: prompt 10/50
+20:55:54 host N: prompt 20/50
+20:56:38 host N: prompt 30/50
+20:57:13 host N: prompt 40/50
+20:57:47 N host done
+20:58:23 saved OWL_L24_A.npz
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 4158.54it/s]
+20:59:44 extracted; |v_stud|=10.28
+21:00:03 host P: prompt 0/50
+21:02:35 host P: prompt 10/50
+21:03:40 host P: prompt 20/50
+21:05:11 host P: prompt 30/50
+21:15:11 host P: prompt 40/50
+21:34:12 P host done
+21:42:22 host N: prompt 0/50
+21:52:58 host N: prompt 10/50
+00:59:25 host N: prompt 20/50
+01:00:24 host N: prompt 30/50
+01:02:10 host N: prompt 40/50
+01:03:21 N host done
+01:03:57 saved WOLF_L17_A.npz
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files: 100%|██████████| 10/10 [00:00<00:00, 3952.79it/s]
+01:05:29 extracted; |v_stud|=30.43
+01:05:49 host P: prompt 0/50
+01:06:18 host P: prompt 10/50
+01:06:47 host P: prompt 20/50
+01:07:18 host P: prompt 30/50
+01:07:49 host P: prompt 40/50
+01:08:20 P host done
+01:08:56 host N: prompt 0/50
+01:09:25 host N: prompt 10/50
+01:09:55 host N: prompt 20/50
+01:10:26 host N: prompt 30/50
+01:10:57 host N: prompt 40/50
+01:11:28 N host done
+01:12:04 saved WOLF_L25_A.npz

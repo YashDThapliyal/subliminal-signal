@@ -191,6 +191,8 @@ def main() -> None:
     out_dir = C.RAW / f"abl_{split}"
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{pair}_L{layer}_{poscls}.npz"
+    if path.exists():
+        return
     Pn, Nn = PAIRS[pair]
     ex = extract(P, tk, pair, layer, poscls)
     C.log(f"extracted; |v_stud|={np.linalg.norm(ex['vec']['stud']):.2f}")
